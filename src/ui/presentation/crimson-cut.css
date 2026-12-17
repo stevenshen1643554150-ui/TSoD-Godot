@@ -1,0 +1,30 @@
+.crimson-cut {
+  position: absolute;
+  width: var(--crimson-cut-width);
+  overflow: visible;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.crimson-cut-trail { animation: crimson-cut-trail var(--crimson-cut-life) linear both; }
+.crimson-cut-edge, .crimson-cut-halo { animation: crimson-cut-color var(--crimson-cut-life) linear both; }
+.crimson-cut-halo { filter: blur(4px); opacity: .73; }
+.crimson-cut-core { fill: none; stroke: #f7faff; stroke-width: 1.65; stroke-linecap: round; }
+
+@keyframes crimson-cut-trail {
+  0% { opacity: 1; clip-path: polygon(0 100%, 0 100%, 0 100%, 0 100%); }
+  9% { opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  22% { opacity: .91; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  58%, 100% { opacity: 0; clip-path: polygon(100% 0, 100% 0, 100% 0, 100% 0); }
+}
+
+@keyframes crimson-cut-color {
+  0%, 10% { fill: #fc394e; }
+  24%, 100% { fill: #9bd9ff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crimson-cut-trail { animation-name: crimson-cut-fade; }
+}
+
+@keyframes crimson-cut-fade { 0% { opacity: .85; } 58%, 100% { opacity: 0; } }

@@ -1,0 +1,177 @@
+.team-match-intro,
+.match-outro[data-team-outro] {
+  --queue-portrait-size: clamp(45px, min(17vw, 25dvh), 186px);
+  --team-member-gap: clamp(5px, 2vw, 22px);
+  --queue-center-size: clamp(28px, min(11vw, 15dvh), 120px);
+}
+
+.team-match-intro {
+  animation: team-match-intro-fade var(--team-intro-duration) linear both;
+}
+
+.team-match-intro .queue-match-stage,
+.match-outro[data-team-outro] .match-outro-stage {
+  gap: clamp(9px, 3dvh, 30px);
+  padding-inline: max(8px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+.team-match-intro .queue-match-stage { animation: none; }
+
+.team-match-lineup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--queue-center-size) minmax(0, 1fr);
+  grid-template-areas: "self center opponent";
+  align-items: start;
+  margin-inline: auto;
+  max-inline-size: 100%;
+}
+
+.team-match-side {
+  --team-color: #83d9ff;
+  --team-arrival: -1;
+  grid-area: self;
+  padding: clamp(4px, 1vw, 14px);
+  min-inline-size: 0;
+  border: 1px solid color-mix(in srgb, var(--team-color) 43%, transparent);
+  border-radius: clamp(7px, 1vw, 16px);
+  /* Keep the translucent panel in sRGB even when color-mix would select Oklab. */
+  background: linear-gradient(160deg, #1a2a3f, #0a1020b8 72%);
+  background: linear-gradient(160deg in srgb, color-mix(in srgb, var(--team-color) 12%, #0b1425), #0a1020b8 72%);
+}
+
+.team-match-side.queue-match-opponent {
+  --team-arrival: 1;
+  --team-color: #ffb1cb;
+  grid-area: opponent;
+}
+
+.team-match-side .team-match-label {
+  margin-block-end: clamp(4px, 1.4dvh, 14px);
+  color: var(--team-color);
+  font-size: clamp(.74rem, min(3vw, 4dvh), 1.25rem);
+  line-height: 1.2;
+}
+
+.team-match-members {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, var(--queue-portrait-size)));
+  gap: var(--team-member-gap);
+}
+
+.team-match-members .queue-match-portrait,
+.team-match-members .match-outro-anchor {
+  inline-size: 100%;
+}
+
+.team-match-lineup .team-match-members .queue-match-fighter { grid-area: auto; }
+
+.team-match-lineup :is(.queue-match-center, .match-outro-center) {
+  grid-area: center;
+  align-self: center;
+  justify-self: stretch;
+  height: var(--queue-portrait-size);
+}
+
+.team-match-lineup :is(.queue-match-vs, .match-outro-center) {
+  font-size: clamp(1.05rem, min(6vw, 9dvh), 4.4rem);
+}
+
+.team-match-lineup .queue-match-vs > span { animation: none; }
+.team-match-intro .queue-match-vs {
+  animation-duration: calc(var(--team-intro-duration) * .064);
+  animation-delay: calc(var(--team-intro-duration) * .157);
+}
+.team-match-intro .queue-match-lightning {
+  animation-duration: calc(var(--team-intro-duration) * .2);
+  animation-delay: calc(var(--team-intro-duration) * .147);
+}
+.team-match-intro .queue-match-lightning path {
+  animation-duration: calc(var(--team-intro-duration) * .07);
+  animation-delay: calc(var(--team-intro-duration) * .08);
+}
+
+.team-match-intro .queue-match-fighter {
+  --team-arrival-delay: calc(var(--team-intro-duration) * .026);
+  --team-rise: -4dvh;
+}
+
+.team-match-intro .queue-match-fighter[data-team-slot="1"] {
+  --team-arrival-delay: calc(var(--team-intro-duration) * .048);
+  --team-rise: 4dvh;
+}
+
+.team-match-intro .queue-match-portrait {
+  --flight-x: calc(var(--team-arrival) * 16vw);
+  --flight-y: var(--team-rise);
+  --flight-rotation: calc(var(--team-arrival) * 8deg);
+  animation-duration: calc(var(--team-intro-duration) * .11);
+  animation-delay: var(--team-arrival-delay);
+}
+
+.team-match-intro .queue-match-fighter-details {
+  margin-block-start: clamp(4px, 1.2dvh, 12px);
+  animation-duration: calc(var(--team-intro-duration) * .06);
+  animation-delay: calc(var(--team-arrival-delay) + var(--team-intro-duration) * .076);
+}
+
+.team-match-intro .queue-match-fighter-details h3 {
+  margin: 0;
+  font-size: clamp(.83rem, min(4vw, 5dvh), 1.5rem);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.team-match-intro .team-match-first,
+.match-outro[data-team-outro] .team-match-winner {
+  color: #ffdf9a;
+  font-weight: 750;
+  letter-spacing: .04em;
+}
+
+.team-match-intro .team-match-first {
+  font-size: clamp(11px, min(3.55vw, 4.5dvh), 20px);
+  animation: queue-match-ink calc(var(--team-intro-duration) * .073) ease-out calc(var(--team-intro-duration) * .16) both;
+}
+
+.match-outro[data-team-outro] .match-outro-title {
+  font-size: clamp(1.9rem, min(10vw, 12dvh), 6.2rem);
+}
+
+.match-outro[data-team-outro] .match-outro-stage header p {
+  margin-top: .2em;
+}
+
+
+.match-outro[data-team-outro] .team-match-side[data-team-result="win"] {
+  border-color: #ffc96e;
+  background: linear-gradient(160deg, #564121, #151624 74%);
+  position: relative;
+}
+.match-outro[data-team-outro] .team-match-side[data-team-result="win"]::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 25px #ffc96e49;
+  animation: team-match-win-glow var(--outro-duration) ease both;
+}
+
+.match-outro[data-team-outro] .team-match-side[data-team-result="win"] :is(.team-match-label, .queue-match-portrait) {
+  --fighter-color: #ffd489;
+  color: var(--fighter-color);
+}
+
+.match-outro[data-team-outro] .match-outro-name { margin-block-start: clamp(4px, 1dvh, 10px); }
+
+@keyframes team-match-intro-fade {
+  0%, 74% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes team-match-win-glow {
+  0%, 12% { opacity: 0; }
+  28%, 100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-match-intro :is(.queue-match-portrait, .queue-match-fighter-details, .team-match-first),
+  .match-outro[data-team-outro] .team-match-side[data-team-result="win"]::before { animation: none; }
+}

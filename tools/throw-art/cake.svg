@@ -1,0 +1,34 @@
+<svg class="thrown-object" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+<defs>
+<radialGradient id="paint" cx=".35" cy=".29" r=".72">
+<stop stop-color="#ffcc7b">
+</stop>
+<stop offset=".52" stop-color="#9c5037">
+</stop>
+<stop offset=".91" stop-color="#482333">
+</stop>
+<stop offset="1" stop-color="#9c5037">
+</stop>
+</radialGradient>
+<linearGradient id="paintrim" x2=".28" y2="1">
+<stop stop-color="#ffcc7b">
+</stop>
+<stop offset=".32" stop-color="#9c5037">
+</stop>
+<stop offset=".72" stop-color="#482333">
+</stop>
+<stop offset="1" stop-color="#ffcc7b">
+</stop>
+</linearGradient>
+</defs>
+<path d="M8 28 33 14l22 10v24L8 54Z" fill="url(#paint)" stroke="#4d2e42" stroke-width="1.5">
+</path>
+<path d="M8 36 55 27v6L8 43Zm0 10 47-8v4L8 50Z" fill="#eead92">
+</path>
+<path d="m8 28 25-14 22 10-47 10Zm0 3 47-9v5c-5 5-7 2-12 5s-9 0-15 4-14 0-20 1Z" fill="#ffddda">
+</path>
+<path d="M30 19q-4-10 3-10 6-6 10 0 5 6-2 10Z" fill="#e24f63">
+</path>
+<path d="M36 8q2-6 7-6" fill="none" stroke="#799951" stroke-width="2" stroke-linecap="round">
+</path>
+</svg>

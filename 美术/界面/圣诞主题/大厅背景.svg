@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810">
+<defs>
+<radialGradient id="hall" cx=".5" cy=".32" r=".76"><stop stop-color="#335647"/><stop offset=".65" stop-color="#1e3b34"/><stop offset="1" stop-color="#122724"/></radialGradient>
+<pattern id="room" width="72" height="98" patternUnits="userSpaceOnUse"><path d="M36 8Q40 32 60 48 40 66 36 90 30 66 12 48 30 32 36 8Z" fill="none" stroke="#dec584" opacity=".11"/></pattern>
+<radialGradient id="glow"><stop stop-color="#ffe5a5" stop-opacity=".68"/><stop offset="1" stop-color="#ffce66" stop-opacity="0"/></radialGradient>
+<g id="light"><circle r="19" fill="url(#glow)"/><circle r="4.5" fill="#ffdb8e"/></g>
+<g id="sprig"><path d="m-56 14 57-17 54 13M-41 9l-13-16m22 11-12-21m29 17-9-24m24 21v-27m15 31 5-25m10 28 17-21m-5 24 16-12m-99 18-14 14m41-22-11 19m26-24 2 22m13-21 10 17m7-13 17 12" stroke="#68896b" stroke-width="2.5" stroke-linecap="round"/><g fill="#b84849"><circle cx="-10" cy="2" r="4.5"/><circle cx="-2" cy="7" r="4"/><circle cx="6" cy="1" r="4.5"/></g></g>
+<g id="tree"><path d="M0 0-37 55h18l-56 57h30l-64 58h34l-55 64h99v27h62v-27h99l-55-64h34l-64-58h30L19 55h18Z" fill="#264b3c" stroke="#69866b" stroke-width="2"/><path d="M-37 56q36 20 74 0m-110 57q72 36 146 0m-180 57q105 37 214 0m-228 61q124 37 242 0" fill="none" stroke="#c69c62" opacity=".8"/><path d="m0-24 6 13 14 1L9 0l3 14L0 7l-12 7 3-14-11-10 14-1Z" fill="#f8d88d"/>
+<use href="#light" x="-29" y="66"/><use href="#light" x="35" y="129"/><use href="#light" x="-56" y="194"/><use href="#light" x="72" y="229"/><g fill="#bc5a51"><circle cx="19" cy="74" r="5"/><circle cx="-44" cy="126" r="6"/><circle cx="37" cy="195" r="6"/></g></g>
+</defs>
+<rect width="1440" height="810" fill="url(#hall)"/><rect width="1440" height="810" fill="url(#room)"/>
+<path d="M0 35q180 106 360 20 180-78 360 3 180 82 360 1 180-81 360-18" fill="none" stroke="#92a082" stroke-width="2"/>
+<use href="#sprig" x="75" y="66"/><use href="#sprig" x="205" y="84"/><use href="#sprig" x="349" y="63"/><use href="#sprig" x="1091" y="52"/><use href="#sprig" x="1236" y="37"/><use href="#sprig" x="1364" y="41"/>
+<use href="#light" x="142" y="86"/><use href="#light" x="275" y="83"/><use href="#light" x="414" y="40"/><use href="#light" x="1022" y="84"/><use href="#light" x="1155" y="46"/><use href="#light" x="1293" y="32"/><use href="#light" x="1405" y="46"/>
+<use href="#tree" transform="translate(174 419) scale(1.22)"/><use href="#tree" transform="translate(1270 442) scale(1.05)"/>
+<path d="M0 757q188-49 352 0t368 5q155-49 345-5t375-1" stroke="#aa9670" stroke-opacity=".39" stroke-width="2" fill="none"/>
+</svg>

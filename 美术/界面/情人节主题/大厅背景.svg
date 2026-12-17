@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810">
+<defs>
+<linearGradient id="letter" x2="0" y2="1"><stop stop-color="#fcf4e5"/><stop offset="1" stop-color="#e6cbb7"/></linearGradient>
+<pattern id="linen" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 2h8M2 0v8" stroke="#a47767" stroke-opacity=".1"/></pattern>
+<g id="flower"><path d="M0 2q-18 29-15 74m3-21q22-13 26-29-19 5-26 29m-2 7q-17-4-26-18 21 1 26 18" fill="none" stroke="#6f7f6d" stroke-width="2"/><path d="M-16-6c0-8 7-9 11-6 3-9 15-8 17 0 10-2 14 7 8 13 3 8-6 14-14 10-8 8-20 3-19-5-5-3-6-7-3-12Z" fill="#a55b69" stroke="#bf7d80" stroke-width="2"/><path d="M-8-4q12-6 16 2 1 8-9 7-5-3-2-7" fill="none" stroke="#e6abb0" stroke-width="1.5"/></g>
+<g id="envelope"><rect width="262" height="168" rx="6" fill="#f5e6d2" stroke="#b18676" stroke-width="2"/><path d="m3 6 117 90q11 9 22 0L260 6M4 163l88-70m165 70-88-70" fill="none" stroke="#b79486" stroke-width="2"/><path d="M130 79q16-5 24 9t-3 25q-14 10-29 5-14-4-15-15-1-21 23-24Z" fill="#963c53" stroke="#6d2f43" stroke-width="2"/><path d="M130 108q-14-8-10-14 5-5 10 1 6-6 11-1 4 6-11 14Z" fill="#d9979d"/></g>
+</defs>
+<rect width="1440" height="810" fill="url(#letter)"/><rect width="1440" height="810" fill="url(#linen)"/>
+<rect x="38" y="32" width="1364" height="746" rx="12" fill="none" stroke="#a26971" stroke-width="2" stroke-opacity=".42"/>
+<rect x="48" y="42" width="1344" height="726" rx="10" fill="none" stroke="#b97f82" stroke-dasharray="3 5" stroke-opacity=".54"/>
+<path d="M-4 663q136-109 291-85 58 3 158 53M1444 389q-176-15-233-118-72-133-192-93M56 124q70 25 121 13" fill="none" stroke="#97546b" stroke-width="9" stroke-opacity=".24"/>
+<use href="#envelope" transform="translate(44 528) rotate(-15)"/><use href="#envelope" transform="translate(1332 178) rotate(157) scale(.8)" opacity=".81"/>
+<use href="#flower" transform="translate(117 222) rotate(-22) scale(1.4)"/><use href="#flower" transform="translate(193 270) rotate(37)"/><use href="#flower" transform="translate(1234 639) rotate(35) scale(1.45)"/><use href="#flower" transform="translate(1310 604) rotate(-13)"/>
+<path d="M1072 693q21-16 35 3-24 17-35-3Zm-765-363q-18-4-13-22 21 7 13 22Z" fill="#b36672" opacity=".42"/>
+</svg>

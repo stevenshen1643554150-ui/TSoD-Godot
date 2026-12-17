@@ -1,0 +1,116 @@
+.element-effect, .element-stream { position: absolute; pointer-events: none; overflow: visible; }
+.element-effect { height: auto; aspect-ratio: 1; translate: -50% -50%; }
+.element-stream { transform-origin: 0 50%; }
+.element-effect :is([class^="element-"]), .element-stream > g {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: var(--element-animation) var(--element-life) ease-out both;
+}
+
+.element-stream > g { transform-origin: left center; }
+.element-fire-trail { --element-animation: fire-stream; filter: drop-shadow(0 0 7px #ea6d40); }
+.element-poison-trail { --element-animation: poison-stream; filter: drop-shadow(0 0 6px #85b33d); }
+.element-ice-trail { --element-animation: ice-stream; filter: drop-shadow(0 0 5px #75b9e9); }
+.element-bolt-trail { --element-animation: bolt-stream; filter: drop-shadow(0 0 7px #938bff); }
+
+@keyframes fire-stream {
+  0% { opacity: 0; transform: scale(.12, .37); }
+  17% { opacity: 1; }
+  31% { opacity: .98; transform: scale(1, 1.04); }
+  53% { opacity: .74; transform: scale(1.04, .91); }
+  100% { opacity: 0; transform: translate(6%, -11%) scale(1.03, 1.22); }
+}
+@keyframes poison-stream {
+  0% { opacity: 0; transform: scale(.18, .52); }
+  18% { opacity: .8; }
+  37% { opacity: 1; transform: scale(1, 1); }
+  72% { opacity: .61; }
+  100% { opacity: 0; transform: translate(8%, -10%) scale(1.04, 1.32); }
+}
+@keyframes ice-stream {
+  0%, 5% { opacity: 0; transform: translateX(-8%) scaleX(.78); clip-path: inset(-22% 100% -22% -8%); }
+  14% { opacity: 1; }
+  30% { opacity: 1; transform: none; clip-path: inset(-22% -8% -22% -8%); }
+  63%, 100% { opacity: 0; transform: translateX(8%) scaleY(.7); clip-path: inset(-22% -8% -22% 50%); }
+}
+@keyframes bolt-stream {
+  0%, 7% { opacity: 0; clip-path: inset(-14px 100% -14px -4px); }
+  14% { opacity: 1; clip-path: inset(-14px -4px -14px -4px); }
+  25% { opacity: .67; }
+  36% { opacity: .96; }
+  67%, 100% { opacity: 0; clip-path: inset(-14px -4px -14px -4px); }
+}
+
+.element-target-core { --element-animation: element-bloom; }
+[data-effect="fire"] .element-target-core { filter: drop-shadow(0 0 8px #ff7248); }
+[data-effect="ice"] .element-target-core { --element-animation: ice-bloom; filter: drop-shadow(0 0 6px #8eddf9); }
+.element-target-fragments { --element-animation: element-fragments; }
+.element-poison-mist { --element-animation: poison-linger; }
+.element-target-electric { --element-animation: electric-discharge; filter: drop-shadow(0 0 7px #9b8aff); }
+
+@keyframes element-bloom {
+  0%, 24% { opacity: 0; transform: translateY(19%) scale(.42, .29); }
+  38% { opacity: 1; transform: scale(1.03, 1.08); }
+  62% { opacity: .89; }
+  100% { opacity: 0; transform: translateY(-14%) scale(1.18, 1.23); }
+}
+@keyframes ice-bloom {
+  0%, 24% { opacity: 0; transform: translateY(20%) scale(.58, .12); }
+  45%, 65% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(3%) scale(1.16, .98); }
+}
+@keyframes element-fragments {
+  0%, 38% { opacity: 0; transform: scale(.58); }
+  49% { opacity: .88; }
+  100% { opacity: 0; transform: translateY(-15%) scale(1.29); }
+}
+@keyframes poison-linger {
+  0%, 26% { opacity: 0; transform: translateY(11%) scale(.50, .43); }
+  49% { opacity: 1; }
+  77% { opacity: .74; }
+  100% { opacity: 0; transform: translateY(-5%) scale(1.25, 1.18); }
+}
+@keyframes electric-discharge {
+  0%, 15% { opacity: 0; scale: .55; }
+  25% { opacity: 1; scale: 1.02; }
+  43% { opacity: .69; }
+  51% { opacity: .95; }
+  86%, 100% { opacity: 0; scale: 1.14; }
+}
+
+.element-cloak-fabric { --element-animation: cloak-unfurl; filter: drop-shadow(0 0 8px #a585e5); }
+.element-cloak-ring { --element-animation: cloak-ring; }
+.element-taunt-seal { --element-animation: taunt-seal; filter: drop-shadow(0 0 7px #e7889b); }
+.element-taunt-pincer { --element-animation: taunt-pincer; filter: drop-shadow(0 0 4px #ffc390); }
+@keyframes cloak-unfurl {
+  0% { opacity: 0; transform: translateY(-38%) scale(.4,.57); }
+  18% { opacity: .86; }
+  39% { opacity: .97; transform: translateY(-3%) scale(1.07,1.01); }
+  72% { opacity: .88; transform: none; }
+  100% { opacity: 0; transform: scale(1.09,1); }
+}
+@keyframes cloak-ring {
+  0%, 27% { opacity: 0; transform: scale(.63) rotate(-23deg); }
+  46% { opacity: .92; }
+  100% { opacity: 0; transform: scale(1.31) rotate(20deg); }
+}
+@keyframes taunt-seal {
+  0% { opacity: 0; transform: rotate(-16deg) scale(.44); }
+  29% { opacity: .95; }
+  53% { opacity: .98; transform: rotate(0) scale(1.02); }
+  100% { opacity: 0; transform: scale(1.14); }
+}
+@keyframes taunt-pincer {
+  0% { opacity: 0; transform: translateX(-23px); }
+  21% { opacity: 1; transform: translateX(-14px); }
+  44% { opacity: 1; transform: translateX(6px); }
+  58% { transform: translateX(-2px); }
+  73% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(-9px); }
+}
+:root[data-graphics-quality="smooth"] .element-effect[data-effect="taunt"] g { filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .element-effect :is([class^="element-"]), .element-stream > g { animation: none; }
+  .element-stream, .element-target-fragments, .element-cloak-ring { display: none; }
+}

@@ -1,0 +1,131 @@
+.black-hole-dim {
+  position: absolute;
+  inset: 0;
+  background: url('./light-hole.webp')
+    calc(100% + var(--hole-x) + var(--finish-bleed, 0px))
+    calc(100% + var(--hole-y) + var(--finish-bleed, 0px)) / 200% 200% no-repeat;
+  animation: black-hole-dim var(--finish-time) both;
+}
+
+.black-hole-position {
+  position: absolute;
+  left: var(--hole-x);
+  top: var(--hole-y);
+  width: 0;
+  height: 0;
+}
+
+.black-hole-mouth {
+  position: absolute;
+  width: var(--hole-size);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  container-type: inline-size;
+  animation: black-hole-open var(--finish-time) both;
+}
+
+.black-hole-disk, .black-hole-echo, .black-hole-ring, .black-hole-core, .black-hole-grit {
+  position: absolute;
+  inset: 0;
+}
+
+.black-hole-disk {
+  background: url('./accretion-halo.webp') center / contain no-repeat;
+  animation: black-hole-turn var(--finish-time) linear both;
+}
+
+.black-hole-echo {
+  background: url('./accretion.webp') center / contain no-repeat;
+  rotate: -22deg;
+  scale: 1.16 .77;
+  opacity: .31;
+}
+
+.black-hole-ring {
+  inset: 9%;
+  background: url('./accretion-halo.webp') center / contain no-repeat;
+  opacity: .7;
+  animation: black-hole-turn calc(var(--finish-time) * .67) linear infinite;
+}
+
+.black-hole-core {
+  background: url('./accretion-horizon.webp') center / contain no-repeat;
+}
+
+.black-hole-grit i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--spark-size);
+  aspect-ratio: 1;
+  background: #ffe4c5;
+  border-radius: 50%;
+
+  animation: black-hole-dust calc(var(--finish-time) * .49) linear calc(var(--finish-time) * var(--spark-delay)) 2 both;
+}
+
+.black-hole-grit i:nth-child(3n) { background: #9dc8ff; }
+
+.black-hole-portrait {
+  position: absolute;
+  width: var(--portrait-size);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+
+}
+.black-hole-portrait .player-skin-avatar { inline-size: 100%; block-size: 100%; }
+
+.black-hole-flash {
+  position: absolute;
+  width: calc(var(--hole-size) * .55);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: url('./platinum-nova.webp') center / contain no-repeat;
+  animation: black-hole-flash calc(var(--finish-time) * .16) ease-out calc(var(--finish-time) * var(--hole-swallow)) both;
+}
+
+@keyframes black-hole-open {
+  0% { opacity: 0; scale: .02; }
+  12% { opacity: 1; scale: .72; }
+  23% { opacity: 1; scale: 1.08; }
+  40%, 76% { opacity: 1; scale: 1; }
+  90% { opacity: .9; scale: .26 .11; }
+  96%, 100% { opacity: 0; scale: 0; }
+}
+@keyframes black-hole-dim {
+  0% { opacity: 0; }
+  21%, 82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes black-hole-turn { to { rotate: 480deg; } }
+@keyframes black-hole-dust {
+  0% { opacity: 0; transform: rotate(var(--spark-angle)) translateX(var(--spark-radius)); }
+  28% { opacity: .8; }
+  83% { opacity: .35; }
+  100% { opacity: 0; transform: rotate(calc(var(--spark-angle) + 115deg)) translateX(13cqw); }
+}
+@keyframes black-hole-flash {
+  0% { opacity: 0; scale: .55; }
+  24% { opacity: .38; }
+  100% { opacity: 0; scale: 1.8; }
+}
+
+/* Both halves share the same orbit. Only the near half occludes the core. */
+.accretion-plane {
+  position: absolute; inset: -18%; rotate: -18deg; scale: 1 .235;
+}
+.accretion-plane.near { clip-path: inset(50% 0 0); }
+.accretion-plane i {
+  position: absolute; inset: 4%;
+  background: url('./accretion.webp') center / contain no-repeat;
+  animation: orbit-shear calc(var(--finish-time) * .42) linear infinite;
+}
+.accretion-plane i:nth-child(2) {
+  inset: -9%; animation-duration: calc(var(--finish-time) * .64); rotate: 140deg; opacity: .67;
+}
+.accretion-plane i:nth-child(3) {
+  inset: -22%; animation-duration: calc(var(--finish-time) * .8); rotate: 200deg; opacity: .34;
+}
+:root[data-graphics-quality="smooth"] .accretion-plane i:nth-child(3) { display: none; }
+@keyframes orbit-shear { to { transform: rotate(360deg); } }
+

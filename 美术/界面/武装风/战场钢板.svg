@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#323839"/><stop offset=".54" stop-color="#24292b"/><stop offset="1" stop-color="#303637"/></linearGradient>
+    <pattern id="grain" width="64" height="8" patternUnits="userSpaceOnUse"><path d="M0 2h51m6 0h7M0 6h33m6 0h18" stroke="#d5d8cb" opacity=".055"/><path d="M0 4h64" stroke="#151819" opacity=".45"/></pattern>
+    <pattern id="tread" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M18 9q2-2 4 0l12 12-3 3-13-12Zm25 29q2-2 4 0l12 12-3 3-13-12ZM16 52q-2-2 0-4l12-12 3 3-12 13ZM43 24q-2-2 0-4L55 8l3 3-12 13Z" fill="#505554" stroke="#171a1c" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="256" height="256" fill="url(#metal)"/><rect width="256" height="256" fill="url(#tread)"/><rect width="256" height="256" fill="url(#grain)"/>
+  <path d="M0 1h256M1 0v256M255 0v256M0 255h256" stroke="#111617" stroke-width="2"/><path d="M0 3h256M3 0v256" stroke="#67716f" opacity=".48"/>
+  <g fill="#696f6d" stroke="#121616" stroke-width="1.5"><circle cx="9" cy="9" r="3"/><circle cx="247" cy="9" r="3"/><circle cx="9" cy="247" r="3"/><circle cx="247" cy="247" r="3"/></g>
+</svg>

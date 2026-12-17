@@ -1,0 +1,134 @@
+:root[data-ui-theme="sci-fi"] {
+  --space-orbit: url('../../../../美术/界面/次元召唤科幻风/大厅背景.jpg');
+  --space-ink: #060e1b;
+  --space-panel: #0d1b2e;
+  --space-raised: #14263c;
+  --space-edge: #395674;
+  --space-light: #54e2f3;
+  --space-violet: #a899ff;
+  --space-danger: #f69ba5;
+  --space-rim: inset 0 1px #a8d7ff18, inset 0 -1px #030a15aa;
+  --panel: var(--space-panel);
+  --reading-ink: #eaf9ff;
+  --reading-card: var(--space-raised);
+  --edge: var(--space-edge);
+  --teal: var(--space-light);
+  --muted: #a9bdd3;
+  accent-color: var(--space-light);
+  background: radial-gradient(ellipse at 50% 0%, #12273f, var(--space-ink) 76%);
+
+  .lobby {
+    --lobby-border: var(--space-edge);
+    --lobby-surface: var(--space-panel);
+    background: radial-gradient(ellipse at 74% 0%, #152748, var(--space-ink) 77%);
+  }
+  .lobby-home {
+    background: linear-gradient(90deg, #060e1b39, #060e1b38 58%, #060e1b77), var(--space-orbit) center / cover no-repeat;
+  }
+  .appearance-preview[data-theme-preview="sci-fi"] {
+    background: #091829 var(--space-orbit) center 48% / cover no-repeat;
+  }
+  .lobby-hero h1 { color: #eaf9ff; text-shadow: 0 3px 24px #39cbf96e, 0 2px 4px #020710; }
+  .lobby-hero p, .lobby-wordmark, .wordmark > span, .intermission-mark { color: #a8ecff; }
+  .lobby-top:has(.profile-trigger) { background: #091626f2; }
+  .lobby-top, .lobby-footer { text-shadow: 0 1px 3px #020710; }
+  :is(.menu-entry, .lobby-button, .primary, .log-toggle, .removed-zone) {
+    border-radius: 3px 9px;
+    box-shadow: var(--space-rim);
+  }
+  :is(.menu-entry, .lobby-button.quiet, .log-toggle, .removed-zone) {
+    background: linear-gradient(120deg, #162c45f5, #0a1729f5);
+    border-color: var(--space-edge);
+  }
+  .menu-entry:hover { background: linear-gradient(120deg, #16394f, #101e35); border-color: var(--space-light); }
+  :is(.menu-icon, .menu-arrow) { color: #a6deff; }
+  :is(.menu-primary, .lobby-button.accent, .primary) {
+    color: #e9ffff;
+    background: linear-gradient(115deg, #145573, #123251 75%);
+    border-color: #53cce4;
+  }
+  .menu-primary {
+    box-shadow: inset 3px 0 var(--space-light), inset 0 1px #bcfbff58, 0 0 18px #27d9ff26;
+    & :is(small, .menu-icon, .menu-arrow) { color: #b8f5ff; }
+    &:hover { background: linear-gradient(115deg, #1c6987, #1c4565); }
+  }
+  :is(.lobby-button.accent, .primary):hover:not(:disabled) { background: #1a4660; }
+  .lobby-button.game-confirm-accept { color: #fff1f2; border-color: #b17485; background: #4f293b; }
+  :is(.lobby, .game) :is(input, progress, meter) { accent-color: var(--space-light); }
+
+  :is(.lobby-panel, .player-panel, .opponent-tray, .hand-tray, .support-zone, .log, .intermission, .orders-details) {
+    border-color: var(--space-edge);
+    border-radius: 4px 10px;
+    background: linear-gradient(145deg, var(--space-raised), var(--space-panel) 52%);
+    box-shadow: var(--space-rim);
+  }
+  .lobby-home .lobby-panel { background: linear-gradient(145deg, #152941f5, #0a1729f5); }
+  .lobby-mission { background: #0a1729; border-color: #314c69; }
+  :is(.panel-heading, .section-heading, .zone-label) > :is(h2, small) { color: #c5eaff; }
+  :is(.online-card, .rank-panel) :is(h1, h2) { color: #d1f1ff; }
+  .lobby :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+    background: #081524;
+    border-color: #43617f;
+  }
+  :is(.deck-slot, .replay-list li, .plaza-player-stats > div) { border-color: var(--space-edge); }
+
+  .challenge-map-scroll { background: #0a1729; border-color: var(--space-edge); }
+  .challenge-map-plane {
+    background-image: linear-gradient(to right, #85b4e233 1px, transparent 1px), linear-gradient(to top, #85b4e233 1px, transparent 1px), radial-gradient(ellipse at 60% 44%, #25477988, transparent 60%);
+    background-size: 10% 10%, 10% 10%, 100% 100%;
+  }
+  .challenge-map-node[data-latest] { border-color: var(--space-light); box-shadow: 0 0 16px #41dcef66; }
+  .challenge-map-node[aria-pressed="true"] { outline-color: #bcf4ff; }
+  .lottery-stage {
+    border-color: var(--space-edge);
+    background: radial-gradient(ellipse at center, #112c4e, #080f21 70%);
+  }
+  .lottery-stage[data-celebrate="true"] { border-color: #ac92ff; background: radial-gradient(ellipse at center, #37216f, #11162f 70%); }
+  .lottery-seal { border-color: #64ecff; color: #b5f6ff; box-shadow: 0 0 24px #3a96e280; }
+  .lottery-result[data-prize="skin"] .reward-art { border-color: #d3baff; box-shadow: 0 0 16px #a084ff88; }
+
+  #root:has(.game > .battle-layout, .team-battle) {
+    min-block-size: 100dvh;
+    background: linear-gradient(#060e1b38, #060e1b75),
+      url('../../../../美术/界面/次元召唤科幻风/战场背景.jpg') center top / cover no-repeat;
+  }
+  .arena {
+    background: #0716259c;
+    border-color: #4382a0;
+    border-radius: 5px 13px;
+  }
+  .lane-surfaces span { border-color: #8ecaff25; background: linear-gradient(#a64b6230, transparent 50%, #008aad27); }
+  .enemy-hud { --seat-accent: var(--space-danger); }
+  .friendly-hud { --seat-accent: var(--space-light); }
+  .battle-row { --seat-card: #3b99aa; --seat-card-fill: #132a3c; }
+  .enemy-row { --seat-card: #a26782; --seat-card-fill: #332539; }
+  :is(.unit-card, .unit-sidebar, .image-box, .image-button, .cipher-slots li) { border-radius: 3px 8px; }
+  .unit-sidebar { background: #0a192be8; border-color: #6b98c150; }
+  .cipher-slots li.occupied { border-color: #816cc1; }
+  .card-back, .cipher-slots li.occupied:not([data-cipher-visible]) {
+    background: radial-gradient(circle, #40d9f546 0 8%, transparent 9% 18%, #927be964 19% 22%, transparent 23%),
+      repeating-linear-gradient(135deg, #253858 0 4px, #182842 4px 8px);
+    border-color: #637eae;
+    color: #b6f5ff;
+  }
+  .card-surface[data-card-tone="audio"] { --card-ink: #8eebff; --card-fill: #17415b; }
+  .card-surface[data-card-tone="image"] { --card-ink: #ffdfa2; --card-fill: #453a3b; }
+  .card-surface[data-card-tone="cipher"] { --card-ink: #cfbaff; --card-fill: #352857; }
+  .end-turn:not(:disabled) { background: linear-gradient(115deg, #ecc174, #ffdf99); color: #23190e; border-color: #ffe6b2; }
+  .end-turn:not(:disabled):hover { background: #ffe0a2; }
+  .turn-notice { color: #d3fcff; background: #0a1e32f5; border-color: #5eafcc; }
+
+  :is(.choice-panel, .discard-panel, .unit-drawer, .replay-inspector, .choice-resume) {
+    border-color: #547ea0;
+    background: linear-gradient(140deg, #152b45, #0c192b 58%);
+  }
+  :is(.choice-panel, .discard-panel, .lobby-panel:is(dialog)) { border-radius: 5px 13px; box-shadow: inset 0 1px #8cdaff36, 0 12px 38px #040a14c7; }
+  :is(.choice-scrim, .replay-overlay) { background: #030a17cf; }
+  dialog::backdrop { background: #030a17cf; }
+  .cipher-prompt { border-color: #8172c3; background: #29204481; }
+  .view-option:focus-visible { outline-color: var(--space-light); }
+
+  @media (max-width: 799px) {
+    #root:has(.game > .battle-layout, .team-battle) { background-size: 100% 100%, auto max(100dvh, 100vw); background-color: var(--space-ink); }
+  }
+}

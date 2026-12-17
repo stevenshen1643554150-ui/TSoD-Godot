@@ -1,0 +1,100 @@
+dialog.reward-reveal {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: clamp(12px, 3vmin, 32px);
+  border: 0;
+  background: transparent;
+  color: #fff3d4;
+  cursor: pointer;
+}
+
+.reward-reveal[open] { display: grid; place-items: center; }
+dialog.reward-reveal::backdrop { background: radial-gradient(ellipse at center, #202743f2, #070a14f7 76%); }
+.reward-reveal-content {
+  display: grid;
+  justify-items: center;
+  gap: clamp(8px, 2.8vmin, 26px);
+  inline-size: min(100%, 34rem);
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+}
+.reward-reveal-content h2 { margin: 0; color: #ffe4a0; font-size: clamp(1.45rem, 5vmin, 2.8rem); }
+.reward-reveal-prize { display: grid; justify-items: center; gap: 12px; min-inline-size: 0; }
+.reward-reveal-prize p { margin: 0; font-weight: 750; font-size: clamp(1.15rem, 4.5vmin, 2rem); overflow-wrap: anywhere; }
+.reward-reveal-prize[data-type="coins"] p { font-size: clamp(1.75rem, 7vmin, 3.75rem); font-variant-numeric: tabular-nums; }
+.reward-reveal-prize .display-card-art {
+  inline-size: min(68vw, 52dvh, 20rem);
+  max-inline-size: 100%;
+  aspect-ratio: 1;
+  block-size: auto;
+  border: 2px solid #ffe4a0;
+  border-radius: 12px;
+  box-shadow: 0 0 36px #f4c77866;
+}
+.reward-reveal-prize .game-card-picture { inline-size: 100%; block-size: 100%; }
+.reward-reveal-prizes { max-inline-size: 100%; }
+.reward-reveal-prizes[data-multiple="true"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 12px;
+  inline-size: 100%;
+  max-block-size: min(60dvh, 29rem);
+  overflow: auto;
+  padding: 8px;
+  cursor: default;
+}
+.reward-reveal-prizes[data-multiple="true"] .reward-reveal-prize {
+  align-content: center;
+  padding: 12px 8px;
+  background: #10172de6;
+  border: 1px solid #ffe4a073;
+  border-radius: 12px;
+}
+.reward-reveal-prizes[data-multiple="true"] .reward-reveal-prize .display-card-art { inline-size: min(9rem, 27dvh); }
+.reward-reveal-prizes[data-multiple="true"] .reward-reveal-prize p { font-size: clamp(1rem, 4vmin, 1.4rem); }
+.reward-reveal-pack-icon {
+  color: #ffe4a0;
+  font-size: clamp(2.5rem, 12vmin, 5rem);
+  line-height: 1;
+  text-shadow: 0 0 22px #f4c77888;
+}
+.reward-reveal-avatar { width: clamp(44px, 16vmin, 100px); font-size: clamp(1.35rem, 5vmin, 3rem); }
+.reward-reveal-continue {
+  border: 0;
+  padding: 6px 12px;
+  background: transparent;
+  color: #f0dfbe;
+  font: inherit;
+  cursor: pointer;
+}
+.reward-reveal-continue:focus-visible { outline: 2px solid #ffe4a0; outline-offset: 3px; border-radius: 5px; }
+.reward-reveal[data-animate="true"] .reward-reveal-prize { animation: reward-reveal-rise 520ms cubic-bezier(.15,.65,.25,1) both; }
+.reward-reveal[data-animate="true"] .reward-reveal-content::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  inline-size: min(92vw, 72dvh, 40rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#ffe49f55 0deg 7deg, transparent 7deg 30deg);
+  mask-image: radial-gradient(black, transparent 69%);
+  animation: reward-reveal-rays 850ms ease-out both;
+  pointer-events: none;
+}
+@keyframes reward-reveal-rise { from { opacity: 0; transform: translateY(18px) scale(.8); } }
+@keyframes reward-reveal-rays {
+  from { opacity: 0; transform: rotate(-20deg) scale(.55); }
+  35% { opacity: .8; }
+  to { opacity: .32; transform: rotate(12deg) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reward-reveal[data-animate="true"] :is(.reward-reveal-prize, .reward-reveal-content::before) { animation: none; }
+}

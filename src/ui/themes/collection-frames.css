@@ -1,0 +1,84 @@
+:is(.collection-card, .detail-card-art, .detail-emblem)[data-collection-frame] {
+  position: relative;
+  --collection-rim-ink: color-mix(in srgb, var(--collection-rim-tone) 88%, var(--reading-ink));
+  --collection-rim-glint: color-mix(in srgb, var(--collection-rim-ink) 78%, white);
+  --collection-rim-edge: color-mix(in srgb, var(--collection-rim-ink) 82%, var(--edge));
+  --collection-rim-line: linear-gradient(var(--collection-rim-ink), var(--collection-rim-ink));
+  --collection-rim-highlight: linear-gradient(var(--collection-rim-glint), var(--collection-rim-glint));
+}
+
+:root[data-ui-theme] .collection-card[data-collection-frame]:not(:hover, [aria-pressed="true"]) {
+  border-color: var(--collection-rim-edge);
+}
+
+:is(.collection-card, .detail-card-art, .detail-emblem)[data-collection-frame]::before {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  inset: 3px;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+[data-collection-frame="unit"] { --collection-rim-tone: #728a9b; }
+[data-collection-frame="audio"] { --collection-rim-tone: #377eb6; }
+[data-collection-frame="image"] { --collection-rim-tone: #bb7c34; }
+[data-collection-frame="cipher"] { --collection-rim-tone: #3e8b6a; }
+[data-collection-frame="plugin"] { --collection-rim-tone: var(--plugin-card-edge, #a9495a); }
+
+/* The inner rims distinguish card types while the outer artwork follows the theme. */
+[data-collection-frame="unit"]::before {
+  border: 1px solid var(--collection-rim-edge);
+  border-inline: 3px solid var(--collection-rim-ink);
+  background:
+    var(--collection-rim-highlight) left top / 25% 2px,
+    var(--collection-rim-highlight) right top / 25% 2px,
+    var(--collection-rim-highlight) left bottom / 17% 2px,
+    var(--collection-rim-highlight) right bottom / 17% 2px;
+  background-repeat: no-repeat;
+}
+
+[data-collection-frame="audio"]::before {
+  border-inline: 1px solid var(--collection-rim-edge);
+  --audio-bars: repeating-linear-gradient(90deg, var(--collection-rim-ink) 0 2px, transparent 2px 4px);
+  background:
+    var(--audio-bars) center top / 36% 3px,
+    var(--audio-bars) center bottom / 36% 3px,
+    var(--collection-rim-highlight) center top / 100% 1px,
+    var(--collection-rim-highlight) center bottom / 100% 1px;
+  background-repeat: no-repeat;
+}
+
+[data-collection-frame="image"]::before {
+  border: 3px double var(--collection-rim-ink);
+  background: var(--collection-rim-highlight) center bottom / 42% 2px no-repeat;
+}
+
+[data-collection-frame="cipher"]::before {
+  border: 1px dashed var(--collection-rim-ink);
+  --cipher-corner: linear-gradient(45deg, transparent 32%, var(--collection-rim-glint) 34% 64%, transparent 66%);
+  background:
+    var(--cipher-corner) left top / 7px 7px,
+    var(--cipher-corner) right top / 7px 7px,
+    var(--cipher-corner) left bottom / 7px 7px,
+    var(--cipher-corner) right bottom / 7px 7px;
+  background-repeat: no-repeat;
+}
+
+[data-collection-frame="plugin"]::before {
+  --plugin-left: linear-gradient(135deg, transparent 26%, var(--collection-rim-glint) 28% 42%, transparent 44%);
+  --plugin-right: linear-gradient(315deg, transparent 26%, var(--collection-rim-glint) 28% 42%, transparent 44%);
+  border: 1px solid var(--collection-rim-edge);
+  background:
+    var(--plugin-left) left top / 12px 12px,
+    var(--plugin-right) right bottom / 12px 12px,
+    var(--collection-rim-line) left top / 43% 2px,
+    var(--collection-rim-line) right bottom / 43% 2px;
+  background-repeat: no-repeat;
+}
+
+:root[data-ui-theme="sci-fi"] {
+  [data-collection-frame="unit"] { --frame-art: var(--space-armor); }
+  [data-collection-frame="image"] { --frame-art: var(--space-projector); }
+  [data-collection-frame="cipher"] { --frame-art: var(--space-socket); }
+}

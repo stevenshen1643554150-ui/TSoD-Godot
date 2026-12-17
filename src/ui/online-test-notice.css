@@ -1,0 +1,67 @@
+.online-test-notice {
+  width: min(45rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  overflow: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  color: #eaf3ff;
+  background: #111b2b;
+  border: 1px solid #435b76;
+  border-radius: 18px;
+  box-shadow: 0 24px 80px #020711aa;
+}
+
+.online-test-notice::backdrop { background: #050a14db; }
+.online-test-notice-heading, .online-test-notice h1 { text-align: center; }
+.online-test-notice-heading {
+  padding-block-end: 1rem;
+  margin-block-end: 1rem;
+  border-block-end: 1px solid #384b63;
+}
+.online-test-notice-heading p { margin: 0; }
+.online-test-notice-brand { font-size: clamp(1.6rem, 5vw, 2.3rem); font-weight: 750; }
+.online-test-notice-subtitle { color: #b7c9e2; letter-spacing: .11em; }
+.online-test-notice-heading .online-test-notice-phase {
+  display: inline-block;
+  margin-block-start: .55rem;
+  padding: .2rem .55rem;
+  border: 1px solid #4d6887;
+  border-radius: 6px;
+  color: #cfe0f8;
+}
+.online-test-notice h1 { margin: 0 0 .85rem; font-size: 1.25rem; }
+.online-test-notice-sections {
+  display: grid;
+  gap: .75rem;
+  margin: 0;
+  padding: 1rem;
+  border-radius: 10px;
+  background: #0a1322;
+}
+.online-test-notice-sections dt { font-weight: 650; color: #d3e6ff; }
+.online-test-notice-sections dd { margin: .2rem 0 0; line-height: 1.45; color: #afc4df; }
+.online-test-notice-age {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  margin-block: 1rem;
+  font-weight: 700;
+}
+.online-test-notice-age strong {
+  padding: .35rem .65rem;
+  color: #ff9a9f;
+  border: 1px solid #bf717a;
+  border-radius: 8px;
+  font-size: 1.3rem;
+}
+.online-test-notice form { display: grid; gap: .65rem; }
+.online-test-notice form label { display: flex; align-items: flex-start; gap: .55rem; }
+.online-test-notice input[type='checkbox'] {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-block: .2em 0;
+  accent-color: #71c9ef;
+}
+.online-test-notice form .accent { margin-block-start: .25rem; }
+.online-test-notice > .lobby-button { display: block; margin-inline: auto; }

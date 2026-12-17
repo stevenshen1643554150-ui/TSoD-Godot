@@ -1,0 +1,98 @@
+.combat-explosion {
+  position: absolute; translate: -50% -50%; inline-size: var(--blast-size); aspect-ratio: 1;
+  pointer-events: none;
+}
+.combat-explosion > span, .blast-cloud i, .blast-debris { position: absolute; }
+.blast-halo {
+  inset: -9%; border-radius: 50%;
+  background: radial-gradient(circle, #fff4bfde 2%, #ffa446a0 22%, #fc5b2b58 42%, transparent 62%);
+  animation: blast-halo var(--blast-time) ease-out both;
+}
+.blast-flash {
+  inset: 14%;
+  clip-path: polygon(52% 1%, 61% 30%, 78% 17%, 75% 39%, 100% 43%, 82% 55%, 95% 77%, 69% 71%,
+    70% 97%, 52% 79%, 34% 99%, 32% 75%, 10% 85%, 19% 62%, 0 52%, 24% 43%, 16% 26%, 39% 31%);
+  background: radial-gradient(circle, #fffdf6 0 15%, #ffe098 31%, #fca446 51%, #fb69272a 69%);
+  animation: blast-flash var(--blast-time) ease-out both;
+}
+.blast-ring {
+  inset: 9%; border: 2px solid #ffc477; border-radius: 50%;
+  box-shadow: 0 0 10px #e78745, inset 0 0 5px #ffe4a8;
+  animation: blast-ring calc(var(--blast-time) * .68) ease-out both;
+}
+.blast-ring-outer { inset: -6%; border-color: #ffe3b197; animation-delay: calc(var(--blast-time) * .09); }
+.blast-cloud {
+  inset: 20%; filter: blur(2px);
+  animation: blast-cloud var(--blast-time) ease-out both;
+}
+.blast-cloud i {
+  inline-size: 58%; aspect-ratio: 1;
+  inset: var(--cloud-y, 0) auto auto var(--cloud-x, 20%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 54% 60%, #432638 8%, #a34a3b85 43%, transparent 72%);
+}
+.blast-cloud i:nth-child(2) { --cloud-x: 0; --cloud-y: 26%; }
+.blast-cloud i:nth-child(3) { --cloud-x: 43%; --cloud-y: 34%; }
+.blast-cloud i:nth-child(4) { --cloud-x: 27%; --cloud-y: 43%; }
+.blast-cloud i:nth-child(5) { --cloud-x: 41%; --cloud-y: 7%; }
+.blast-debris {
+  inset: 50% auto auto 50%; width: var(--debris-length); height: 2px;
+  border-radius: 50%; background: linear-gradient(90deg, transparent, #ffae50, #fff1b7);
+  rotate: var(--debris-angle); box-shadow: 0 0 4px #ff8e4a;
+  animation: blast-debris var(--blast-time) cubic-bezier(.15,.55,.24,1) both;
+}
+.mushroom-plume {
+  inset: -23% 6% 46%; opacity: 0; transform-origin: 50% 100%;
+  animation: mushroom-rise var(--blast-time) cubic-bezier(.15,.43,.40,1) both;
+}
+.mushroom-plume :is(i, span) { position: absolute; }
+.mushroom-stem {
+  inset: 30% 31% 1%;
+  background: radial-gradient(ellipse at 42% 73%, #ffc169a8, #c05a36ac 39%, #483444bd 71%, transparent 76%);
+  clip-path: polygon(36% 12%, 64% 9%, 75% 27%, 68% 47%, 96% 87%, 100% 100%, 0 100%, 21% 76%, 29% 56%, 24% 31%);
+  border-radius: 50%;
+}
+.mushroom-base {
+  inset: 83% 13% -5%; border-radius: 50%;
+  background: radial-gradient(ellipse, #ffe2a37d, #bb644d82 39%, #7d575197 56%, transparent 73%);
+}
+.mushroom-cap {
+  inset: 0 5% 29%; transform-origin: 50% 75%;
+  animation: mushroom-cap-open var(--blast-time) ease-out both;
+}
+.mushroom-cap i {
+  display: block; aspect-ratio: 1.05; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(ellipse at 43% 72%, #ffad68e8, #d86b43d9 35%, #794952d9 65%, #3c3145a3 80%, transparent 82%);
+}
+.mushroom-cap i:nth-child(3n) {
+  background: radial-gradient(ellipse at 57% 77%, #f9ad5ec9, #a15654e0 44%, #4f3a4bd9 77%, transparent 81%);
+}
+.mushroom-cap i:nth-child(3n + 1) {
+  background: radial-gradient(ellipse at 59% 77%, #e7894ce0, #9d5148e3 42%, #4e3546cc 76%, transparent 79%);
+}
+@keyframes mushroom-rise {
+  0%, 5% { opacity: 0; transform: scale(.2, .08); }
+  22% { opacity: .95; transform: scale(.45, .68); }
+  42% { opacity: 1; transform: scale(.98, .93); }
+  71% { opacity: .88; transform: translateY(-4%) scale(1.11, 1.07); }
+  100% { opacity: 0; transform: translateY(-16%) scale(1.32, 1.2); }
+}
+@keyframes mushroom-cap-open {
+  0%, 18% { opacity: 0; transform: translateY(36%) scale(.3, .72); }
+  49% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: .9; transform: translateY(-8%) scale(1.23, .95); }
+}
+@keyframes blast-halo { 0% { opacity: 0; scale: .2; } 13% { opacity: .9; } 100% { opacity: 0; scale: 1.27; } }
+@keyframes blast-flash { 0% { opacity: .1; scale: .17; } 14% { opacity: 1; scale: .95; } 51% { opacity: .2; } 100% { opacity: 0; scale: 1.22; } }
+@keyframes blast-ring { 0% { opacity: .93; scale: .18; } 32% { opacity: .85; } 100% { opacity: 0; scale: 1.23; } }
+@keyframes blast-cloud { 0%, 9% { opacity: 0; scale: .33; } 41% { opacity: .81; } 100% { opacity: 0; transform: translateY(-13%) scale(1.43); } }
+@keyframes blast-debris {
+  0% { opacity: 0; transform: scaleX(.24); }
+  13% { opacity: .95; }
+  100% { opacity: 0; translate: calc(var(--blast-size) * var(--debris-x)) calc(var(--blast-size) * var(--debris-y)); transform: scaleX(.62); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blast-debris, .blast-cloud, .blast-ring-outer { display: none; }
+  :is(.blast-flash, .blast-ring, .blast-halo) { animation: none; }
+  .mushroom-plume, .mushroom-cap { animation: none; opacity: .82; }
+}

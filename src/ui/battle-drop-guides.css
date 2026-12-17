@@ -1,0 +1,35 @@
+.battle-drop-guides {
+  position: fixed;
+  inset: 0;
+  z-index: 36;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.battle-drop-guides [data-drop-guide] {
+  --drop-outline: #7ef3ff;
+  position: absolute;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: clamp(2px, .35vmin, 4px) dashed var(--drop-outline);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--drop-outline) 10%, transparent);
+  box-shadow: inset 0 0 0 1px #0b1528, 0 0 0 1px #0b1528;
+}
+
+.battle-drop-guides [data-drop-guide="attack"] { --drop-outline: #ff9a82; }
+.battle-drop-guides [data-drop-guide="swap"] { --drop-outline: #ffda7c; }
+.battle-drop-guides [data-drop-guide="ability"] { --drop-outline: #d7b4ff; }
+.battle-drop-guides [data-drop-guide="pass"] { --drop-outline: #9ff5b2; }
+
+.battle-drop-guides span {
+  position: absolute;
+  inset: 3px auto auto 4px;
+  border-radius: 3px;
+  background: #101a2b;
+  padding: 1px 5px;
+  color: var(--drop-outline);
+  font-size: clamp(.72rem, 1.7vmin, .95rem);
+  font-weight: 800;
+  white-space: nowrap;
+}

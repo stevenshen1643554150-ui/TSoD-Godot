@@ -1,0 +1,240 @@
+.welcome-dialog {
+  width: min(420px, calc(100% - 24px)); margin: auto; color: inherit;
+}
+.welcome-dialog::backdrop { background: #0b1424e8; }
+.welcome-dialog h2 { margin-block-end: 12px; }
+.welcome-dialog form, .welcome-actions { display: grid; gap: 10px; margin-block-start: 12px; }
+.welcome-dialog .profile-error { margin-block-start: 6px; }
+.archive-reset-status { width: 100%; }
+
+.steven-guide {
+  position: fixed;
+  z-index: 12;
+  inset-inline-end: max(10px, env(safe-area-inset-right));
+  inset-block-start: max(clamp(48px, 9dvh, 108px), calc(env(safe-area-inset-top) + 32px));
+  inline-size: min(290px, calc(100% - 24px));
+  max-block-size: min(270px, 38dvh);
+  display: flex; flex-direction: column; gap: 5px; padding: 7px; min-inline-size: 0;
+  border: 1px solid #736954; border-radius: 10px; background: #182436; color: #dce7f2; text-align: start;
+  box-shadow: 0 5px 16px #08111b66;
+}
+.steven-guide[data-steven-placement="battle"] {
+  inset-block: auto max(12px, env(safe-area-inset-bottom));
+  inset-inline: max(clamp(54px, 6vw, 100px), calc(env(safe-area-inset-left) + 8px)) auto;
+  inline-size: min(270px, 28vw);
+}
+.steven-guide[data-collapsed] { inline-size: fit-content; }
+.steven-speaker {
+  display: flex; gap: 6px; align-items: center; inline-size: 100%; padding: 0;
+  color: #f1d39b; font-size: .82rem; text-align: start; border: 0; background: transparent;
+}
+.steven-speaker > span:last-child { margin-inline-start: auto; padding-inline: 5px; }
+.steven-speaker .player-skin-avatar { width: 24px; flex: none; }
+.steven-content { flex: 1 1 auto; min-block-size: 0; overflow: auto; scrollbar-width: thin; overscroll-behavior-y: contain; }
+.steven-content[hidden] { display: none; }
+@media (orientation: portrait) and (max-width: 760px) {
+  .steven-guide {
+    inset-block-start: max(112px, calc(env(safe-area-inset-top) + 90px));
+    inline-size: min(235px, 62vw);
+    max-block-size: min(195px, 29dvh);
+  }
+  .steven-guide[data-steven-placement="battle"] {
+    inset-block: auto max(clamp(132px, 21dvh, 185px), calc(env(safe-area-inset-bottom) + 106px));
+    inset-inline: auto max(8px, env(safe-area-inset-right));
+    inline-size: min(225px, 60vw);
+  }
+  .steven-guide[data-collapsed] { inline-size: fit-content; }
+}
+@media (orientation: landscape) and (max-height: 580px) {
+  .steven-guide {
+    inset-block-start: max(42px, calc(env(safe-area-inset-top) + 28px));
+    inline-size: min(218px, 32vw);
+    max-block-size: 42dvh;
+    padding: 5px;
+  }
+  .steven-guide[data-steven-placement="battle"] { inset-block-end: max(6px, env(safe-area-inset-bottom)); }
+  .steven-guide[data-collapsed] { inline-size: fit-content; }
+}
+.steven-bubble {
+  display: grid; align-content: start; gap: 4px; padding: 7px; inline-size: 100%;
+  border: 1px solid #344960; border-radius: 8px; background: #111c2c; text-align: start; color: #dce7f2;
+  font-size: .78rem; line-height: 1.45; overflow-wrap: anywhere;
+}
+.steven-bubble:hover { border-color: #bca37b; }
+.steven-bubble strong, .steven-explanation strong { color: #f1d39b; }
+.steven-bubble small { font-size: .7rem; color: #aebed1; }
+.steven-explanation { padding: 4px 7px; font-size: .77rem; line-height: 1.45; }
+.steven-explanation p { margin: 5px 0; }
+.steven-explanation strong { display: block; }
+.steven-why {
+  align-self: flex-start; padding: 3px 9px; border: 1px solid #8e714d; border-radius: 6px;
+  background: #4c3724; color: #fff1d0; font-size: .76rem;
+}
+.steven-why:hover { background: #65482e; }
+.tactical-advice-item { max-inline-size: 32ch; }
+.tactical-advice-item summary { cursor: pointer; }
+.tactical-advice-item summary:hover { text-decoration: underline; }
+.tactical-advice-item p { margin: 4px 0 0; }
+.game [data-tutorial-focus] { outline: 2px dashed #f2d391; outline-offset: 2px; }
+
+.tutorial-lesson {
+  box-sizing: border-box;
+  inline-size: min(295px, 100%);
+  min-inline-size: 0;
+  padding: 8px 10px;
+  border: 1px solid #aa8e5e;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #253950, #111e30 70%);
+  color: #eef4fc;
+  text-align: start;
+  box-shadow: inset 0 1px 0 #f6d69d42, 0 4px 12px #080f1c63;
+}
+.tutorial-lesson[data-placement="battle"] {
+  position: fixed;
+  z-index: 12;
+  inset-block-start: var(--choice-resume-top, calc(var(--header-height) + 10px));
+  inset-inline-end: max(8px, env(safe-area-inset-right));
+  inline-size: min(295px, 25vw);
+  max-block-size: min(40dvh, 295px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.tutorial-lesson[data-placement="opening"], .tutorial-lesson[data-placement="choice"] {
+  inline-size: min(510px, 100%);
+  margin: 0 auto 6px;
+}
+.tutorial-lesson[data-placement="settlement"] { margin: 8px auto; }
+.tutorial-lesson[data-collapsed] { inline-size: fit-content; }
+.tutorial-lesson-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ffe2aa;
+  font-size: .86rem;
+  text-align: start;
+}
+.tutorial-lesson-header .player-skin-avatar { inline-size: 24px; flex: none; }
+.tutorial-lesson-meter { display: flex; gap: 3px; margin-inline-start: auto; }
+.tutorial-lesson-meter i {
+  display: block;
+  inline-size: clamp(8px, 1.1vw, 15px);
+  block-size: 4px;
+  border-radius: 2px;
+  background: #61728a;
+}
+.tutorial-lesson-meter i[data-done] { background: #ffd58a; }
+.tutorial-lesson-count { color: #e4ecf7; font-size: .73rem; font-variant-numeric: tabular-nums; }
+.tutorial-lesson-body { padding-block-start: 5px; font-size: .82rem; line-height: 1.4; }
+.tutorial-lesson-message > strong { color: #ffe2aa; font-size: .92rem; }
+.tutorial-lesson-message > p { margin: 3px 0 0; overflow-wrap: anywhere; }
+.tutorial-lesson-action {
+  display: block;
+  margin-block-start: 5px;
+  padding: 2px 6px;
+  border-inline-start: 2px solid #ffd58a;
+  background: #31455b;
+  color: #ffebc5;
+  overflow-wrap: anywhere;
+}
+.tutorial-lesson-list-toggle {
+  margin-block-start: 5px;
+  padding: 1px 0;
+  background: transparent;
+  border: 0;
+  color: #dae9ff;
+  font-size: .75rem;
+  text-decoration: underline;
+}
+.tutorial-lesson-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 9px;
+  padding: 0;
+  margin: 4px 0 0;
+  list-style: none;
+}
+.tutorial-lesson-list li { font-size: .75rem; }
+.tutorial-lesson-list li > span:first-child { margin-inline-end: 4px; }
+.tutorial-lesson-list li:is([data-done], [aria-current]) { color: #ffe2aa; }
+.game[data-tutorial] [data-tutorial-focus] { outline: 2px solid #ffd58a; outline-offset: 2px; }
+.tutorial-spotlight { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 14; pointer-events: none; }
+.tutorial-action-pointer {
+  position: fixed; width: 26px; height: 28px; z-index: 16; pointer-events: none;
+  transform: translate(-50%, -100%);
+  animation: tutorial-action-bob 1s ease-in-out infinite alternate;
+  filter: drop-shadow(0 1px 3px #20150ccc);
+}
+.tutorial-action-pointer[data-below] { transform: translate(-50%, -100%) rotate(180deg); }
+@keyframes tutorial-action-bob { from { translate: 0 -4px; } to { translate: 0 1px; } }
+@media (prefers-reduced-motion: reduce) { .tutorial-action-pointer { animation: none; } }
+.game[data-tutorial-area="life"] .hero-life,
+.game[data-tutorial-area="lanes"] .battle-row .unit-card,
+.game[data-tutorial-area="piles"] :is(.resources, .hand-tray),
+.game[data-tutorial-area="turn"] :is(.turn, .hero-energy),
+.game[data-tutorial-area="hand"] .hand-tray [data-battle-hand-slot],
+.game[data-tutorial-area="resources"] .energy-burden,
+.game[data-tutorial-area="keywords"] .battle-keywords { outline: 2px solid #ffd58a; outline-offset: 2px; }
+.tutorial-course-guide .tutorial-lesson-count { margin-inline-start: auto; }
+.tutorial-course-controls { display: flex; flex-wrap: wrap; gap: 5px; margin-block-start: 5px; }
+.tutorial-course-continue { margin-inline-start: auto; }
+
+@media (orientation: portrait) and (max-width: 760px) {
+  .tutorial-lesson[data-placement="battle"] {
+    inline-size: min(245px, 61vw);
+    max-block-size: 27dvh;
+  }
+}
+@media (orientation: landscape) and (max-height: 580px) {
+  .tutorial-lesson[data-placement="battle"] { inline-size: min(235px, 31vw); max-block-size: 40dvh; }
+  .tutorial-lesson { padding: 4px 7px; }
+  .tutorial-lesson-header .player-skin-avatar { inline-size: 20px; }
+  .tutorial-lesson-body { font-size: .76rem; }
+}
+.tutorial-lesson[data-placement="battle"][data-collapsed] { inline-size: fit-content; }
+
+
+.tutorial-rules {
+  box-sizing: border-box;
+  width: min(840px, calc(100vw - 24px));
+  max-height: 90dvh;
+  padding: clamp(10px, 2vw, 22px);
+  margin: auto;
+  overflow: hidden;
+  color: var(--text, inherit);
+}
+.tutorial-rules[open] { display: flex; flex-direction: column; gap: 12px; }
+.tutorial-rules::backdrop { background: #0b1424a8; }
+.tutorial-rules-header, .tutorial-rules-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  gap: 8px;
+}
+.tutorial-rules-header h2 { margin: 0 0 3px; }
+.tutorial-rules-body { display: grid; grid-template-columns: minmax(118px, 1fr) minmax(0, 3fr); gap: 12px; min-height: 0; }
+.tutorial-rules-lessons, .tutorial-rules-content { overflow-y: auto; overscroll-behavior: contain; }
+.tutorial-rules-lessons, .tutorial-rules-question { display: grid; align-content: start; gap: 5px; }
+.tutorial-rules-lessons button, .tutorial-rules-question button { text-align: start; white-space: normal; }
+.tutorial-rules-lessons button[aria-current], .tutorial-rules-question button[aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.tutorial-rules-content { padding-inline-end: 4px; }
+.tutorial-rules-content h3 { margin: 0; }
+.tutorial-rules-content p { line-height: 1.5; margin-block: 6px; }
+.tutorial-rules-trial { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-block: 9px; }
+.tutorial-rules-trial output { flex-basis: 100%; }
+.tutorial-rules-question { border: 1px solid var(--edge, currentColor); border-radius: 6px; padding: 8px; margin-block: 10px 0; }
+.tutorial-rules-question legend { padding-inline: 5px; }
+.tutorial-rules-content .preview-keywords { max-height: none; }
+.tutorial-rules-entry { margin-block-start: 4px; }
+@media (max-width: 560px) {
+  .tutorial-rules-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px; }
+  .tutorial-rules-lessons { grid-auto-flow: column; overflow-x: auto; }
+  .tutorial-rules-lessons button { white-space: nowrap; }
+}

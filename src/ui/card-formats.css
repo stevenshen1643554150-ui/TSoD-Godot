@@ -1,0 +1,191 @@
+/* Reading a description always uses the uncropped original. */
+:is(.card-preview, .discard-details, .team-popup) > .display-card-art.preview-art {
+  aspect-ratio: 1;
+  block-size: auto;
+  flex: none;
+}
+:is(.card-preview, .discard-details, .team-popup) .preview-art .game-card-picture img,
+:is(.card-details, .related-card-list) :is(.detail-card-art, .related-card-art, .detail-unit-art) img {
+  object-fit: contain;
+  transform: none;
+}
+.discard-details > .preview-art {
+  float: inline-start;
+  inline-size: min(20dvh, 26%, 140px);
+  margin-inline-end: 10px;
+}
+
+/* Cards offered to the player use the hand format, including text-only options. */
+.game :is(.opening-group-cards, .opening-cards) > .card {
+  aspect-ratio: var(--battle-card-ratio);
+  block-size: auto;
+  align-self: center;
+  min-block-size: 0;
+  box-shadow: var(--card-glass-shadow);
+}
+.game :is(.opening-group-cards, .opening-cards, .team-opening) .hand-glyph {
+  position: absolute;
+  inset: 2px;
+  inline-size: auto;
+  block-size: auto;
+}
+:is(
+    .opening-group-cards,
+    .opening-cards,
+    .team-opening,
+    .team-choice-art,
+    .view-art-space,
+    .discard-emblem,
+    .deck-peek-face,
+    .collection-card,
+    .arena-choice-art
+  )
+  :is(.game-card-picture img, .game-art-frame > img, .unit-full-art),
+.reward-reveal-prize:is([data-type='card'], [data-type='unit']) .game-card-picture img {
+  object-fit: cover;
+}
+.discard-grid .discard-emblem,
+.discard-preview .discard-emblem,
+.deck-peek-face.card-art,
+.collection-card :is(.collection-unit-art, .collection-legacy-art),
+.arena-choice .arena-choice-art,
+.reward-reveal-prize:is([data-type='card'], [data-type='unit']) .display-card-art {
+  aspect-ratio: var(--battle-card-ratio);
+  overflow: hidden;
+}
+
+.choice-panel .choice-option-row[data-slots],
+.team-popup .team-choice {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(7px, 1vw, 14px);
+  height: auto;
+  padding-block: 4px 10px;
+}
+.choice-panel .choice-option-row[data-slots] > .view-option,
+.team-popup .team-choice > .team-choice-option {
+  position: relative;
+  inset: auto;
+  translate: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex: 0 1 clamp(92px, 21dvh, 174px);
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: var(--battle-card-ratio);
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  border-radius: 7px;
+  isolation: isolate;
+  font-size: clamp(0.72rem, 1.6dvh, 1rem);
+  box-shadow: var(--card-glass-shadow, 0 3px 0 #32455c, 0 6px 9px #0006);
+}
+.team-popup .team-choice > .team-choice-option {
+  flex-basis: min(calc((100% - 42px) / 4), 132px);
+}
+@media (max-width: 560px) {
+  .team-popup .team-choice > .team-choice-option {
+    flex-basis: min(45%, 132px);
+  }
+}
+.choice-panel .view-option .view-art-space,
+.team-choice-option .team-choice-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.choice-panel .view-art-space > .display-card-art,
+.team-choice-option .team-choice-art > .display-card-art {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+:is(.choice-panel .view-option, .team-choice-option) > :is(.view-option-label, .view-option-type) {
+  width: 100%;
+  padding: 4px;
+  background: #091625e6;
+  color: #fff;
+  text-align: center;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+:is(.choice-panel .view-option, .team-choice-option) > .view-option-type {
+  color: #c9e5ff;
+  font-size: 0.8em;
+  padding-top: 0;
+}
+@media (max-width: 560px) and (orientation: portrait) {
+  .choice-panel .choice-option-row[data-slots] {
+    flex-wrap: wrap;
+  }
+  .choice-panel .choice-option-row[data-slots] > .view-option {
+    flex-basis: min(46%, 158px);
+  }
+}
+
+/* The rim travels with each face, including during flips and shattering. */
+.fx-card-process[data-card-process] :is(.fx-process-face, .fx-process-back),
+.fx-hand-arrival > :is(.display-card-art, .card-back),
+.fx-effect .fx-flying-card,
+.battle-showcase .showcase-face > .display-card-art {
+  box-shadow: var(--card-glass-shadow, 0 0 0 1px #aacadb, 0 4px 0 #203147, 0 5px 0 #7795ac, 0 9px 13px #050710aa);
+  border: 1px solid var(--card-glass-rim, #a5bed4);
+  border-radius: var(--process-radius, 6px);
+  overflow: hidden;
+}
+/* The showcase uses the uncropped square original. Round the image itself
+   instead of compositing nested rounded clips during the flight. */
+.battle-showcase .showcase-face > .display-card-art,
+.battle-showcase .showcase-face .game-card-picture {
+  border-radius: 0;
+  overflow: visible;
+}
+.battle-showcase .showcase-face .game-card-picture img {
+  border-radius: max(0px, calc(var(--process-radius, 6px) - 1px));
+}
+.fx-card-process[data-card-process] .fx-process-face {
+  display: block;
+}
+/* The intact reveal keeps its thickness. The burning print has no separate
+   rim or flip side left behind as the mask eats through the paper. */
+.fx-card-process[data-card-process='burn'] .fx-process-face,
+.fx-card-process[data-card-process='burn'] .fx-process-face::before {
+  animation: consume-card-rim calc(var(--finish-time) * .08) linear var(--finish-at) forwards;
+}
+@keyframes consume-card-rim {
+  to { border-color: transparent; box-shadow: none; }
+}
+.fx-card-process[data-card-process] .fx-process-face > :is(.display-card-art, .card-back) {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.fx-card-process[data-card-process] .fx-process-face strong {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(transparent, #081322ed 48%);
+  padding: 20px 4px 7px;
+  border-radius: 0;
+}
+.fx-card-process :is(.fx-process-face, .fx-process-back)::before,
+.fx-hand-arrival > .display-card-art::before,
+.battle-showcase .showcase-face > .display-card-art::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 2px #c7e9ff66,
+    inset 0 1px 2px #fff9,
+    inset 0 -3px 3px #16213788;
+}

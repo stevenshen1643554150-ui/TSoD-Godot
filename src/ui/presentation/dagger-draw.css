@@ -1,0 +1,58 @@
+.dagger-draw { position: absolute; pointer-events: none; z-index: 4; }
+.dagger-arrival {
+  position: absolute;
+  animation: dagger-arrival var(--dagger-flight) ease-out both;
+}
+@keyframes dagger-arrival {
+  0% { opacity: 0; transform: translate(var(--dagger-from-x),var(--dagger-from-y)) rotate(-9deg) scale(.66); }
+  15% { opacity: 1; }
+  48% { transform: translate(calc(var(--dagger-from-x) * .50),calc(var(--dagger-from-y) * .50 - var(--dagger-arc))) rotate(7deg) scale(.93); }
+  81% { transform: translate(calc(var(--dagger-from-x) * .10),calc(var(--dagger-from-y) * .10 - var(--dagger-arc) * .26)) rotate(4deg) scale(1.02); }
+  100% { opacity: 1; transform: none; }
+}
+.dagger-knife-track, .dagger-sheath-track {
+  position: absolute; display: block; width: var(--dagger-size); aspect-ratio: 142 / 62;
+  transform-origin: 40% 50%;
+}
+.dagger-knife-track { animation: dagger-knife-lift var(--dagger-time) linear var(--dagger-flight) both; }
+.dagger-sheath-track { animation: dagger-sheath-drop var(--dagger-time) linear var(--dagger-flight) both; }
+.dagger-knife, .dagger-sheath { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 3px 4px #090b19b7); }
+.dagger-glint { opacity: 0; filter: drop-shadow(0 0 5px #ffe2a0); animation: dagger-glint var(--dagger-time) linear var(--dagger-flight) both; }
+.dagger-glint path:first-child {
+  stroke-dasharray: .35 1;
+  animation: dagger-edge-sweep var(--dagger-time) linear var(--dagger-flight) both;
+}
+@keyframes dagger-knife-lift {
+  0% { opacity: 1; transform: translate(-50%,-50%) rotate(146deg) scale(.91); }
+  10% { opacity: 1; transform: translate(-50%,-50%) rotate(152deg) scale(.96); }
+  29% { transform: translate(-50%,-50%) rotate(180deg); animation-timing-function: ease-out; }
+  41% { transform: translate(calc(-50% + var(--dagger-size) * .15), calc(-50% - var(--dagger-size) * .018)) rotate(184deg); animation-timing-function: ease-in; }
+  57% { transform: translate(calc(-50% + var(--dagger-size) * .20), calc(-50% - var(--dagger-size) * .19)) rotate(244deg); animation-timing-function: ease-out; }
+  72% { transform: translate(calc(-50% + var(--dagger-size) * .045), calc(-50% - var(--dagger-size) * .17)) rotate(319deg); }
+  79%, 89% { opacity: 1; transform: translate(calc(-50% + var(--dagger-size) * .045), calc(-50% - var(--dagger-size) * .115)) rotate(315deg); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dagger-size) * .09), calc(-50% - var(--dagger-size) * .17)) rotate(315deg); }
+}
+@keyframes dagger-sheath-drop {
+  0% { opacity: 1; transform: translate(-50%,-50%) rotate(146deg) scale(.91); }
+  10% { opacity: 1; transform: translate(-50%,-50%) rotate(152deg) scale(.96); }
+  29% { transform: translate(-50%,-50%) rotate(180deg); animation-timing-function: ease-in; }
+  41% { transform: translate(calc(-50% - var(--dagger-size) * .18), calc(-50% + var(--dagger-size) * .03)) rotate(172deg); animation-timing-function: ease-in; }
+  53% { opacity: 1; transform: translate(calc(-50% - var(--dagger-size) * .29), calc(-50% + var(--dagger-size) * .22)) rotate(147deg); }
+  74%, 100% { opacity: 0; transform: translate(calc(-50% - var(--dagger-size) * .43), calc(-50% + var(--dagger-size) * .80)) rotate(113deg); }
+}
+@keyframes dagger-glint {
+  0%, 74% { opacity: 0; }
+  82% { opacity: 1; }
+  90%, 100% { opacity: 0; }
+}
+@keyframes dagger-edge-sweep {
+  0%, 75% { stroke-dashoffset: .35; }
+  88%, 100% { stroke-dashoffset: -.94; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dagger-arrival { animation: none; }
+  .dagger-knife-track { transform: translate(-50%,-50%) rotate(315deg); animation-name: dagger-still; }
+  .dagger-sheath-track { transform: translate(calc(-50% - var(--dagger-size) * .28),calc(-50% + var(--dagger-size) * .25)) rotate(158deg); animation-name: dagger-still; }
+  .dagger-glint path:first-child { animation: none; }
+}
+@keyframes dagger-still { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }

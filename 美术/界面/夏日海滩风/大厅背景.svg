@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810">
+<defs>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#56b6ca"/><stop offset=".56" stop-color="#92d7d7"/><stop offset="1" stop-color="#c6e9de"/></linearGradient>
+<pattern id="sand" width="102" height="87" patternUnits="userSpaceOnUse"><path d="M7 10h3m38 39h4m39-18h3m-74 47h3m50 2h2" fill="none" stroke="#bc9364" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/></pattern>
+<g id="parasol">
+<path d="M0-110 13 66" stroke="#fff2d3" stroke-width="7" stroke-linecap="round"/>
+<path d="M-85-21Q-82-103-1-110q80 0 103 78-45-5-91 8-55-3-96 3Z" fill="#f7e4b6" stroke="#faf5e5" stroke-width="3"/>
+<path d="M-85-21q1-69 84-89-51 22-48 85Zm96-3q23-53-12-86 60 20 69 74 16 0 34 4-27-75-103-78 9 40 12 86Z" fill="#d97b67"/>
+<path d="M-45-25Q-46-79-1-110M38-30Q30-77-1-110" fill="none" stroke="#fff4d9" stroke-width="2"/>
+</g>
+</defs>
+<rect width="1440" height="810" fill="#f1dfb9"/>
+<rect width="1440" height="810" fill="url(#sand)"/>
+<path d="M0 0h1440v249q-174 15-334-22-175-40-396-4Q441 265 233 219 116 197 0 256Z" fill="url(#sea)"/>
+<path d="M0 256q116-59 233-37 208 46 477 4 221-36 396 4 160 37 334 22" fill="none" stroke="#fcf6e3" stroke-width="15" stroke-opacity=".8"/>
+<path d="M0 273q116-55 233-33 208 46 477 4 221-36 396 4 160 37 334 22M0 169q189-63 334-10 101 29 284 0 142-30 279-21t330 30q137 10 213-10M0 110q149-39 257-19t223 24" fill="none" stroke="#ecfff7" stroke-width="3" opacity=".49"/>
+<path d="M42 618q48 18 88 83m39-86q-24 68-39 86" fill="none" stroke="#a69056" stroke-width="4" opacity=".56"/>
+<use href="#parasol" transform="translate(166 409) rotate(14) scale(1.06)"/><use href="#parasol" transform="translate(1243 655) rotate(-15) scale(1.22)"/>
+<path d="M110 734q24-11 46 12-18 21-45 11-11-10-1-23Z" fill="#dcab8e" stroke="#f9efd9" stroke-width="3"/><path d="m116 735 9 22m0-24 8 23m1-22 8 17" stroke="#9d735e" opacity=".48"/>
+</svg>

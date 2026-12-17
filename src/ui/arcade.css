@@ -1,0 +1,200 @@
+.lobby-missions .arcade-entry {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  gap: .6rem;
+}
+.arcade-entry > span { font-size: 1.35em; }
+.arcade { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; min-width: 0; }
+.arcade-tabs, .arcade-action-row { display: flex; gap: .3rem; }
+.arcade-tabs { padding-bottom: .35rem; }
+.arcade-tabs button { flex: 1; min-width: 0; white-space: nowrap; }
+.arcade-layout { display: grid; grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); gap: .4rem; min-height: 0; }
+.arcade-stage {
+  --arcade-control-ink: #f5f7fb;
+  --arcade-control-surface: #19394b;
+  --arcade-control-active: #245247;
+  --arcade-error: #ffc2bd;
+  display: grid;
+  align-content: center;
+  min-height: 0;
+  min-width: 0;
+  padding: .35rem;
+  border: 1px solid #638c8a;
+  border-radius: 11px;
+  background-color: #194945;
+  background-image: radial-gradient(ellipse at center, #194945, #102832 74%, #111c29);
+  color: var(--arcade-control-ink);
+}
+.arcade-controls { display: grid; align-content: start; gap: .28rem; min-width: 0; font-size: .8rem; }
+.arcade-controls p, .arcade-result, .arcade-balance { margin: 0; }
+.arcade-balance { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arcade-stake { box-sizing: border-box; width: 100%; min-width: 0; height: 25px; padding: 2px 6px; color: inherit; border: 1px solid #729c9c; border-radius: 4px; background: #16263a; }
+.arcade-reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 5px; justify-self: center; }
+.arcade-reel {
+  display: grid;
+  place-items: center;
+  aspect-ratio: .93;
+  border: 2px solid #d1a66b;
+  border-radius: .55rem;
+  background: linear-gradient(#44525e, #faf2e0 32% 66%, #5c6470);
+  color: #453234;
+  box-shadow: inset 0 0 12px #20192399;
+  overflow: hidden;
+  font-size: 1.85rem;
+  font-weight: 900;
+}
+.arcade-reel[data-rolling] span { animation: arcade-roll .15s linear infinite; }
+@keyframes arcade-roll { from { transform: translateY(-4%); } to { transform: translateY(13%); } }
+.arcade-payouts { margin: .16rem 0 0; }
+.arcade-payouts div { display: flex; justify-content: space-between; gap: .2rem; padding: .13rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+.arcade-payouts dd { margin: 0; font-weight: 700; white-space: nowrap; }
+.arcade-result { min-height: 1.25em; text-align: center; font-size: .8rem; }
+.arcade-reels + .arcade-result { margin-top: .4rem; }
+[data-arcade-game="race"] .arcade-layout { grid-template-columns: minmax(0, 1fr); }
+[data-arcade-game="race"] .arcade-stage { grid-template-rows: minmax(0, 1fr) 1.15rem; align-content: stretch; gap: .3rem; }
+.arcade-race {
+  width: auto; height: 100%; max-width: 100%; aspect-ratio: 1; box-sizing: border-box;
+  justify-self: center; position: relative; overflow: hidden;
+  border: 2px solid #87b4b0; border-radius: 3px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 9%, #82e1d014 9% 10%),
+    repeating-linear-gradient(90deg, transparent 0 9%, #82e1d014 9% 10%),
+    #112c39;
+}
+.arcade-race-hand {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  width: var(--hand-size);
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1px solid #f0f5f7;
+  font-size: .68rem;
+  line-height: 1;
+}
+.arcade-race-hand[data-hand=rock] { background: #4d5f78; }
+.arcade-race-hand[data-hand=paper] { background: #2f8e75; }
+.arcade-race-hand[data-hand=scissors] { background: #b05258; }
+.arcade-race-wager {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .4rem;
+  background: radial-gradient(ellipse at center, #101e31df 13%, #112c39a0 65%, transparent);
+}
+.arcade-race-wager > div { display: grid; grid-template-columns: minmax(50px, 84px) 36px; gap: .32rem; align-items: stretch; }
+.arcade-race-wager .arcade-balance { max-width: 100%; font-size: .8rem; }
+.arcade-race-status { display: flex; align-items: center; justify-content: center; gap: .4rem; min-width: 0; }
+.arcade-race-status .arcade-balance { flex-shrink: 0; font-size: .72rem; }
+.arcade-race-status .arcade-result { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arcade-race-wager .arcade-stake { height: 100%; text-align: center; }
+.arcade-race-wager .arcade-race-pick { display: grid; place-items: center; padding-inline: 0; font-size: 1.15rem; }
+.arcade-gesture { display: grid; place-items: center; width: 1.25em; height: 1.25em; line-height: 1; font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
+[data-hand="rock"] > .arcade-gesture { filter: grayscale(1) brightness(.26) drop-shadow(0 0 1px #a8bac9); }
+.arcade-table-idle { font-size: 2rem; text-align: center; }
+.arcade-table-idle > span { color: #f59797; }
+[data-arcade-game="blackjack"] .arcade-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+[data-arcade-game="blackjack"] .arcade-controls { grid-template-columns: 1fr auto minmax(0, 3rem) auto; align-items: center; }
+.arcade-blackjack { display: grid; gap: .25rem; min-width: 0; font-size: .81rem; }
+.arcade-blackjack h3 { margin: 0; font-size: .8rem; }
+.arcade-dealer { display: flex; align-items: baseline; gap: .5rem; padding-inline: .25rem; }
+.arcade-dealer h3 { white-space: nowrap; }
+.arcade-dealer-ranks { display: flex; flex-wrap: wrap; gap: .05rem .42rem; font-weight: 700; line-height: 1.15; }
+.arcade-dealer-ranks [data-red] { color: #ff9b9b; }
+.arcade-hands { display: grid; gap: .3rem; }
+.arcade-hands[data-split] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.arcade-hand { min-width: 0; border: 1px solid #82b9a455; border-radius: 5px; padding: .18rem; }
+.arcade-hand[aria-current] { outline: 2px solid #e8c989; }
+.arcade-playing-cards { display: flex; gap: .15rem; margin-top: .15rem; }
+.arcade-playing-card {
+  flex: 0 1 30px; min-width: 0; height: 33px;
+  display: grid; place-items: center; align-content: center;
+  border: 1px solid #d3c0a4; border-radius: 4px; background: #fff9ec; color: #242d39;
+  line-height: .95;
+}
+.arcade-hands[data-split] .arcade-playing-card { height: 25px; font-size: .68rem; flex-basis: 23px; }
+.arcade-playing-card i { font-style: normal; }
+.arcade-playing-card[data-red] { color: #a3323d; }
+.arcade-action-error { margin: 0; font-size: .74rem; }
+[data-arcade-game="blackjack"] .arcade-action-error { grid-column: 1 / -1; }
+.arcade-jackpot-notice { border-color: #d5a54b; }
+.game-corner {
+  position: fixed;
+  inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) auto;
+  z-index: 85;
+  inline-size: min(370px, calc(100vw - 24px));
+  max-block-size: calc(100dvh - 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+.game-corner > * { pointer-events: auto; }
+.game-corner .plaza-toast-stack { position: static; width: 100%; min-block-size: 0; max-block-size: none; }
+.arcade-dock {
+  --arcade-panel: var(--panel, #19253a);
+  --arcade-ink: var(--reading-ink, #eef6ff);
+  --arcade-control-ink: var(--arcade-ink);
+  --arcade-control-surface: color-mix(in srgb, var(--arcade-ink) 7%, var(--arcade-panel));
+  --arcade-control-active: color-mix(in srgb, var(--arcade-ink) 15%, var(--arcade-panel));
+  --arcade-error: color-mix(in srgb, var(--arcade-ink) 76%, #d45059);
+  --arcade-side: min(366px, calc(100vw - 24px), calc(100dvh - 24px));
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: var(--arcade-side);
+  height: var(--arcade-side);
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--edge, #879fbe);
+  border-radius: 10px;
+  background: var(--arcade-panel);
+  color: var(--arcade-ink);
+  box-shadow: 0 12px 30px #04091ab0;
+}
+.arcade-dock[data-minimized] { width: 46px; height: 46px; border: 0; }
+.arcade-dock-reopen { width: 100%; height: 100%; padding: 0; }
+.arcade-dock-header {
+  display: flex; align-items: center; gap: .35rem;
+  padding: 4px 6px 4px .65rem;
+  border-bottom: 1px solid #8fa8c460;
+}
+.arcade-dock-header strong { margin-right: auto; }
+.arcade-dock-header button { min-width: 29px; min-height: 29px; padding: 0; }
+.arcade-dock-body { flex: 1; min-height: 0; overflow: clip; padding: .4rem; container-type: inline-size; }
+.arcade-dock-body button { padding: .21rem .34rem; min-height: 0; font-size: .79rem; }
+.arcade-dock-error { padding-inline: .5rem; margin: .25rem 0; }
+:root .arcade-dock :is(.arcade-dock-header strong, .arcade-stake-label, .arcade-payouts dt, .arcade-payouts dd) { color: var(--arcade-ink); }
+:root .arcade-dock :is(.arcade-result, .arcade-blackjack h3, .arcade-blackjack small) { color: var(--arcade-control-ink); }
+:root .arcade-dock :is(.arcade-action-error, .arcade-dock-error) { color: var(--arcade-error); }
+:root .arcade-dock :is(.arcade-dock-body, .arcade-dock-header) :is(.lobby-button, .arcade-stake) {
+  color: var(--arcade-control-ink);
+  background: var(--arcade-control-surface);
+  border-color: color-mix(in srgb, var(--arcade-control-ink) 40%, var(--arcade-control-surface));
+}
+:root .arcade-dock .arcade-dock-body .lobby-button.accent {
+  color: var(--arcade-control-ink);
+  background: var(--arcade-control-active);
+  border-color: color-mix(in srgb, var(--arcade-control-ink) 63%, var(--arcade-control-active));
+  font-weight: 650;
+}
+:root .arcade-dock :is(.arcade-dock-body, .arcade-dock-header) .lobby-button:disabled {
+  opacity: 1;
+  color: color-mix(in srgb, var(--arcade-control-ink) 75%, var(--arcade-control-surface));
+  border-style: dashed;
+}
+:root .arcade-dock :is(.arcade-dock-body, .arcade-dock-header) .lobby-button:not(:disabled):is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--arcade-control-ink) 9%, var(--arcade-control-active));
+  border-color: var(--arcade-control-ink);
+}
+@container (max-width: 290px) {
+  .arcade-tabs button { font-size: .72rem; }
+  .arcade-tabs button span { display: none; }
+  .arcade-hands[data-split] .arcade-playing-card { height: 21px; }
+  .arcade-controls, .arcade-result { font-size: .72rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcade-reel[data-rolling] span { animation: none; }
+}

@@ -1,0 +1,449 @@
+{
+  "revision": "69180e02-a63c-42b4-95d4-930297fdbfd2",
+  "registration": {
+    "skins": [
+      {
+        "id": "爱丽丝",
+        "name": "爱丽丝",
+        "artwork": "爱丽丝",
+        "contentRating": 2
+      },
+      {
+        "id": "慧敏",
+        "name": "慧敏",
+        "artwork": "慧敏",
+        "contentRating": 7
+      },
+      {
+        "id": "琉璃",
+        "name": "琉璃",
+        "artwork": "琉璃",
+        "contentRating": 8
+      },
+      {
+        "id": "美玲",
+        "name": "美玲",
+        "artwork": "美玲",
+        "contentRating": 6
+      },
+      {
+        "id": "美咲",
+        "name": "美咲",
+        "artwork": "美咲",
+        "contentRating": 7
+      },
+      {
+        "id": "时允",
+        "name": "时允",
+        "artwork": "时允",
+        "contentRating": 3
+      },
+      {
+        "id": "心",
+        "name": "心",
+        "artwork": "心",
+        "contentRating": 7
+      },
+      {
+        "id": "佩佩",
+        "name": "佩佩",
+        "artwork": "佩佩",
+        "contentRating": 3
+      },
+      {
+        "id": "杰瑞米",
+        "name": "杰瑞米",
+        "artwork": "杰瑞米",
+        "contentRating": 1
+      },
+      {
+        "id": "西蒙",
+        "name": "西蒙",
+        "artwork": "西蒙",
+        "contentRating": 2
+      },
+      {
+        "id": "枫",
+        "name": "枫",
+        "artwork": "枫",
+        "contentRating": 1
+      },
+      {
+        "id": "诗乃",
+        "name": "诗乃",
+        "artwork": "诗乃",
+        "contentRating": 4
+      },
+      {
+        "id": "小奈",
+        "name": "小奈",
+        "artwork": "小奈",
+        "contentRating": 6
+      },
+      {
+        "id": "小奈酱",
+        "name": "小奈酱",
+        "artwork": "小奈酱",
+        "contentRating": 7
+      },
+      {
+        "id": "雫",
+        "name": "雫",
+        "artwork": "雫",
+        "contentRating": null
+      },
+      {
+        "id": "沙耶",
+        "name": "沙耶",
+        "artwork": "沙耶",
+        "contentRating": 7
+      },
+      {
+        "id": "温妮莎",
+        "name": "温妮莎",
+        "artwork": "温妮莎",
+        "contentRating": 8
+      },
+      {
+        "id": "湊",
+        "name": "湊",
+        "artwork": "湊",
+        "contentRating": null
+      },
+      {
+        "id": "奥莉薇娅",
+        "name": "奥莉薇娅",
+        "artwork": "奥莉薇娅",
+        "contentRating": null
+      },
+      {
+        "id": "既明",
+        "name": "既明",
+        "artwork": "既明",
+        "contentRating": null
+      },
+      {
+        "id": "露娜",
+        "name": "露娜",
+        "artwork": "露娜",
+        "contentRating": 7
+      },
+      {
+        "id": "塞西莉亚",
+        "name": "塞西莉亚",
+        "artwork": "塞西莉亚",
+        "contentRating": 8
+      },
+      {
+        "id": "索菲亚",
+        "name": "索菲亚",
+        "artwork": "索菲亚",
+        "contentRating": 7
+      },
+      {
+        "id": "维斯佩拉",
+        "name": "维斯佩拉",
+        "artwork": "维斯佩拉",
+        "contentRating": 6
+      },
+      {
+        "id": "伊织",
+        "name": "伊织",
+        "artwork": "伊织",
+        "contentRating": 8
+      },
+      {
+        "id": "云舒",
+        "name": "云舒",
+        "artwork": "云舒",
+        "contentRating": 6
+      },
+      {
+        "id": "照野",
+        "name": "照野",
+        "artwork": "照野",
+        "contentRating": 2
+      },
+      {
+        "id": "佐伊",
+        "name": "佐伊",
+        "artwork": "佐伊",
+        "contentRating": 7
+      },
+      {
+        "id": "礼司",
+        "name": "礼司",
+        "artwork": "礼司",
+        "contentRating": 7
+      },
+      {
+        "id": "那由多",
+        "name": "那由多",
+        "artwork": "那由多",
+        "contentRating": 1
+      },
+      {
+        "id": "悠介",
+        "name": "悠介",
+        "artwork": "悠介",
+        "contentRating": 3
+      },
+      {
+        "id": "羽乃花",
+        "name": "羽乃花",
+        "artwork": "羽乃花",
+        "contentRating": 1
+      },
+      {
+        "id": "月咏美琴",
+        "name": "月咏美琴",
+        "artwork": "月咏美琴",
+        "contentRating": 7
+      },
+      {
+        "id": "暮雨朝云",
+        "name": "暮雨朝云",
+        "artwork": "暮雨朝云",
+        "contentRating": null
+      },
+      {
+        "id": "千夏",
+        "name": "千夏",
+        "artwork": "千夏",
+        "contentRating": 6
+      },
+      {
+        "id": "千翔",
+        "name": "千翔",
+        "artwork": "千翔",
+        "contentRating": 3
+      },
+      {
+        "id": "茵黛可",
+        "name": "茵黛可",
+        "artwork": "茵黛可",
+        "contentRating": 7
+      },
+      {
+        "id": "薇克丝",
+        "name": "薇克丝",
+        "artwork": "薇克丝",
+        "contentRating": null
+      },
+      {
+        "id": "薇洛妮卡",
+        "name": "薇洛妮卡",
+        "artwork": "薇洛妮卡",
+        "contentRating": null
+      },
+      {
+        "id": "罗彬",
+        "name": "罗彬",
+        "artwork": "罗彬",
+        "contentRating": null
+      },
+      {
+        "id": "扎克",
+        "name": "扎克",
+        "artwork": "扎克",
+        "contentRating": null
+      },
+      {
+        "id": "雾咲",
+        "name": "雾咲",
+        "artwork": "雾咲",
+        "contentRating": null
+      },
+      {
+        "id": "妮姬",
+        "name": "妮姬",
+        "artwork": "妮姬",
+        "contentRating": null
+      },
+      {
+        "id": "瑞秋",
+        "name": "瑞秋",
+        "artwork": "瑞秋",
+        "contentRating": null
+      },
+      {
+        "id": "隼人",
+        "name": "隼人",
+        "artwork": "隼人",
+        "contentRating": null
+      },
+      {
+        "id": "小百合",
+        "name": "小百合",
+        "artwork": "小百合",
+        "contentRating": null
+      },
+      {
+        "id": "白绾",
+        "name": "白绾",
+        "artwork": "白绾",
+        "contentRating": null
+      },
+      {
+        "id": "清婉",
+        "name": "清婉",
+        "artwork": "清婉",
+        "contentRating": null
+      },
+      {
+        "id": "小满",
+        "name": "小满",
+        "artwork": "小满",
+        "contentRating": null
+      },
+      {
+        "id": "小雨",
+        "name": "小雨",
+        "artwork": "小雨",
+        "contentRating": null
+      },
+      {
+        "id": "若琪",
+        "name": "若琪",
+        "artwork": "若琪",
+        "contentRating": null
+      },
+      {
+        "id": "蕾娜",
+        "name": "蕾娜",
+        "artwork": "蕾娜",
+        "contentRating": null
+      },
+      {
+        "id": "露米娅",
+        "name": "露米娅",
+        "artwork": "露米娅",
+        "contentRating": null
+      },
+      {
+        "id": "塞巴斯蒂安",
+        "name": "塞巴斯蒂安",
+        "artwork": "塞巴斯蒂安",
+        "contentRating": null
+      },
+      {
+        "id": "茯苓",
+        "name": "茯苓",
+        "artwork": "茯苓",
+        "contentRating": null
+      },
+      {
+        "id": "艾瑟琳",
+        "name": "艾瑟琳",
+        "artwork": "艾瑟琳",
+        "contentRating": null
+      },
+      {
+        "id": "卡特琳娜",
+        "name": "卡特琳娜",
+        "artwork": "卡特琳娜",
+        "contentRating": null
+      },
+      {
+        "id": "娜塔莎",
+        "name": "娜塔莎",
+        "artwork": "娜塔莎",
+        "contentRating": null
+      },
+      {
+        "id": "赛琳娜",
+        "name": "赛琳娜",
+        "artwork": "赛琳娜",
+        "contentRating": null
+      },
+      {
+        "id": "伊薇特",
+        "name": "伊薇特",
+        "artwork": "伊薇特",
+        "contentRating": null
+      }
+    ],
+    "removedIds": [
+      "高抬腿镜前自拍少女"
+    ],
+    "order": [
+      "Steven",
+      "Daniel",
+      "瑞秋",
+      "Dorathy",
+      "Nico",
+      "奥莉薇娅",
+      "时允",
+      "莉莉",
+      "真由纪",
+      "美玲",
+      "诗乃",
+      "枫",
+      "Futiya",
+      "蕾娜",
+      "暮雨朝云",
+      "礼司",
+      "雫",
+      "佩佩",
+      "爱丽丝",
+      "西蒙",
+      "杰瑞米",
+      "William",
+      "Kelvin",
+      "Elsa",
+      "慧敏",
+      "Lisa",
+      "文森特",
+      "瓦莱丽",
+      "心",
+      "佐伊",
+      "琉璃",
+      "诺娅",
+      "阳平",
+      "沧月",
+      "雾赊",
+      "美咲",
+      "温妮莎",
+      "湊",
+      "悠介",
+      "索菲亚",
+      "云舒",
+      "照野",
+      "既明",
+      "小奈",
+      "小奈酱",
+      "月咏美琴",
+      "小百合",
+      "沙耶",
+      "薇洛妮卡",
+      "塞西莉亚",
+      "若琪",
+      "露娜",
+      "露米娅",
+      "塞巴斯蒂安",
+      "茯苓",
+      "维斯佩拉",
+      "伊织",
+      "小雨",
+      "那由多",
+      "羽乃花",
+      "千夏",
+      "千翔",
+      "茵黛可",
+      "薇克丝",
+      "罗彬",
+      "扎克",
+      "妮姬",
+      "雾咲",
+      "隼人",
+      "白绾",
+      "清婉",
+      "小满",
+      "艾瑟琳",
+      "卡特琳娜",
+      "娜塔莎",
+      "赛琳娜",
+      "伊薇特"
+    ]
+  }
+}

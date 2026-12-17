@@ -1,0 +1,483 @@
+.star-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+}
+.star-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+.star-options select {
+  min-width: 6em;
+}
+/* The centred desktop shell normally clips at its own edge, inside the viewport. */
+.game:has(> .battle-layout[data-star-table]) {
+  /* The 144% transparent lift buffer must not widen a viewport-sized shell. */
+  overflow-x: clip;
+  overflow-clip-margin: clamp(0px, (100vw - 2060px) / 2, 5vw);
+}
+.game .star-table {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+  visibility: hidden;
+}
+.game .star-table canvas {
+  display: block;
+  width: calc(100% + 2 * var(--rail-bleed, 0px));
+  left: calc(-1 * var(--rail-bleed, 0px));
+  position: absolute;
+  top: -5%;
+  height: 105%;
+}
+:root:not([data-graphics-quality='smooth']) .game .star-table canvas {
+  filter: drop-shadow(0 5px 6px #03091377);
+}
+:root[data-ui-theme] .game:has(> [data-star-table]) > .masthead {
+  --bar-fill: color-mix(in srgb, var(--panel) 91%, transparent);
+  --bar-glass: color-mix(in srgb, var(--panel) 78%, transparent);
+  background: linear-gradient(108deg, var(--bar-fill) 12%, var(--bar-glass) 30%, var(--bar-fill) 62%);
+  border-radius: 0 0 var(--theme-radius, 12px) var(--theme-radius, 12px);
+  box-shadow:
+    inset 0 -1px color-mix(in srgb, var(--edge) 72%, transparent),
+    0 3px 8px #03091330;
+}
+@media (min-width: 1200px) {
+  :root[data-ui-theme] .game:has(> [data-star-table]) > .masthead {
+    --bar-glass: color-mix(in srgb, var(--panel) 32%, transparent);
+  }
+  .game:has(> [data-star-table]) > .masthead :is(.turn, .build, .position-meter, .challenge-goal) {
+    text-shadow: 0 0 2px var(--panel), 0 0 5px var(--panel);
+  }
+}
+.game > [data-star-table] .battle-event-rail > :is(.log.collapsed, .team-log[data-log-collapsed]) {
+  background: color-mix(in srgb, var(--panel) 68%, transparent);
+  border-radius: var(--theme-radius, 6px);
+  box-shadow:
+    0 0 0 2px var(--panel),
+    0 0 0 3px var(--edge),
+    0 4px 0 2px var(--table-layer),
+    0 6px 10px #03091355;
+}
+.game > [data-star-table] .battle-event-rail :is(.log.collapsed, .team-log[data-log-collapsed]) ol:not([hidden]) {
+  /* Match the recessed edges without compiling a four-stop ramp on the first log entry. */
+  --log-bevel: color-mix(in srgb, var(--edge) 24%, transparent);
+  background:
+    linear-gradient(to right, var(--log-bevel), transparent) left / 16% 100% no-repeat,
+    linear-gradient(to left, var(--log-bevel), transparent) right / 16% 100% no-repeat;
+  box-shadow: inset 0 2px 6px #03091333;
+}
+.game.team-battle .star-table {
+  inset-inline-start: var(--battle-log-gutter);
+}
+.game.team-battle .star-table canvas {
+  top: -6%;
+  height: 112%;
+}
+.game .battle-layout:has(> .battle-side > .portrait-cipher-rail) .star-table canvas {
+  top: calc(-5% - var(--shell-pad));
+  height: calc(105% + 2 * var(--shell-pad));
+}
+.game > .battle-layout[data-star-table] .player-panel :is(.hero-heading, .resources),
+.game > .team-battlefield[data-star-table] .team-commander:not(.target),
+.game > [data-star-table] :is(.hero-life-label, .energy-burden) {
+  border-radius: 5px;
+  background: var(--desk-label, #091728eb);
+  box-shadow:
+    0 0 0 3px var(--desk-label, #091728eb),
+    0 0 0 4px #7fabb43b,
+    0 4px 8px #03081680;
+}
+.game > [data-star-table] .energy-burden {
+  box-shadow: 0 0 0 2px var(--desk-label, #091728eb);
+}
+.game > [data-star-table='ready'] > .star-table {
+  visibility: visible;
+}
+.game > .battle-layout[data-star-table='ready']::before,
+.game.team-battle > .team-battlefield[data-star-table='ready']::before,
+.game.team-battle > .team-battlefield[data-star-table='ready']::after,
+.game > .battle-layout[data-star-table='ready'] .arena::before,
+.game > .battle-layout[data-star-table='ready'] .arena::after {
+  content: none;
+}
+.game > [data-star-table='ready'] :is(.player-panel, .unit-sidebar, .team-unit-info, .energy-burden, .hero-life-label) {
+  text-shadow: var(--desk-shadow, 0 1px 3px #010817, 0 1px 5px #010817);
+}
+.game > [data-star-table='ready'] .battle-row.enemy-row {
+  --table-light: #ffa480;
+}
+.game > [data-star-table='ready'] .friendly-row {
+  --table-light: #5bebff;
+}
+.game > [data-star-table='ready'] .unit-card .unit-art-window::after {
+  background: linear-gradient(148deg, #e1faff30 0%, transparent 29%, transparent 72%, #ffffff0d);
+  box-shadow:
+    inset 0 1px 1px #effcff99,
+    inset 0 0 0 1px color-mix(in srgb, var(--table-light) 49%, transparent);
+}
+.game > [data-star-table='ready'] .unit-card {
+  --card-thickness: clamp(2px, 0.58dvh, 6px);
+  --table-rim: color-mix(in srgb, var(--table-light) 48%, #394454);
+}
+.game:has(> [data-star-table='ready']) .hand-drag-preview {
+  --drag-roll: -3deg;
+  &:not([data-returning]) { rotate: var(--drag-roll); }
+  &:not(.unit-drag-preview) {
+    box-shadow:
+      0 1px 0 #c0e8ff,
+      0 4px 0 #253950,
+      0 5px 0 #80afcc,
+      6px 21px 16px #01091982;
+  }
+}
+@media (max-width: 799px), (pointer: coarse) {
+  .game .star-table {
+    inset-inline: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game:has(> [data-star-table='ready']) .hand-drag-preview {
+    --drag-roll: 0deg;
+  }
+}
+
+.table-piece {
+  display: none;
+}
+.game [data-star-table] .slot-wrap .unit-card:has(> .table-piece[data-rendered]) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  overflow: visible;
+  &::after {
+    transform: var(--piece-motion, none);
+  }
+  :root[data-ui-theme='sci-fi'] &::after {
+    content: none;
+  }
+  /* The cast shadow travels with the slot, never with the face tilt.
+     Compensate for pointer hover in table space, before projection. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -16.75% -17%;
+    pointer-events: none;
+    z-index: -2;
+    background: var(--piece-cast-shadow) center / 100% 100% no-repeat;
+    --altitude: var(--piece-lift, 0);
+    transform: translate(calc(1.34% + 5.2% * var(--altitude)),
+      calc(var(--piece-cast-shadow-y) + 2.7% * var(--altitude) - var(--unit-lift, 0px)))
+      scale(calc(1 + .12 * var(--altitude)));
+    opacity: calc(.87 - .4 * var(--altitude));
+  }
+  & > .table-piece {
+    transform: var(--piece-motion, none);
+    position: absolute;
+    inset: -22%;
+    width: 144%;
+    height: 144%;
+    display: block;
+    pointer-events: none;
+  }
+  /* The print, keyword overlays and bottom plate pivot around the same
+     card centre. Leave the hit button and the external side panel still. */
+  & > :is(.unit-stat-line, .team-unit-caption) {
+    transform: var(--piece-motion, none);
+    transform-origin: var(--caption-pivot, 50% calc(100% - var(--piece-half-height)));
+  }
+  & > .portrait {
+    transform: var(--piece-motion, none);
+    background: transparent;
+    box-shadow: none;
+  }
+  & .unit-art-window {
+    opacity: 0;
+  }
+  &:is([data-unit-status='DORMANT'], [data-unit-status='NOT_DEPLOYED']) > .table-piece {
+    filter: brightness(0.72) saturate(0.58);
+  }
+  &:is(.target, .selected, [data-team-controlled]) {
+    outline: 2px solid var(--card-highlight, var(--teal));
+    outline-offset: 0;
+  }
+  &:has(.slot-hit:hover) > .table-piece {
+    filter: brightness(1.09);
+  }
+}
+.game [data-star-table] :is(.battle-support, .team-attachments) :is(.image-zone-card, .team-image):empty {
+  border-radius: 5px;
+  background: linear-gradient(140deg, #a5d6ff12, transparent);
+  box-shadow: inset 0 0 0 1px #ddb36869;
+  display: grid;
+  place-items: center;
+  color: #edca89aa;
+  font-size: clamp(10px, 1vw, 18px);
+}
+.game [data-star-table] :is(.image-zone-card, .team-image):empty::before {
+  content: '◈';
+}
+.game [data-star-table] :is(.battle-support, .team-attachments) .cipher-slots > li[data-empty] {
+  box-shadow: inset 0 0 0 1px #bea2ff77;
+  background: linear-gradient(135deg, #a87cfa3d, transparent);
+  border-radius: 3px;
+}
+
+/* Don't paint the legacy board while the dynamic module and GPU initialize.
+   If WebGL fails, React unmounts the holder and restores the flat layout. */
+.game > :is(.battle-layout, .team-battlefield):has(> .star-table):not([data-star-table]),
+.game:has(> .team-battlefield:not([data-star-table]) > .star-table) > .team-fan-row > .team-hand {
+  opacity: 0;
+  pointer-events: none;
+}
+/* The team hands live outside the desk. Reveal both rows with their seats.
+   The exit and turn controls remain accessible throughout initial loading. */
+.game:has(> :is(.battle-layout, .team-battlefield):not([data-star-table]) > .star-table)::after {
+  content: '';
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+  width: clamp(32px, 7vmin, 58px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(45deg);
+  color: var(--gold, #eac78d);
+  border: 1px solid currentColor;
+  outline: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+  outline-offset: 5px;
+  background: conic-gradient(from 45deg, currentColor, transparent 25%, currentColor 50%, transparent 75%, currentColor) center / 70% 70% no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .game:has(> :is(.battle-layout, .team-battlefield):not([data-star-table]) > .star-table)::after {
+    animation: desk-opening 1.2s ease-in-out infinite alternate;
+  }
+  @keyframes desk-opening {
+    from { opacity: .56; transform: translate(-50%, -50%) rotate(45deg) scale(.84); }
+    to { opacity: 1; transform: translate(-50%, -50%) rotate(135deg); }
+  }
+}
+.game
+  > [data-star-table]
+  :is(
+    .slot-wrap .unit-card,
+    .battle-pile-faces,
+    .battle-support .image-zone-card,
+    .team-attachments .team-image,
+    .battle-support .cipher-slots > li,
+    .team-attachments .cipher-slots > li
+  ) {
+  transform: var(--table-plane, none);
+  transform-origin: center;
+  /* Keep the same containing block while measuring the unprojected slots.
+     Dropping transform entirely reflows the nested 2v2 grids twice. */
+  &:is([data-table-measure] *) { transform: translateZ(0) !important; }
+}
+@property --swap-x { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --unit-lift { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .game > [data-star-table]:not([data-table-measure]) .slot-wrap .slot:not([data-table-swap]) .unit-card.card-surface {
+    transition: --unit-lift 150ms ease-out, translate var(--attack-travel-time, 210ms) cubic-bezier(.25,.72,.38,1);
+    &:is([data-release-windup], [data-attack-pose="contact"]) { transition: none; }
+    transform: var(--table-plane, translateZ(0px)) translateY(var(--unit-lift, 0px));
+    &:hover { --unit-lift: clamp(-6px, -.5vh, -3px); }
+    /* Cancel the lift inside the same projected plane to keep the hit area still. */
+    & > .slot-hit { translate: 0 calc(-1 * var(--unit-lift, 0px)); }
+  }
+}
+@property --swap-y { syntax: '<number>'; inherits: false; initial-value: 0; }
+.game > [data-star-table]:not([data-table-measure]) .slot-wrap .slot[data-table-swap] .unit-card {
+  transform: var(--table-swap-plane, var(--table-plane, none));
+}
+/* A redraw in mid-flight must measure the destination, never the moving slot. */
+[data-table-measure] .slot[data-table-swap],
+[data-table-measure] .slot[data-table-swap] .unit-card {
+  transform: none !important;
+  translate: none !important;
+}
+/* Artwork and controls are the top face. The camera renders the edges below. */
+.game > [data-star-table] .battle-pile-face:not(:last-child) {
+  visibility: hidden;
+}
+.game > [data-star-table] .battle-pile-face:last-child {
+  rotate: none;
+  border-color: #9bbbd9;
+  box-shadow:
+    inset 0 1px 2px #c5eeff88,
+    inset 0 0 0 2px #11233670,
+    0 1px 2px #010817bb;
+}
+.game > [data-star-table] .battle-pile-faces {
+  border-radius: 4px;
+  background: var(--well, #0b1524);
+}
+/* The far-side support tray projects inward at the rear corners. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .game > .team-battlefield[data-star-table] .team-half.left .team-player-hp {
+    padding-inline-start: clamp(6px, 1.25vw, 14px);
+  }
+}
+.game > .battle-layout[data-star-table] .player-panel .resources,
+.game > .team-battlefield[data-star-table] .team-commander:not(.target) {
+  background: var(--desk-label, #09172854);
+  box-shadow:
+    0 0 0 2px var(--desk-label, #09172854),
+    0 0 0 3px #8ac5e538;
+}
+.game
+  > [data-star-table]
+  :is(.team-image, .image-zone-card, .cipher-slots)
+  :is(.image-box, .image-button, li.occupied) {
+  box-shadow:
+    inset 0 1px 2px #ccf2ffaa,
+    0 1px 2px #030816bc;
+  border: 1px solid #d5b679;
+}
+.game > [data-star-table] .cipher-slots li.occupied {
+  border-color: #c49def;
+}
+.game
+  > [data-star-table]
+  :is(.battle-pile-face:last-child, .image-zone-card, .team-image, .cipher-slots > li.occupied)
+  .game-card-picture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, #d9faff36, transparent 42%, #04132b24);
+}
+
+.game > .battle-layout[data-star-table] .hero-pile .pile-label {
+  position: relative;
+  margin-top: clamp(2px, 0.55dvh, 7px);
+  padding: 1px 3px;
+  background: var(--desk-label, #0b182cea);
+  border-radius: 3px;
+}
+
+:root[data-ui-theme]:not([data-ui-theme='sci-fi']) .game > [data-star-table] {
+  --desk-label: var(--reading-card, var(--panel));
+  --desk-shadow: none;
+  & .battle-pile-face:last-child {
+    border-color: var(--edge);
+  }
+  & :is(.image-box, .image-button) {
+    border-color: var(--gold);
+  }
+  & .cipher-slots li.occupied {
+    border-color: var(--teal);
+  }
+}
+:root[data-ui-theme] .game > .battle-layout[data-star-table] .arena,
+:root[data-ui-theme] .game > .team-battlefield[data-star-table] {
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+}
+.game > [data-star-table] .unit-card > .unit-plugin {
+  inset-inline-start: 0;
+  top: 50%;
+  transform-origin: var(--piece-center, 0px) 50%;
+  transform: translateY(-50%) var(--piece-motion, translateX(0)) translateX(var(--plug-inset, -35%));
+  border-color: var(--plugin-card-edge, #bc9de4);
+  box-shadow:
+    0 2px 0 #201829,
+    1px 4px 5px #0504138c,
+    inset 0 0 0 1px #ffffff77;
+  z-index: 8;
+}
+.game > [data-star-table] .team-unit > .unit-plugin {
+  --plug-inset: -12%;
+  block-size: clamp(24px, 26%, 54px);
+  inset-inline-start: 0;
+}
+.game > [data-star-table] .team-unit > .unit-plugin small {
+  font-size: clamp(9px, 1.2vh, 13px);
+}
+@media (orientation: portrait), (max-height: 600px) {
+  .game > [data-star-table] .unit-card > .unit-plugin {
+    --plug-inset: 6%;
+    block-size: clamp(21px, 24%, 40px);
+  }
+  .game > [data-star-table] .unit-card > .unit-plugin small {
+    font-size: 10px;
+    padding-inline: 1px;
+  }
+}
+@media (orientation: portrait) and (max-width: 600px) {
+  .game > .battle-layout .star-table {
+    inset-inline: min(0px, (100% - 100vw) / 2);
+  }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-graphics-quality=smooth]) .game:has(> [data-star-table=ready])
+    .hand-drag-preview {
+    --drag-roll:calc(-2deg + var(--bank,0deg));
+    &:not([data-returning]) { transform:perspective(680px) rotateX(var(--pitch,0deg)); }
+    &:not(.unit-drag-preview) {
+      box-shadow:inset 0 1px #fff9,0 1px var(--key-trim),0 4px var(--key-edge),
+        0 5px var(--key-line),7px 21px 18px #01091982;
+    }
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  /* Cache only the small stat plate before its first tilt. Otherwise the
+     browser rasterizes the plate and the moving print together at windup. */
+  :root:not([data-graphics-quality=smooth]) .game:not([data-battle-speed="off"]) > [data-star-table=ready]
+    .slot-wrap .unit-card:has(> .table-piece[data-rendered]) > :is(.unit-stat-line, .team-unit-caption) {
+    will-change: transform;
+  }
+  /* In teams the two fans are siblings of the arena. Use the same light
+     probe on all revealed hands, without touching concealed cards. */
+  :root:not([data-graphics-quality=smooth]) .game:not([data-battle-speed="off"]):has(> [data-star-table=ready])
+    .card[data-hand-hover-card] {
+      transition: transform 140ms cubic-bezier(.2,.72,.28,1), rotate 120ms ease-out;
+    }
+  .game.team-battle > .team-upper-hands .card:is([data-hand-hovered], :focus-visible) {
+    transform: translateY(clamp(2px, .42dvh, 4px)) scale(1.08);
+  }
+  :root:not([data-graphics-quality=smooth]) .game:has(> [data-star-table=ready])
+    .card[data-hand-hover-card][data-hand-hovered] {
+    rotate: y var(--foil-angle,0deg);
+    & .game-art-frame::after {
+      /* One moving band keeps the full foil width without stacking a second
+         radial shader underneath the rounded art clip on first hover. */
+      background: linear-gradient(118deg, transparent 31%, #adfaff12 44%, #fff5 49%, #ffbdf110 54%, transparent 73%)
+        calc(100% - var(--foil-u, 50%)) calc(100% - var(--foil-v, 50%)) / 200% 200% no-repeat;
+      animation: none;
+    }
+  }
+}
+
+/* The print and its moulding move together; input belongs to the original button. */
+:is(.game,.battle-effects) :is(.card,.card-back,.hand-drag-preview,.fx-hand-arrival,.fx-process-face) > .stock-rim {
+  display:block;
+  position:absolute;
+  z-index:2;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  border-radius:inherit;
+  background:var(--stock-rim,none) center/100% 100% no-repeat;
+}
+.game [data-hand-hovered] > .stock-rim::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  border:1.5px solid transparent;
+  background:radial-gradient(ellipse at var(--foil-u,50%) var(--foil-v,50%),#fff,transparent 65%) border-box;
+  mask:linear-gradient(black,black) content-box,linear-gradient(black,black);
+  mask-composite:exclude;
+}
+
+
+.fx-card-process[data-card-process='burn'] .stock-rim {
+  animation:stock-consumed calc(var(--finish-time) * .08) linear var(--finish-at) forwards;
+}
+@keyframes stock-consumed { to {opacity:0} }
+

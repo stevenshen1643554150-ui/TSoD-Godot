@@ -1,0 +1,291 @@
+@font-face {
+  font-family: "Fusion Pixel SC";
+  src: url('/fonts/fusion-pixel/fusion-pixel-12px-monospaced-zh_hans.otf.woff2') format("woff2");
+  font-display: swap;
+  font-weight: 400;
+}
+
+:root[data-ui-theme="pixel"] {
+  --theme-hall-art: url('../../../美术/界面/像素风/大厅背景.svg');
+  --theme-field-art: url('../../../美术/界面/像素风/战场纹理.svg');
+  --theme-frame: url('../../../美术/界面/像素风/卡框.svg');
+  --theme-back-art: url('../../../美术/界面/像素风/牌背.svg');
+  --theme-ink: #eef4da;
+  --theme-ground: #1d2e2b;
+  --theme-raised: #293e37;
+  --theme-soft: #273b34;
+  --theme-shade: #080c0a;
+  --panel: #1d2d29;
+  --edge: #789066;
+  --muted: #cfdbb6;
+  --gold: #f5d890;
+  --teal: #b9de9c;
+  --theme-radius: 0px;
+  --theme-heading: #e9edcd;
+  --theme-title: #f6e5a5;
+  --theme-title-shadow: 3px 4px #1b2925, 6px 8px #0e1919;
+  --theme-hall-veil: linear-gradient(#1018261a, #12241e5c);
+  --theme-button-shadow: inset 0 2px #edf5bd19, inset 0 -3px #09151299;
+  --theme-cta: #cfad58;
+  --theme-cta-hover: #dec271;
+  --theme-cta-ink: #201e10;
+  --theme-cta-edge: #ffe0a0;
+  --theme-away-field: #443b2be8;
+  --theme-mid-field: #24322beb;
+  --theme-home-field: #2d4a3ee8;
+  --theme-away: #f2be89;
+  --theme-home: #b9db9f;
+  --theme-warning: #ffbcaa;
+  --theme-warning-surface: #48312b;
+  --theme-warning-edge: #a56955;
+  --theme-image-ink: #f6da92;
+  --theme-image-fill: #4b4430;
+  --theme-cipher-ink: #e4c7f5;
+  --theme-cipher-fill: #3c3548;
+  --theme-overlay: #101b19bd;
+  --theme-tile: 196px;
+  --button-hover-brightness: 1.17;
+  color-scheme: dark;
+
+  :is(.lobby-home, .startup-screen, .appearance-preview[data-theme-preview], .card-back) { image-rendering: pixelated; }
+  .lobby-hero h1 { font-family: "Fusion Pixel SC", ui-monospace, monospace; font-weight: 400; letter-spacing: .16em; }
+  .lobby-hero p { font-family: ui-monospace, Consolas, monospace; letter-spacing: .16em; }
+  .arena { box-shadow: inset 0 0 0 3px #151f1b, 3px 3px #12221c; }
+  .lane-surfaces span {
+    background: linear-gradient(90deg, #78a77e25 2px, transparent 2px) top left / 12px 3px repeat-x;
+    border-style: dashed;
+  }
+  .menu-entry { box-shadow: inset 0 2px #ecf5c52e, inset 0 -3px #09151285, 3px 3px #0e1717b8; }
+  .menu-primary { box-shadow: inset 0 2px #fbe5a3a8, inset 0 -3px #84662e9e, 3px 3px #0e1717b8; }
+  .menu-entry :is(.menu-icon, .menu-arrow) { font-family: ui-monospace, Consolas, monospace; }
+  .card-preview > .preview-label { border-block-end-style: dashed; }
+}
+
+:root[data-ui-theme="dark-magic"] {
+  --theme-hall-art: url('../../../美术/界面/暗黑魔法风/大厅场景.webp');
+  --theme-board-art: url('../../../美术/界面/暗黑魔法风/战场质感.jpg');
+  --theme-field-art: url('../../../美术/界面/暗黑魔法风/战场纹理.svg');
+  --theme-frame: url('../../../美术/界面/暗黑魔法风/卡框.svg');
+  --theme-back-art: url('../../../美术/界面/暗黑魔法风/牌背.svg');
+  --theme-ink: #f0e8ef;
+  --theme-ground: #17121c;
+  --theme-raised: #302437;
+  --theme-soft: #30243a;
+  --theme-shade: #0c0710;
+  --panel: #231b2a;
+  --edge: #7c687f;
+  --muted: #d2bdcf;
+  --gold: #eccc92;
+  --teal: #e1b4e1;
+  --theme-radius: 8px;
+  --theme-heading: #edcda3;
+  --theme-title: #fff0e0;
+  --theme-title-shadow: 0 3px 20px #130f1a, 0 1px #8c627c;
+  --theme-hall-veil: linear-gradient(#17121c08, #17121c58);
+  --theme-button-shadow: inset 0 1px #ddafcf22;
+  --theme-cta: linear-gradient(135deg, #7c4c6b, #58334d);
+  --theme-cta-hover: #754763;
+  --theme-cta-ink: #fff2ec;
+  --theme-cta-edge: #ba8bad;
+  --theme-away-field: #4028379c;
+  --theme-mid-field: #211a2a77;
+  --theme-home-field: #3729429e;
+  --theme-away: #eeb6aa;
+  --theme-home: #c7aedb;
+  --theme-warning: #ffbdb7;
+  --theme-warning-surface: #4c2935;
+  --theme-warning-edge: #aa6570;
+  --theme-image-ink: #f0d398;
+  --theme-image-fill: #49342e;
+  --theme-cipher-ink: #e3bbea;
+  --theme-cipher-fill: #3a2947;
+  --theme-overlay: #14101cbd;
+  --theme-tile: 157px;
+  --button-hover-brightness: 1.17;
+  color-scheme: dark;
+
+  .lobby-hero p { letter-spacing: .33em; }
+  .menu-entry:not(.menu-primary) { background: linear-gradient(120deg, #3a2a40, #221a29 74%); }
+  .arena {
+    background: radial-gradient(ellipse, #9f719a25, transparent 50%), var(--theme-field);
+    box-shadow: inset 0 0 0 3px #1c1423, inset 0 0 56px #110e19aa;
+  }
+  .lane-surfaces span { border-color: #ae89ac55; border-style: double; }
+  .cipher-slots li.occupied:not([data-cipher-visible]) {
+    background: radial-gradient(circle, #613c53, #36283f 58%, #2e2235);
+    color: var(--gold);
+  }
+  .target, .end-turn-ready { outline-color: var(--gold); }
+  .card-preview > .preview-label { background: color-mix(in srgb, var(--card-fill), transparent 35%); padding-inline: 6px; }
+}
+
+:root[data-ui-theme="chinese-classical"] {
+  --theme-hall-art: url('../../../美术/界面/中式古典风/大厅质感.jpg');
+  --theme-board-art: url('../../../美术/界面/中式古典风/战场质感.jpg');
+  --theme-field-art: url('../../../美术/界面/中式古典风/战场纹理.svg');
+  --theme-frame: url('../../../美术/界面/中式古典风/卡框.svg');
+  --theme-back-art: url('../../../美术/界面/中式古典风/牌背.svg');
+  --theme-ink: #263b35;
+  --theme-ground: #e6e6d9;
+  --theme-raised: #fbf8ed;
+  --theme-soft: #e9ebdf;
+  --theme-shade: #35443a;
+  --panel: #f3f0e3;
+  --edge: #9aa79a;
+  --muted: #495b52;
+  --gold: #804537;
+  --teal: #305e52;
+  --theme-radius: 3px;
+  --theme-heading: #3d5e52;
+  --theme-title: #27473b;
+  --theme-hall-veil: linear-gradient(#eee9dc12, #eadfca24);
+  --theme-button-shadow: inset 0 0 0 2px #fffcf373;
+  --theme-cta: #365c50;
+  --theme-cta-hover: #477466;
+  --theme-cta-ink: #faf5e8;
+  --theme-cta-edge: #547365;
+  --theme-away-field: #ece1d294;
+  --theme-mid-field: #f3ede0a8;
+  --theme-home-field: #d6e4d99c;
+  --theme-away: #84523e;
+  --theme-home: #37685a;
+  --theme-warning: #8b3f35;
+  --theme-warning-surface: #f4e4d9;
+  --theme-warning-edge: #b68c7e;
+  --theme-image-ink: #805633;
+  --theme-image-fill: #f0e6cf;
+  --theme-cipher-ink: #65405e;
+  --theme-cipher-fill: #ede3e9;
+  --theme-overlay: #233d3678;
+  --theme-tile: 212px;
+  --button-hover-brightness: .92;
+  color-scheme: light;
+
+  .lobby-hero h1 { font-family: KaiTi, "楷体", "Kaiti SC", STKaiti, "AR PL UKai CN", "Noto Serif CJK SC", serif; font-weight: 400; letter-spacing: .19em; }
+  .lobby-hero::after { content: ''; width: min(66%, 360px); height: 1px; top: auto; bottom: 0; aspect-ratio: auto; opacity: .65; border: 0; background: linear-gradient(90deg, transparent, #587062, transparent); transform: translateX(-50%); }
+  .menu-entry { background: linear-gradient(90deg, #58766820 0 54px, transparent 54px), var(--theme-button); }
+  .menu-primary { background: linear-gradient(90deg, #2f4f45 0 54px, transparent 54px), var(--theme-cta); }
+  .menu-primary .menu-icon { color: #f2ddd0; }
+  .arena { box-shadow: inset 0 0 0 4px #f2efe4, inset 0 0 0 5px #95a697, var(--theme-shadow); }
+  .lane-surfaces span { border-inline: 2px double #879e907d; border-block: 0; }
+  .card-preview > .preview-label { border-block-end: 1px solid #975754a3; }
+}
+
+:root[data-ui-theme="european-classical"] {
+  --theme-hall-art: url('../../../美术/界面/欧式古典风/大厅场景.webp');
+  --theme-board-art: url('../../../美术/界面/欧式古典风/战场质感.jpg');
+  --theme-duel-ink: #fff0cf;
+  --theme-duel-target: #ffdc8f;
+  --theme-field-art: url('../../../美术/界面/欧式古典风/战场纹理.svg');
+  --theme-frame: url('../../../美术/界面/欧式古典风/卡框.svg');
+  --theme-back-art: url('../../../美术/界面/欧式古典风/牌背.svg');
+  --theme-ink: #372a2a;
+  --theme-ground: #d8c5a4;
+  --theme-raised: #fff5df;
+  --theme-soft: #ead9bb;
+  --theme-shade: #4f2937;
+  --panel: #f4e7cd;
+  --edge: #b1976b;
+  --muted: #604d42;
+  --gold: #795122;
+  --teal: #783e4d;
+  --theme-radius: 8px;
+  --theme-heading: #713f4a;
+  --theme-title: #4c2638;
+  --theme-title-shadow: 0 1px #fff1cf;
+  --theme-hall-veil: linear-gradient(#f1e2c113, #f2e7cd21);
+  --theme-button-shadow: inset 0 0 0 2px #fff0cc9c;
+  --theme-cta: linear-gradient(135deg, #7d4452, #5d3144);
+  --theme-cta-hover: #854b58;
+  --theme-cta-ink: #fff1d2;
+  --theme-cta-edge: #b3874f;
+  --theme-away-field: #57273591;
+  --theme-mid-field: #4f253d74;
+  --theme-home-field: #5137439c;
+  --theme-away: #83474c;
+  --theme-home: #595f52;
+  --theme-warning: #943c3d;
+  --theme-warning-surface: #f5e1d7;
+  --theme-warning-edge: #b48c73;
+  --theme-image-ink: #815728;
+  --theme-image-fill: #eddbb4;
+  --theme-cipher-ink: #74435c;
+  --theme-cipher-fill: #efdcdd;
+  --theme-overlay: #3d273285;
+  --theme-tile: 153px;
+  --button-hover-brightness: .92;
+  color-scheme: light;
+
+  .lobby-hero h1 { font-family: Georgia, "Songti SC", SimSun, serif; letter-spacing: .15em; }
+  .lobby-hero p { font-family: Georgia, serif; }
+  .menu-entry { border-color: #a48258; }
+  .menu-primary { box-shadow: inset 0 0 0 2px #c9a56399; }
+  .arena { border: 1px solid #ae8856; box-shadow: inset 0 0 0 4px #8153632b, inset 0 0 0 6px #b08755, var(--theme-shadow); }
+  .lane-surfaces span { border-color: #9a74454d; background: linear-gradient(90deg, #9c6c4d12, transparent 25% 75%, #9c6c4d12); }
+  .card-preview > .preview-label { border-block-end: 3px double #c2a16a; }
+  .menu-arrow, .menu-entry .menu-icon { color: #7b543a; }
+  .menu-primary :is(.menu-icon, .menu-arrow) { color: #ffe6b4; }
+  .lobby-top:has(.profile-trigger) { box-shadow: inset 0 -1px #bc975e; }
+  .game .masthead {
+    color: var(--theme-ink);
+    background: var(--panel);
+    border-radius: 0 0 var(--theme-radius) var(--theme-radius);
+    box-shadow: inset 0 -1px #bc975e;
+  }
+  .image-zone[data-side] > small, .turn-clock, .turn-clock strong, .turn-clock[data-paused="true"] { color: #fff0cf; }
+}
+
+:root[data-ui-theme="summer-beach"] {
+  --theme-hall-art: url('../../../美术/界面/夏日海滩风/大厅场景.webp');
+  --theme-board-art: url('../../../美术/界面/夏日海滩风/战场质感.jpg');
+  --theme-field-art: url('../../../美术/界面/夏日海滩风/战场纹理.svg');
+  --theme-frame: url('../../../美术/界面/夏日海滩风/节日饰边.svg');
+  --theme-stamp: url('../../../美术/界面/夏日海滩风/角标.svg');
+  --theme-back-art: url('../../../美术/界面/夏日海滩风/牌背.svg');
+  --theme-ink: #233f43;
+  --theme-ground: #f0e4c9;
+  --theme-raised: #fff9eb;
+  --theme-soft: #e2eee6;
+  --theme-shade: #42635e;
+  --panel: #fff5dd;
+  --edge: #9eb4a9;
+  --muted: #425c59;
+  --gold: #824d2e;
+  --teal: #205d66;
+  --theme-radius: 12px;
+  --theme-heading: #234f56;
+  --theme-title: #214d56;
+  --theme-title-shadow: 0 2px #e8f3e3;
+  --theme-hall-veil: linear-gradient(#eff6e421, #fcf0d316);
+  --theme-button-shadow: inset 0 1px #fffefa;
+  --theme-cta: #2c6370;
+  --theme-cta-hover: #397582;
+  --theme-cta-ink: #fffff3;
+  --theme-cta-edge: #2a5963;
+  --theme-away-field: #f5e2c6a1;
+  --theme-mid-field: #fff2d7b0;
+  --theme-home-field: #d5ebe5ae;
+  --theme-away: #9f4b3c;
+  --theme-home: #267067;
+  --theme-warning: #963f38;
+  --theme-warning-surface: #f9e7da;
+  --theme-warning-edge: #c38371;
+  --theme-image-ink: #934938;
+  --theme-image-fill: #f9e2d1;
+  --theme-cipher-ink: #2b6263;
+  --theme-cipher-fill: #dff1eb;
+  --theme-overlay: #23475177;
+  --theme-tile: 198px;
+  --button-hover-brightness: .92;
+  color-scheme: light;
+
+  .lobby-hero::after { content: ''; width: min(64%, 280px); height: 5px; top: auto; bottom: 0; aspect-ratio: auto; opacity: .9; border: 0; border-radius: 8px; background: repeating-linear-gradient(135deg, #ca7a61 0 12px, #fff6de 12px 24px); transform: translateX(-50%); }
+  .menu-entry { border-color: #76a39f; }
+  .menu-primary { box-shadow: inset 0 1px #b8d5d692, 0 2px 4px #66857642; }
+  .arena { box-shadow: inset 0 0 0 4px #fffcf1ad, inset 0 0 0 5px #9bb8ab, var(--theme-shadow); }
+  .lane-surfaces span { border-color: #59908851; background: linear-gradient(90deg, #ffffff4d, transparent 12% 88%, #ffffff4d); }
+  .card-preview > .preview-label { padding: 4px 8px; border-radius: 5px; background: var(--card-fill); }
+  .image-zone .durability { background: #fff1df; }
+  .view-option[data-card-tone="image"] { border-color: #c99683; }
+  .view-option[data-card-tone="cipher"] { border-color: #86a9a5; }
+}

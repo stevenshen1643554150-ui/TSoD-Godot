@@ -1,0 +1,135 @@
+.signature-vfx {
+  position: absolute;
+  height: auto;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  overflow: visible;
+  pointer-events: none;
+  --meteor-before-hit: calc(var(--signature-life) * var(--meteor-contact));
+  --meteor-after-hit: calc(var(--signature-life) - var(--meteor-before-hit));
+}
+
+.signature-vfx > :is(g, path, ellipse) {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: var(--signature-animation) var(--signature-life) ease-out both;
+}
+
+.vfx-cunning-veil { --signature-animation: cunning-veil; stroke: #bb8df9; stroke-width: 2; filter: drop-shadow(0 0 6px #9278ff); }
+.vfx-cunning-echo { --signature-animation: cunning-echo; filter: drop-shadow(0 0 5px #b395fd); }
+.vfx-cunning-mask { --signature-animation: cunning-mask; filter: drop-shadow(0 0 7px #a087ff); }
+.vfx-cunning-glint { --signature-animation: cunning-glint; filter: drop-shadow(0 0 7px #93f6eb); }
+
+@keyframes cunning-veil {
+  0% { opacity: 0; transform: translateX(-28%) scaleX(.62); }
+  27% { opacity: .78; }
+  59% { opacity: .64; transform: none; }
+  100% { opacity: 0; transform: translateX(34%) scaleX(1.12); }
+}
+
+@keyframes cunning-echo {
+  0%, 8% { opacity: 0; transform: translateX(calc(var(--echo-side) * 36%)) scale(.7); }
+  23% { opacity: .72; }
+  41% { opacity: .36; transform: translateX(calc(var(--echo-side) * 8%)) scale(.96); }
+  67% { opacity: .57; }
+  100% { opacity: 0; transform: translate(calc(var(--echo-side) * 42%), -7%) scale(.87); }
+}
+
+@keyframes cunning-mask {
+  0%, 23% { opacity: 0; transform: translateY(7%) scale(.81); }
+  39% { opacity: 1; transform: scale(1.03); }
+  66% { opacity: .94; transform: none; }
+  100% { opacity: 0; transform: translateY(-4%) scale(.96); }
+}
+
+@keyframes cunning-glint {
+  0%, 39% { opacity: 0; transform: translateX(-20%) scaleX(.14); }
+  49% { opacity: 1; transform: none; }
+  68%, 100% { opacity: 0; transform: translateX(19%) scaleX(.24); }
+}
+
+.signature-vfx > .vfx-frenzy-ring { --signature-animation: frenzy-ring; transform-origin: 50% 61%; filter: drop-shadow(0 0 7px #ff6b40); }
+.signature-vfx > .vfx-frenzy-fire { --signature-animation: frenzy-fire; transform-origin: 50% 82%; filter: drop-shadow(0 0 8px #ff6438); }
+.vfx-frenzy-eyes { --signature-animation: frenzy-eyes; filter: drop-shadow(0 0 5px #ff6243); }
+.vfx-frenzy-sparks { --signature-animation: frenzy-sparks; filter: drop-shadow(0 0 4px #ff7e33); }
+
+@keyframes frenzy-ring {
+  0%, 16% { opacity: 0; scale: .31; }
+  29% { opacity: 1; scale: .8; }
+  70% { opacity: .44; scale: 1.16; }
+  100% { opacity: 0; scale: 1.3; }
+}
+
+@keyframes frenzy-fire {
+  0% { opacity: 0; transform: scale(.5, .23); }
+  22% { opacity: .65; transform: scale(.76, .61); }
+  41% { opacity: 1; transform: scale(1.01, 1.12); }
+  56% { opacity: .94; transform: scale(.95, .94); }
+  69% { opacity: .66; transform: scale(1.07, 1.06); }
+  100% { opacity: 0; transform: translateY(-14%) scale(1.15, 1.17); }
+}
+
+@keyframes frenzy-eyes {
+  0%, 17% { opacity: 0; scale: .7; }
+  40%, 52% { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: 1.09; }
+}
+
+@keyframes frenzy-sparks {
+  0%, 29% { opacity: 0; transform: translateY(17%) scale(.6); }
+  48% { opacity: .9; }
+  100% { opacity: 0; transform: translateY(-22%) scale(1.22); }
+}
+
+.signature-vfx > .vfx-meteor-body {
+  --signature-animation: meteor-flight;
+  animation-duration: var(--meteor-before-hit);
+  animation-timing-function: cubic-bezier(.45, .02, .75, .55);
+  filter: drop-shadow(0 0 7px #ff8544);
+}
+
+.signature-vfx > :is(.vfx-meteor-flash, .vfx-meteor-rings, .vfx-meteor-dust, .vfx-meteor-fragment) {
+  animation-delay: var(--meteor-before-hit);
+  animation-duration: var(--meteor-after-hit);
+}
+.vfx-meteor-flash { --signature-animation: meteor-flash; filter: blur(3px); }
+.vfx-meteor-rings { --signature-animation: meteor-rings; filter: drop-shadow(0 0 4px #ff894a); }
+.vfx-meteor-dust { --signature-animation: meteor-dust; filter: blur(2px); }
+.vfx-meteor-fragment { --signature-animation: meteor-fragment; }
+
+@keyframes meteor-flight {
+  from { opacity: .3; transform: translate(-66%, -90%) scale(.68); }
+  36% { opacity: 1; }
+  99% { opacity: 1; transform: none; }
+  to { opacity: 0; transform: none; }
+}
+
+@keyframes meteor-flash {
+  from { opacity: .87; scale: .52; }
+  23% { opacity: .51; scale: 1.07; }
+  62%, to { opacity: 0; scale: 1.24; }
+}
+
+@keyframes meteor-rings {
+  from { opacity: 1; scale: .37; }
+  38% { opacity: .66; }
+  to { opacity: 0; scale: 1.43; }
+}
+
+@keyframes meteor-dust {
+  from { opacity: 0; transform: scale(.66); }
+  28% { opacity: .67; }
+  to { opacity: 0; transform: translateY(-16%) scale(1.39); }
+}
+
+@keyframes meteor-fragment {
+  from { opacity: 1; transform: translate(calc(var(--fragment-x) * -.55), calc(var(--fragment-y) * -.42)) scale(.73); }
+  56% { opacity: .8; transform: translate(var(--fragment-x), var(--fragment-y)) rotate(calc(var(--fragment-turn) * .14)); }
+  to { opacity: 0; transform: translate(calc(var(--fragment-x) * 1.25), calc(var(--fragment-y) * .56)) rotate(calc(var(--fragment-turn) * .27)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signature-vfx > :is(g, path, ellipse) { animation: none; }
+  .signature-vfx > :is(.vfx-cunning-echo, .vfx-cunning-glint, .vfx-frenzy-sparks, .vfx-meteor-body, .vfx-meteor-flash,
+    .vfx-meteor-dust, .vfx-meteor-fragment) { display: none; }
+}

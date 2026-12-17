@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>次元召唤 · 公网压测</title>
+<style>
+  html { color-scheme: dark; background: #111a29; color: #f0f5ff; font: 18px/1.55 system-ui, sans-serif; }
+  main { max-width: 36rem; margin: 10vh auto; padding: 1.5rem; border: 1px solid #526f90; border-radius: 12px; }
+  button { padding: .5rem 1rem; color: #13223b; background: #b0d9ff; border: 0; border-radius: 6px; font: inherit; cursor: pointer; }
+  button:disabled { opacity: .6; }
+</style>
+<main>
+  <h1>联机服公网压测</h1>
+  <p>请用与服务器不同的网络打开本页，例如关闭 Wi-Fi 后使用手机流量。测试最多接收 16 MiB 数据，结果会回传到开发测试界面。</p>
+  <button type="button">运行网络测试</button>
+  <p role="status"></p>
+</main>
+<script type="module">
+  const token = location.hash.slice(1)
+  const button = document.querySelector('button')
+  const output = document.querySelector('[role=status]')
+  let run
+  async function request(command, timeout, body) {
+    const response = await fetch('/__network-test/' + command, {
+      method: 'POST', cache: 'no-store', credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(timeout),
+      headers: { Authorization: 'Bearer ' + token, ...(run && { 'X-Probe-Run': run }), ...(body && { 'Content-Type': 'application/json' }) },
+      body: body && JSON.stringify(body),
+    })
+    if (!response.ok) {
+      const detail = await response.json().catch(() => ({}))
+      throw new Error(detail.error ?? '服务器返回 ' + response.status)
+    }
+    return response
+  }
+  async function transferBatch() {
+    const started = performance.now()
+    let bytes = 0
+    async function download() {
+      const response = await request('download', 12000)
+      const stream = response.body.getReader()
+      try {
+        for (;;) {
+          const { done, value } = await stream.read()
+          if (done) break
+          bytes += value.byteLength
+        }
+      } finally { stream.releaseLock() }
+    }
+    await Promise.allSettled(Array.from({ length: 4 }, download))
+    return { bytes, ms: Math.max(1, performance.now() - started) }
+  }
+  button.addEventListener('click', async () => {
+    button.disabled = true
+    try {
+      run = (await (await request('start', 5000)).json()).run
+      const latencies = []
+      for (let i = 0; i < 12; i++) {
+        output.textContent = '测量延迟 · ' + (i + 1) + ' / 12'
+        const started = performance.now()
+        try {
+          await (await request('ping', 2500)).json()
+          latencies.push(performance.now() - started)
+        } catch { /* The missing sample is included in the failure count. */ }
+      }
+      output.textContent = '测量上行带宽 · 1 / 2'
+      const first = await transferBatch()
+      output.textContent = '测量上行带宽 · 2 / 2'
+      const second = await transferBatch()
+      const result = await (await request('finish', 5000, { latencies, batches: [first, second] })).json()
+      output.textContent = '结果已回传 · 实测上行 ' + result.upstreamMbps.toFixed(1) + ' Mbps · 请求成功 ' + result.success + ' / 12'
+    } catch (error) { output.textContent = '测试中止。' + error.message }
+  })
+  if (!/^[a-f0-9]{48}$/.test(token)) {
+    button.disabled = true
+    output.textContent = '请使用开发测试页面生成的完整链接。'
+  }
+</script>

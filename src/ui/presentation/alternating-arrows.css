@@ -1,0 +1,29 @@
+.alternating-arrows {
+  position: absolute;
+  width: var(--arrows-size);
+  overflow: visible;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.alternating-arrows-fade { animation: alternating-arrows-fade var(--arrows-life) linear both; }
+
+.alternating-arrows-rotor {
+  transform-origin: 50% 50%;
+  animation: alternating-arrows-turn var(--arrows-life) cubic-bezier(.44,.07,.56,.93) both;
+}
+
+.alternating-arrow-light { --arrow-fill: #f7f8f6; --arrow-rim: #363943; }
+.alternating-arrow-dark { --arrow-fill: #0a0c12; --arrow-rim: #a3a9b5; }
+
+.alternating-arrow-outline, .alternating-arrow-body { fill: none; stroke-linecap: round; }
+.alternating-arrow-outline { stroke: var(--arrow-rim); stroke-width: 10px; }
+.alternating-arrow-body { stroke: var(--arrow-fill); stroke-width: 7px; }
+.alternating-arrow-tip { fill: var(--arrow-fill); stroke: var(--arrow-rim); stroke-width: 1.3px; stroke-linejoin: round; }
+
+@keyframes alternating-arrows-turn { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes alternating-arrows-fade { 0%, 100% { opacity: 0; } 23%, 72% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .alternating-arrows-rotor { animation: none; }
+}

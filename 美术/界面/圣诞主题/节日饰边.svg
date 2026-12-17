@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+<defs><g id="badge"><path d="M7.6 3.4a1.6 1.6 0 1 1 3.2 0m4.4 2.2a1.6 1.6 0 1 1 3.2 0" fill="none" stroke="#d2a351" stroke-width="1.15"/><rect x="7" y="3.4" width="4.4" height="2.6" rx=".6" fill="#f0ca79"/><rect x="14.5" y="5.6" width="4.4" height="2.6" rx=".6" fill="#f0ca79"/><circle cx="9" cy="11.6" r="5.8" fill="#b63d47" stroke="#f1ae8f" stroke-width="1.15"/><circle cx="15.8" cy="14.2" r="5.5" fill="#418764" stroke="#adc784" stroke-width="1.15"/><path d="M6.5 10q.4-1.6 1.6-1.8m5.4 4.4q.4-1.6 1.6-1.8" fill="none" stroke="#fff6d6" stroke-width="1.2" stroke-linecap="round"/></g></defs>
+<rect x="2" y="2" width="92" height="92" rx="9" fill="none" stroke="#c7b077" stroke-width="2"/>
+<rect x="5" y="5" width="86" height="86" rx="6" fill="none" stroke="#436653" stroke-width="2"/>
+<use href="#badge" transform="translate(4 4) scale(.77)"/>
+<use href="#badge" transform="translate(74 4) scale(.77)"/>
+<use href="#badge" transform="translate(4 74) scale(.77)"/>
+<use href="#badge" transform="translate(74 74) scale(.77)"/>
+</svg>

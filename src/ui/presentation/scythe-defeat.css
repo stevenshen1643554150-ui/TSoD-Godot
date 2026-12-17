@@ -1,0 +1,237 @@
+.defeat-cinematic[data-defeat-style="scythe"] {
+  --reaper-acceleration: cubic-bezier(.56,0,.85,.46);
+  --reaper-deceleration: cubic-bezier(.16,.42,.33,1);
+}
+.reaper-shroud {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  animation: reaper-shroud var(--finish-time) linear both;
+}
+.reaper-spirit {
+  --side: 1.325;
+  --rise: -.15;
+  position: absolute;
+  width: calc(var(--reaper-reach) * 1.65);
+  aspect-ratio: 1;
+  left: clamp(calc(var(--reaper-reach) * .825), calc(var(--finish-x) + var(--side) * var(--reaper-reach)), calc(100% - var(--reaper-reach) * .5));
+  top: clamp(calc(var(--reaper-reach) * .62), calc(var(--finish-y) + var(--rise) * var(--reaper-reach)), calc(100% - var(--reaper-reach) * .5));
+  translate: -50% -50%;
+}
+.reaper-spirit[data-right] { --side: -1.325; scale: -1 1; }
+.reaper-eclipse {
+  position: absolute; left: -17.2%; top: -13.1%; width: 122.4%; height: 109.2%;
+  animation: eclipse-in var(--finish-time) both;
+}
+.defeat-cinematic[data-defeat-style="scythe"] ~ .defeat-cinematic .reaper-shroud { display:none; }
+.reaper-sleeve {
+  position:absolute;
+  inset:0;
+  width:100%;
+  overflow:visible;
+}
+.reaper-cloak {
+  position:absolute; inset:0;
+  background: url('./reaper.webp') center / contain no-repeat;
+  animation: reaper-rise var(--finish-time) both;
+}
+.reaper-cloak i, .reaper-jewel {
+  position:absolute; left:32%; top:29%; width:18%; height:12%; translate:-50% -50%;
+  background: radial-gradient(ellipse,#fff,#ffffff65 16%,transparent 63%);
+  animation: reaper-charge var(--finish-time) both;
+}
+.reaper-cloak i + i { left:24.6%; top:32%; width:11%; height:7%; }
+.reaper-cloak i::before, .reaper-jewel::before {
+  content:''; position:absolute; inset:48% -60%;
+  background:linear-gradient(90deg, transparent,white,transparent);
+}
+@keyframes eclipse-in {
+  0%,100% { opacity:0; transform:scale(.62); }
+  31%,48% { opacity:.84; transform:scale(1); }
+  55% { opacity:1; transform:scale(1.11); }
+  84% { opacity:0; transform:scale(1.25); }
+}
+@keyframes reaper-rise {
+  0% { opacity:0; transform:translateY(12%); }
+  23% { opacity:.9; transform:translateY(0); }
+  40%,46% { opacity:1; transform:translate(5%,-6%) rotate(3deg); animation-timing-function:var(--reaper-acceleration); }
+  54%,56% { transform:translate(-3%,1%) rotate(-4deg); }
+  65% { transform:translate(-9%,3%) rotate(-11deg); opacity:1; }
+  97%,100% { opacity:0; transform:translate(-6%,-5%) rotate(-6deg); }
+}
+.defeat-cinematic[data-defeat-style="scythe"] .defeat-debris { width:var(--reaper-reach); }
+.reaper-portrait {
+  z-index: 1;
+
+}
+.reaper-fragment .player-skin-avatar {
+  border: 1px solid #bbb;
+  box-shadow: inset 0 0 0 2px #151515;
+}
+
+.reaper-fragment { position: absolute; inset: 0; animation: reaper-fragment var(--finish-time) ease-out both; }
+.reaper-fragment-top {
+  --split-x: -58%; --split-y: 13%; --split-angle: -18deg;
+}
+.reaper-fragment-bottom {
+  --split-x: 58%; --split-y: 31%; --split-angle: 21deg;
+}
+.reaper-swing, .reaper-impact { position: absolute; left: var(--finish-x); top: var(--finish-y); z-index: 2; }
+.reaper-impact { z-index: 4; }
+.reaper-swing { z-index: 3; }
+@media (prefers-reduced-motion: no-preference) {
+  .defeat-cinematic[data-defeat-style="scythe"] {
+    transform-origin: var(--finish-x) var(--finish-y);
+    animation: reaper-punch var(--finish-time) ease-out both;
+  }
+}
+@keyframes reaper-punch {
+  0%,53%,67%,100% { scale:1; }
+  54%,56% { scale:1.055; }
+  60% { scale:1.016; }
+}
+.reaper-scythe, .reaper-trail { position: absolute; width: var(--reaper-reach); height: var(--reaper-reach); overflow: visible; }
+.reaper-scythe {
+  transform-box: border-box;
+  filter: drop-shadow(0 4px 6px #000b);
+
+}
+/* Reuse the illustrated shaft at its native thickness. The grip moves
+   from y=208 to y=368, leaving the pommel at y=640. */
+.reaper-scythe::before, .reaper-scythe::after, .reaper-hand, .reaper-shaft { content:''; position:absolute; inset:0 0 -100%; background:url('./reaper-blade.webp') center / contain no-repeat; }
+.reaper-scythe::before { clip-path:inset(0 0 72%); }
+.reaper-shaft { clip-path:inset(40% 0 31%); transform:translateY(-13%); }
+.reaper-hand { clip-path:inset(26% 0 60%); transform:translateY(25%); }
+.reaper-scythe::after { clip-path:inset(64% 0 0); }
+.reaper-mist, .reaper-arc, .reaper-edge {
+  fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: reaper-trail var(--finish-time) linear both;
+}
+.reaper-mist { stroke: #eeeeee87; stroke-width: 22; filter: blur(6px); }
+.reaper-jewel { left:76.7%; top:16.7%; }
+@keyframes reaper-charge {
+  0%, 19% { opacity: .25; }
+  42%, 54% { opacity: 1; transform:scale(1.2); }
+  74%, 100% { opacity: 0; }
+}
+.reaper-arc { stroke: #888; stroke-width: 7; filter: drop-shadow(0 0 6px #888); }
+.reaper-edge { stroke: #fff; stroke-width: 3; }
+.reaper-cut {
+  position: absolute; translate: -50% -50%; width: calc(var(--portrait-size) * 3.25); height: 5px;
+  background: linear-gradient(90deg, transparent, white 26% 74%, transparent); border-radius: 50%; box-shadow: 0 0 7px 2px #ddd, 0 0 18px #888;
+  animation: reaper-cut var(--finish-time) ease-out both;
+}
+.reaper-halo {
+  position: absolute; translate: -50% -50%; width: calc(var(--portrait-size) * 2.05); aspect-ratio: 1;
+  border-radius: 50%; border: 1px solid #ddd;
+  box-shadow: 0 0 14px #ddd, inset 0 0 10px #ddd;
+  animation: reaper-halo var(--finish-time) ease-out both;
+}
+.reaper-spark {
+  position: absolute; width: calc(var(--spark-size) * 2.3); height: var(--spark-size); border-radius: 40%;
+  background: #fff; box-shadow: 0 0 6px 1px #888;
+  animation: reaper-spark var(--finish-time) ease-out both;
+}
+@keyframes reaper-shroud {
+  0%, 100% { opacity: 0; }
+  28%, 51% { opacity: .84; }
+  54%,56% { opacity:1; }
+  58% { opacity:.51; }
+  63% { opacity: .7; }
+}
+.reaper-upper {
+  position:absolute; width:var(--reaper-reach); aspect-ratio:1;
+  animation: reaper-upper var(--finish-time) linear both;
+}
+/* Dash lengths track the same 200 degree arc as the shoulder. */
+@keyframes reaper-upper {
+  0%,15% { opacity:0; transform:rotate(85deg); }
+  25% { opacity:1; transform:rotate(117deg); animation-timing-function:ease-out; }
+  38%,46% { transform:rotate(134deg); animation-timing-function:cubic-bezier(.49,0,.8,.42); }
+  54%,55% { opacity:1; transform:rotate(0deg); animation-timing-function:var(--reaper-deceleration); }
+  60% { opacity:1; transform:rotate(-66deg); }
+  73%,100% { opacity:0; transform:rotate(-66deg); }
+}
+@keyframes reaper-trail {
+  0%,46% { opacity:0; stroke-dashoffset:1; animation-timing-function:cubic-bezier(.49,0,.8,.42); }
+  54%,55% { opacity:1; stroke-dashoffset:.33; animation-timing-function:var(--reaper-deceleration); }
+  60% { opacity:.72; stroke-dashoffset:0; }
+  68%,100% { opacity:0; stroke-dashoffset:0; }
+}
+.reaper-soul {
+  position:absolute; left:var(--finish-x); top:var(--finish-y); z-index:5;
+  width:calc(var(--portrait-size) * .68); aspect-ratio:10/17;
+  translate:-50% -23%;
+  animation:soul-ascent var(--finish-time) linear both;
+}
+.reaper-soul svg {
+  width:100%; display:block;
+
+  transform-origin:50% 24%;
+  animation:soul-drift var(--finish-time) ease-in-out both;
+}
+@keyframes soul-ascent {
+  0%,59% { opacity:0; transform:scale(.1); }
+  65% { opacity:1; transform:translateY(-22%) scale(.78); }
+  71% { transform:translateY(-47%); animation-timing-function:cubic-bezier(.45,.06,.7,.54); }
+  98%,100% { transform:translateY(calc(-1 * var(--finish-y) - 115%)); }
+}
+@keyframes soul-drift {
+  0%,59% { transform:scaleX(.3); }
+  68% { transform:translateX(-22%) rotate(-12deg); }
+  78% { transform:translateX(32%) rotate(13deg); }
+  88% { transform:translateX(-24%) rotate(-8deg); }
+  100% { transform:translateX(10%) scale(.85,1.08); }
+}
+@keyframes reaper-fragment {
+  0%, 54% { opacity: 1; transform: none; }
+  55%,56% { opacity:1; transform:none; }
+  62% { opacity:1; transform:translate(calc(var(--split-x) * .55),calc(var(--split-y) * .55)) rotate(calc(var(--split-angle) * .46)); }
+  72% { opacity: .78; }
+  100% { opacity: 0; transform: translate(var(--split-x), var(--split-y)) rotate(var(--split-angle)) scale(.84); }
+}
+.reaper-fragment::after {
+  content: ''; position: absolute; inset: 0;
+  animation: reaper-afterimage var(--finish-time) ease-out both;
+}
+@keyframes reaper-afterimage {
+  0%,54% { background-color: #ffffff00; }
+  55%,56% { background-color: #ffffffae; }
+  62% { background-color: #ffffff15; }
+  74% { background-color: #10101536; }
+  100% { background-color: #101015ad; }
+}
+@keyframes reaper-cut {
+  0%, 53% { opacity: 0; transform: scaleX(.3); }
+  54% { opacity: 1; transform: scaleX(1); }
+  66%, 100% { opacity: 0; transform: scale(1.4,.15); }
+}
+@keyframes reaper-halo {
+  0%, 54% { opacity: 0; transform: scale(.28); }
+  57% { opacity: .72; }
+  83%, 100% { opacity: 0; transform: scale(1.42); }
+}
+@keyframes reaper-spark {
+  0%, 54% { opacity: 0; transform: rotate(var(--spark-angle)) scale(.3); }
+  56% { opacity: 1; transform: translate(calc(var(--spark-x) * var(--reaper-reach) * .12),calc(var(--spark-y) * var(--reaper-reach) * .12)) rotate(var(--spark-angle)) scale(3,.8); }
+  77%, 100% {
+    opacity: 0;
+    transform: translate(calc(var(--spark-x) * var(--reaper-reach) * .5), calc(var(--spark-y) * var(--reaper-reach) * .5)) rotate(var(--spark-angle)) scale(.25);
+  }
+}
+
+
+
+
+/* Schedule rasterization just ahead of each phase of the reveal. */
+@media (prefers-reduced-motion: no-preference) {
+  .reaper-swing, .reaper-impact {
+    animation: reaper-stage-ready 1ms step-end both;
+  }
+  .reaper-swing { animation-delay: calc(var(--finish-time) * .10); }
+  .reaper-impact { animation-delay: calc(var(--finish-time) * .48); }
+}
+@keyframes reaper-stage-ready {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}

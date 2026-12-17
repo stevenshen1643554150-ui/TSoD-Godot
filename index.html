@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#10131c" />
+    <link rel="icon" type="image/x-icon" href="/tools/player-client/DimensionSummon.ico" />
+    <title>次元召唤 · The Spark of Dimensions</title>
+    <style>
+      #startup-shell { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px;
+        color: #dbf5ff; background: #0b1526; font: 600 18px/1.5 system-ui, sans-serif; }
+      #startup-shell small { color: #abc4d9; font-weight: 400; }
+      #startup-shell a { color: #c7edff; font-size: 14px; visibility: hidden; animation: show-startup-reload 0s 15s forwards; }
+      #startup-shell[data-failed] a { visibility: visible; animation: none; }
+      @keyframes show-startup-reload { to { visibility: visible; } }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div id="startup-shell"><span>次元召唤</span><small role="status">正在启动游戏…</small>
+      <a href="">重新加载</a></div></div>
+    <script>
+      (() => {
+        const retryKey = 'tsod:startup-retry'
+        let handlingFailure = false
+
+        async function startupFailed(localDevelopment) {
+          const shell = document.getElementById('startup-shell')
+          if (!shell || handlingFailure) return
+          handlingFailure = true
+          shell.dataset.failed = ''
+          const status = shell.querySelector('[role="status"]')
+          status.textContent = '游戏加载中断，请重新加载。'
+          if (!localDevelopment) return
+
+          try {
+            if (sessionStorage.getItem(retryKey)) {
+              sessionStorage.removeItem(retryKey)
+              return
+            }
+            status.textContent = '本地游戏加载中断，正在尝试重新连接…'
+            for (let attempt = 0; attempt < 8; attempt++) {
+              await new Promise(resolve => setTimeout(resolve, 750))
+              const ready = await fetch('/@vite/client', { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(1000) })
+                .then(response => response.ok, () => false)
+              if (!ready) continue
+              sessionStorage.setItem(retryKey, '1')
+              location.reload()
+              return
+            }
+          } catch {
+            // The manual reload link remains available when storage is disabled.
+          }
+          status.textContent = '游戏加载中断，请重新加载。'
+        }
+
+        window.addEventListener('tsod:startup-failed', event => void startupFailed(event.detail))
+        window.addEventListener('tsod:startup-ready', () => {
+          try { sessionStorage.removeItem(retryKey) } catch {}
+        })
+        window.addEventListener('error', event => {
+          const script = event.target
+          if (!(script instanceof HTMLScriptElement) || script.type !== 'module' || !script.src) return
+          const entry = new URL(script.src).pathname
+          if (entry !== '/@vite/client') void startupFailed(entry === '/src/bootstrap.ts')
+        }, true)
+      })()
+    </script>
+    <script type="module" src="/src/bootstrap.ts"></script>
+  </body>
+</html>

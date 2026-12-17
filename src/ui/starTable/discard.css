@@ -1,0 +1,25 @@
+.discard-well { --well: #18304a; --inlay: #98e2ff; }
+[data-ui-theme="armored"] .discard-well { --well: #374342; --inlay: #ffce75; }
+[data-ui-theme="paper"] .discard-well { --well: #eee7d6; --inlay: #425f57; }
+[data-ui-theme="pixel"] .discard-well { --well: #263d33; --inlay: #ceef89; border-radius: 0; }
+[data-ui-theme="cute"] .discard-well { --well: #ffe4ef; --inlay: #96396b; }
+[data-ui-theme="dark-magic"] .discard-well { --well: #382545; --inlay: #e7b5ff; }
+[data-ui-theme="chinese-classical"] .discard-well { --well: #224742; --inlay: #f2d594; }
+[data-ui-theme="european-classical"] .discard-well { --well: #674333; --inlay: #ffe2a6; }
+[data-ui-theme="summer-beach"] .discard-well { --well: #bdece6; --inlay: #165c71; }
+[data-ui-theme="winter-snow"] .discard-well { --well: #daedf8; --inlay: #30577d; }
+[data-ui-theme="christmas"] .discard-well { --well: #214e41; --inlay: #ffe2a1; }
+[data-ui-theme="halloween"] .discard-well { --well: #44233c; --inlay: #ffbd61; }
+[data-ui-theme="valentines"] .discard-well { --well: #ffe0e4; --inlay: #a72e55; }
+[data-ui-theme="rainy-courtyard"] .discard-well { --well: #d3e2d5; --inlay: #34594d; }
+[data-ui-theme="modern-city"] .discard-well { --well: #c9d6de; --inlay: #384f60; }
+[data-ui-theme="cyberpunk"] .discard-well { --well: #332052; --inlay: #6afff3; }
+.game .battle-pile-faces.discard-well {
+  color: var(--inlay);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--well), var(--inlay) 13%), var(--well) 65%);
+  border-radius: 7%;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--inlay) 65%, transparent),
+    inset 0 2px 5px #17102461, 0 1px 0 #ffffff45;
+}
+.discard-inlay { display: block; width: 100%; height: 100%; }
+

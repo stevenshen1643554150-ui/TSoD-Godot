@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810">
+<defs>
+<linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#21162e"/><stop offset=".54" stop-color="#48304f"/><stop offset="1" stop-color="#755046"/></linearGradient>
+<radialGradient id="moon"><stop stop-color="#ffdc99"/><stop offset="1" stop-color="#d69064"/></radialGradient>
+<radialGradient id="lamp"><stop stop-color="#f1a950" stop-opacity=".45"/><stop offset="1" stop-color="#f1a950" stop-opacity="0"/></radialGradient>
+<g id="bat"><path d="M-39 4q10-17 22-11l6 6 4-10 7 6 7-6 4 10 6-6q12-6 22 11-14-6-21 7-9-5-18 6-9-11-18-6-7-13-21-7Z" fill="#1d1727"/></g>
+<g id="pumpkin"><circle cy="5" r="78" fill="url(#lamp)"/><path d="M0-17q-7-11 5-16" fill="none" stroke="#86654c" stroke-width="5"/><path d="M0-12c-15-12-39-1-40 22-1 26 24 35 40 27 16 8 41-1 40-27C39-13 15-24 0-12Z" fill="#be662f" stroke="#ea9857" stroke-width="2"/><path d="M-9-12q-13 23 0 49m18-49q13 23 0 49" fill="none" stroke="#8b432a" opacity=".7"/><path d="m-25 10 9-9 6 9zm35 0 6-9 9 9zM-22 17l13 6 6-4 6 4 5-4 14-2q-6 16-22 16t-22-16Z" fill="#ffe8a8"/></g>
+</defs>
+<rect width="1440" height="810" fill="url(#dusk)"/><circle cx="1118" cy="169" r="76" fill="url(#moon)"/><path d="M1070 145q57-15 108 3m-116 33q53-7 120 5" stroke="#a9655c" stroke-opacity=".35" fill="none"/>
+<use href="#bat" x="1190" y="155"/><use href="#bat" transform="translate(1267 200) scale(.63)"/><use href="#bat" transform="translate(279 183) scale(.82)"/><use href="#bat" transform="translate(210 148) scale(.54)"/>
+<path d="M0 540q171 7 284-25 195-63 428 27 105 41 226-16 238-110 502 24v260H0Z" fill="#302130"/>
+<path d="M0 704q196-115 428-19 163 65 349 23 304-101 663-37v139H0Z" fill="#201a29"/>
+<path d="M62 614q24-97 52-145l-12-49 20 39 28-35-11 38q44-39 81-29l-54 17-29 30-21 56-9 83m-9-82-58-42-18-41 36 35 51 24m1302 122q-25-97-53-147l13-49-20 39-28-35 11 38q-44-39-81-29l54 17 29 30 21 56 9 83m9-82 58-42 18-41-36 35-51 24" fill="#231a29" stroke="#39263b" stroke-width="1"/>
+<use href="#pumpkin" transform="translate(172 689) scale(1.27)"/><use href="#pumpkin" transform="translate(260 726) scale(.63)"/><use href="#pumpkin" transform="translate(1241 681) scale(1.12)"/><use href="#pumpkin" transform="translate(1309 714) scale(.72)"/>
+</svg>

@@ -1,0 +1,135 @@
+.star-table .desk-figure { color:#3beaff; }
+.star-table div.desk-figure > svg,
+.star-table div.desk-figure .guardian-face > svg {
+  position:absolute; inset:0; width:100%; height:100%; overflow:visible;
+  transform-box:border-box;
+}
+.star-table div.desk-figure .guardian-face {
+  position:relative; height:100%; aspect-ratio:180/140; margin-inline:auto;
+}
+[data-finish="armored"] .desk-figure { color:#ffb23a }
+[data-finish="paper"] .desk-figure { color:#408879 }
+[data-finish="pixel"] .desk-figure { color:#93e967 }
+.star-table .desk-figure:is([data-critical],[data-mood="hurt"]) { color:#ff4937 }
+.star-table .desk-figure[data-mood="heal"] { color:#52ffc3 }
+.desk-figure :is(.guardian-face,.lens-ring,.lens-pupil,.visor-smoke) {
+  transform-box:fill-box;
+  transform-origin:center;
+}
+.visor-smoke,.visor-crack { opacity:0 }
+.desk-figure:is([data-critical],[data-mood="hurt"]) .visor-crack { opacity:1 }
+.desk-figure[data-mood="attack"] .visor { opacity:.28 }
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-graphics-quality="smooth"]) .desk-figure {
+    .lens-ring { animation:desk-orbit 17s linear infinite }
+    .lens-pupil { animation:lens-scan 6s ease infinite }
+    &[data-critical] .visor-smoke { animation:visor-smoke 2.4s ease-out infinite }
+    &[data-critical] :is(.lens-ring,.visor) { animation:desk-warning 1.2s ease-in-out infinite }
+  }
+  .star-table .desk-figure[data-mood="attack"] .lens-pupil {
+    animation:none;
+    transform: translate(var(--look-x,6px),var(--look-y,-4px)) scale(.78);
+    transition:transform .13s;
+  }
+  .desk-figure[data-mood="hurt"] .guardian-face { animation:desk-hit .42s ease-out }
+  .desk-figure[data-mood="heal"] .guardian-face { animation:desk-heal .65s ease }
+  .desk-figure[data-mood="grin"] .guardian-face { animation:desk-bounce .42s ease-out }
+  /* Keep the lens housing ready for recoil while the iris spins. Promoting
+     the gradient assembly on the first hit stalls cold 2v2 scenes. */
+  :root:not([data-graphics-quality="smooth"]) [data-finish="sci-fi"] .desk-figure
+    :is(.guardian-face,.lens-ring,.lens-pupil) { will-change:transform }
+  /* Match the attack's brightness pass from the first idle frame. Keep
+     low-health and healing highlights in control of their own filters. */
+  :root:not([data-graphics-quality="smooth"]) [data-finish="sci-fi"]
+    .desk-figure:not([data-critical],[data-mood="heal"]) .guardian-face { filter:brightness(1) }
+  [data-finish="sci-fi"] .desk-figure[data-mood="hurt"] .lens-pupil { animation:lens-static .36s steps(2) }
+  [data-finish="paper"] .desk-figure[data-mood="attack"] .guardian-face { animation:paper-flight .42s ease-in-out }
+  [data-finish="pixel"] .desk-figure[data-mood="attack"] .guardian-face { animation:desk-bounce .41s steps(6) }
+}
+@keyframes desk-orbit { to { transform:rotate(360deg) } }
+@keyframes desk-warning { 50% { opacity:.48 } }
+@keyframes lens-scan { 25%,38% { transform: translate(3.3333%,-2.1429%) } 60%,78% { transform: translate(-2.2222%,2.8571%) } }
+@keyframes lens-static { 20%,60% { transform:translateX(-3.3333%);opacity:.2 } 40%,80% { transform:translateX(3.3333%) } }
+.star-table .desk-figure .visor-smoke { transform-origin:38% 18% }
+@keyframes visor-smoke { from {opacity:0} 35% {opacity:.55} to {transform:translate(13.33%,-21.43%) scale(1.4);opacity:0} }
+@keyframes desk-hit { 20% {transform:translateY(8px) scale(1.08,.75) rotate(-8deg)} 60% {transform:rotate(5deg)} }
+@keyframes desk-heal { 45% {transform:translateY(-5px);filter:brightness(1.45)} }
+@keyframes desk-bounce { 40% {transform:translateY(-12px) scale(.96,1.08)} 70% {transform:scale(1.03,.94)} }
+@keyframes paper-flight { 45% {transform:translate(24px,-24px) rotate(-13deg) scale(.85)} }
+
+[data-finish="cute"] .desk-figure { color:#f878a0 }
+[data-finish="dark-magic"] .desk-figure { color:#bd61ff }
+[data-finish="chinese-classical"] .desk-figure { color:#f8bc3e }
+[data-finish="european-classical"] .desk-figure { color:#7ee8ff }
+[data-finish="summer-beach"] .desk-figure { color:#20bddb }
+[data-finish="winter-snow"] .guardian-home { color:#2868a8 }
+[data-finish="winter-snow"] .guardian-away { color:#a53856 }
+[data-finish="christmas"] .desk-figure { color:#ffd568 }
+[data-finish="valentines"] .desk-figure { color:#ff4d85 }
+[data-finish="rainy-courtyard"] .desk-figure { color:#4ed9fa }
+[data-finish="modern-city"] .desk-figure { color:#72dfff }
+[data-finish="cyberpunk"] .guardian-away { color:#ff68e8 }
+.desk-figure :is(.plush-ear,.soul-fire,.figure-eyes,.swan-wing,.whale-spray,.leaf-drop,.rudolph) {
+  transform-box:fill-box;transform-origin:center
+}
+.desk-figure :is(.screen-hit,.screen-strike,.screen-love) { display:none }
+.desk-figure:is([data-mood="attack"],[data-mood="grin"],[data-mood="hurt"],[data-mood="heal"]) .screen-normal { display:none }
+.desk-figure[data-mood="hurt"] .screen-hit,
+.desk-figure:is([data-mood="attack"],[data-mood="grin"]) .screen-strike,
+.desk-figure[data-mood="heal"] .screen-love {display:inline}
+.desk-figure[data-critical] .guardian-face {filter:drop-shadow(0 0 6px #ff321e)}
+.desk-figure[data-mood="heal"] .guardian-face {filter:drop-shadow(0 0 6px #24ffb1)}
+@media (prefers-reduced-motion:no-preference) {
+  .desk-figure[data-mood="attack"] .guardian-face {animation:figure-lean .42s ease-in-out}
+  .desk-figure[data-mood="attack"] .plush-ear {transform:translateY(-8px) rotate(18deg)}
+  .desk-figure[data-mood="hurt"] .plush-ear {transform:translateY(12px) rotate(-17deg)}
+  .desk-figure .plush-ear {transition:transform .19s}
+  .desk-figure[data-mood="attack"] .swan-wing {transform:rotate(18deg) translateY(-11px)}
+  .desk-figure .swan-wing {transition:transform .3s}
+  .desk-figure[data-mood="hurt"] .leaf-drop {animation:leaf-fall .6s ease-in}
+  .desk-figure[data-mood="attack"] :is(.sky-light,.soul-fire,.rudolph) {filter:brightness(1.7)}
+  :root:not([data-graphics-quality="smooth"]) .desk-figure {
+    .figure-eyes {animation:jack-blink 5s infinite}
+    .soul-fire {animation:flame-flicker 1.4s ease-in-out infinite alternate}
+    .sky-light,.rudolph {animation:desk-warning 2.4s ease-in-out infinite}
+    .scarf-spark,.city-windows {animation:window-light 2.2s ease-in-out infinite alternate}
+    .whale-spray {animation:spray 4s ease-out infinite}
+  }
+}
+@keyframes window-light {to {opacity:.68}}
+@keyframes leaf-fall {to{transform:translateY(20px);opacity:0}}
+@keyframes figure-lean {45%{transform:translateX(var(--lean,7px)) rotate(var(--tilt,5deg));filter:brightness(1.26)}}
+.desk-figure .heraldic-eye { opacity:0 }
+.desk-figure:is([data-mood="attack"],[data-mood="grin"]) .heraldic-eye { opacity:.78 }
+.star-table:is([data-finish=winter-snow],[data-finish=summer-beach],[data-finish=rainy-courtyard]) .desk-figure:is([data-mood="attack"],[data-mood="grin"]) .heraldic-eye { opacity:.3 }
+.star-table .desk-figure .soul-fire { transform-origin:center; transform-box:fill-box; opacity:.48 }
+.star-table .desk-figure .soul-fire:last-child { animation-delay:-.79s; --flicker-angle:-7deg }
+@media (prefers-reduced-motion:no-preference) {
+  .desk-figure .heraldic-eye { transition:opacity .2s ease-out }
+}
+.desk-figure :is(.city-windows,.scarf-spark,.leaf-drop,.whale-spray,.visor) { opacity:0 }
+.desk-figure .whale-spray { transform-origin:bottom center }
+.desk-figure[data-critical] :is(.sky-light,.city-windows) { color:#ff342b }
+.desk-figure[data-mood="attack"] :is(.scarf-spark,.city-windows) { opacity:.78 }
+.desk-figure[data-mood="hurt"] .leaf-drop { opacity:.9 }
+.star-table .guardian-away[data-painted-pair] { --lean:-7px; --tilt:-5deg }
+@keyframes spray {0%,62%,100%{transform:scale(.1);opacity:0}78%{transform:scale(1);opacity:1}}
+
+/* Metal, glass and stone pivot on their stands. Keep the two sides facing inward. */
+@media (prefers-reduced-motion:no-preference) {
+  .star-table:is([data-finish=armored],[data-finish=modern-city],[data-finish=cyberpunk],
+    [data-finish=chinese-classical],[data-finish=european-classical],[data-finish=dark-magic]) .desk-figure {
+    & .guardian-face { transform-origin:50% 87% }
+    &[data-mood="hurt"] .guardian-face { animation:stand-recoil .38s ease-out }
+    &[data-mood="grin"] .guardian-face { animation:stand-nod .44s ease-in-out }
+  }
+}
+@keyframes stand-recoil {
+  15% { transform:translateX(calc(-1 * var(--lean,7px))) rotate(calc(-1 * var(--tilt,5deg))) }
+  46% { transform:rotate(calc(.45 * var(--tilt,5deg))) }
+  72% { transform:rotate(calc(-.15 * var(--tilt,5deg))) }
+}
+@keyframes stand-nod {
+  40% { transform:translateY(-4px) rotate(calc(.6 * var(--tilt,5deg))) }
+  78% { transform:translateY(1px) }
+}

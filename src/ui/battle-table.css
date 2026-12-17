@@ -1,0 +1,2015 @@
+@import './card-formats.css';
+
+:root {
+  --battle-card-ratio: .75;
+}
+
+.game {
+  --table-bevel: clamp(2px, .55dvh, 5px);
+  --table-right-inset: 2vw;
+  --table-end-inset: clamp(14px, 4dvh, 44px);
+  --table-orders-width: clamp(78px, 13vw, 208px);
+  --table-orders-inset: clamp(0px, .6vw, 12px);
+  --table-hand: clamp(63px, 13dvh, 150px);
+  --table-glint: color-mix(in srgb, var(--edge) 42%, #d1f6ff);
+  --table-rim: color-mix(in srgb, var(--edge) 62%, #538ca4);
+  --table-layer: color-mix(in srgb, var(--panel) 62%, #081726);
+  --card-thickness: clamp(2px, .48dvh, 4.5px);
+  --card-rim-width: clamp(1.5px, .3dvh, 2.5px);
+  --card-glass-rim: color-mix(in srgb, var(--edge) 62%, #c7edff 38%);
+  --card-glass-shadow:
+    inset 0 1px 1px #effcffbf,
+    inset 0 0 0 var(--card-rim-width) #a9d8e35e,
+    0 0 0 1px var(--card-glass-rim),
+    0 0 0 var(--card-highlight-width, 0) var(--card-highlight, transparent),
+    0 1px 0 1px var(--table-glint),
+    0 var(--card-thickness) 0 1px var(--table-layer),
+    0 calc(var(--card-thickness) + 1px) 0 1px var(--table-rim),
+    0 calc(var(--card-thickness) + 3px) 7px #020710a6;
+  --hand-fan-scale: 1;
+  --battle-log-width: clamp(48px, 5.1vw, 88px);
+  --battle-log-gutter: calc(var(--battle-log-width) + 8px);
+  --battle-log-expanded-width: min(250px, 67vw);
+  --battle-log-face-height: min(calc(var(--battle-log-width) - 12px), clamp(26px, min(6.6dvh, 6vw), 76px));
+  --battle-log-row-height: calc(var(--battle-log-face-height) + 4px);
+  --battle-log-entries-height: min(calc(7 * var(--battle-log-row-height)), 54dvh);
+}
+
+/* The header spans the viewport. Only the board and header content need insets. */
+.game:has(> .masthead) {
+  --battle-pad: var(--shell-pad);
+  --battle-left: max(var(--battle-pad), env(safe-area-inset-left, 0px));
+  --battle-right: max(var(--battle-pad), env(safe-area-inset-right, 0px));
+  --log-view-edge: calc(env(safe-area-inset-left, 0px) - var(--battle-left));
+  max-inline-size: none;
+  padding-inline: var(--battle-left) var(--battle-right);
+}
+.game.team-battle:has(> .masthead) {
+  --battle-pad: var(--team-gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+:root .game:has(> .masthead) > .masthead {
+  margin-inline: calc(-1 * var(--battle-left)) calc(-1 * var(--battle-right));
+  padding-inline: var(--battle-left) var(--battle-right);
+  min-inline-size: 0;
+}
+
+@supports (height: round(down, 10px, 2px)) {
+  .game {
+    --battle-log-entries-height: min(calc(7 * var(--battle-log-row-height)), round(down, 54dvh, var(--battle-log-row-height)));
+  }
+}
+
+@media (pointer: coarse), (max-width: 799px) {
+  .game { --battle-log-expanded-width: clamp(100px, 23vw, 190px); }
+}
+
+:root[data-graphics-quality="smooth"] .game {
+  --card-glass-shadow:
+    inset 0 0 0 1px var(--table-glint),
+    0 0 0 1px var(--card-glass-rim),
+    0 0 0 var(--card-highlight-width, 0) var(--card-highlight, transparent),
+    0 var(--card-thickness) 0 1px var(--table-layer);
+}
+
+.game > .battle-layout,
+.game > .battle-layout:has(> .battle-side > .log.collapsed) {
+  --table-side-inset: var(--table-right-inset);
+  --table-log-inset: max(0px, calc(var(--battle-log-gutter) + var(--log-view-edge) - var(--table-side-inset)));
+  --table-middle: clamp(24px, 4dvh, 42px);
+  --table-top: clamp(42px, 9.5dvh, 95px);
+  display: grid;
+  isolation: isolate;
+  padding-inline-start: var(--table-log-inset);
+  grid-template:
+    ". opponent-tray ." auto
+    "enemy-hud arena enemy-support" minmax(0, 1fr)
+    "log arena ." var(--table-middle)
+    "friendly-hud arena friendly-support" minmax(0, 1fr)
+    "advice hand-tray orders" auto /
+    clamp(105px, 16vw, 260px) minmax(0, 1fr) var(--table-orders-width);
+}
+
+.game > .battle-layout::before,
+.game.team-battle > .team-battlefield::before {
+  content: '';
+  position: absolute;
+  inset: var(--table-end-inset) var(--table-side-inset, 2vw);
+  z-index: -1;
+  border: 2px solid var(--table-rim);
+  border-block-start-color: var(--table-glint);
+  border-radius: clamp(12px, 3vw, 38px);
+  background:
+    linear-gradient(145deg, #c0eff03c, transparent 19%, transparent 76%, #a8cdda1a),
+    radial-gradient(ellipse at 18% 0%, color-mix(in srgb, var(--teal) 18%, transparent), transparent 62%),
+    radial-gradient(ellipse at 91% 92%, color-mix(in srgb, var(--edge) 34%, transparent), transparent 58%),
+    color-mix(in srgb, var(--panel) 90%, #274857);
+  box-shadow:
+    inset 0 1px 0 1px #dcf9ff76,
+    inset 0 0 0 var(--table-bevel) var(--table-layer),
+    inset 0 0 0 calc(var(--table-bevel) + 1px) var(--table-rim),
+    inset 0 3px 25px #081c2e90,
+    0 2px 0 2px var(--table-rim),
+    0 var(--table-bevel) 0 3px var(--table-layer),
+    0 9px 24px #040c18bd;
+  pointer-events: none;
+}
+
+.game > .battle-layout::before { inset-inline-start: calc(var(--table-log-inset) + var(--table-side-inset)); }
+
+/* Keep the same containing blocks before and after each recoil. */
+.game.team-battle > .team-battlefield,
+.game.team-battle > .team-battlefield > .battle-event-rail { translate: 0 0; }
+.game.team-battle > .team-battlefield {
+  border-inline-width: 0;
+  isolation: isolate;
+  background: none;
+  border-color: transparent;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  padding-inline-start: calc(var(--team-gap) + var(--battle-log-gutter));
+}
+.game.team-battle > .team-battlefield::before { inset: 0; inset-inline-start: var(--battle-log-gutter); }
+/* Continue the tabletop under the turn controls while keeping the hand row separate from card targets. */
+.game.team-battle[data-team-controls] {
+  --team-bottom-height: max(var(--team-hand-row), calc(var(--table-hand) + 34px));
+}
+.game.team-battle[data-team-controls] > .team-battlefield::before {
+  inset-block-end: calc(var(--table-end-inset) - var(--team-gap) - var(--team-bottom-height));
+  inset-inline-end: var(--table-right-inset);
+}
+.game > .battle-layout .arena::before,
+.game.team-battle > .team-battlefield::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 50% auto auto 50%;
+  inline-size: min(45%, 38dvh, 286px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--edge) 76%, transparent);
+  box-shadow: inset 0 0 0 8px color-mix(in srgb, var(--edge) 17%, transparent);
+  background: radial-gradient(circle, color-mix(in srgb, var(--teal) 10%, transparent), transparent 70%);
+  opacity: .66;
+}
+.game > .battle-layout .arena::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 50% auto auto 50%;
+  inline-size: min(28%, 23dvh, 174px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  rotate: 45deg;
+  outline: 1px solid color-mix(in srgb, var(--edge) 70%, transparent);
+}
+.game :is(.battle-layout .arena, .battle-layout .player-panel, .battle-layout .opponent-tray,
+  .battle-layout .hand-tray, .team-attachments, .team-commander, .team-hand) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.game > .battle-layout .arena {
+  padding: clamp(3px, .7dvh, 8px) clamp(5px, 1.4vw, 30px);
+  overflow: visible;
+  grid-template-rows: minmax(0, 1fr) var(--table-middle) minmax(0, 1fr);
+}
+.game .battle-layout :is(.orders, .battle-side) { display: contents; }
+.game .battle-layout .orders-footer {
+  grid-area: orders;
+  position: static;
+  align-self: center;
+  justify-self: stretch;
+  min-inline-size: 0;
+  margin-inline-end: var(--table-orders-inset);
+}
+.game.team-battle .team-bottom:has(> .team-turn-controls) {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) var(--table-orders-width);
+}
+.game.team-battle .team-turn-controls {
+  min-inline-size: 0;
+  align-self: end;
+  margin-block-end: calc(var(--table-end-inset) + 4px);
+  margin-inline-end: var(--table-orders-inset);
+}
+/* Anchor to the battlefield's centre line without adding a grid track. */
+.game > .battle-layout > .orders-details { grid-area: arena; }
+.game.team-battle > .team-action-details { grid-area: 2 / 1 / 3 / -1; }
+.game > .battle-layout > .orders-details,
+.game.team-battle > .team-action-details {
+  position: absolute;
+  inset: 50% 0 auto;
+  transform: translateY(-10px);
+  margin: 0 auto;
+  z-index: 12;
+  inline-size: min(100% - 8px, 660px);
+  max-inline-size: none;
+  max-block-size: min(40%, 9rem);
+  padding: 0;
+  border: none;
+  border-radius: 9px;
+  background: var(--panel);
+  box-shadow: 0 4px 14px #0006;
+  overflow: auto;
+  scrollbar-gutter: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.game > .battle-layout > .orders-details:has(.card-prompt),
+.game.team-battle > .team-action-details:has(.team-target-hint) { inline-size: min(100% - 16px, 470px); }
+.game .card-prompt { padding: 5px 9px; font-size: clamp(12px, 1vw, 16px); }
+.game .card-prompt summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+  cursor: pointer;
+}
+.game .card-prompt summary span { white-space: nowrap; color: var(--teal); }
+.game .card-prompt summary span::after { content: ' ▾'; }
+.game .card-prompt details[open] summary span::after { content: ' ▴'; }
+.game.team-battle .team-target-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+}
+.game.team-battle .team-target-hint header { flex: 0 0 auto; max-width: 52%; }
+.game.team-battle .team-target-hint p { font-size: clamp(12px, 1vw, 16px); }
+.game.team-battle .team-target-hint button { min-block-size: 30px; padding: 2px 6px; }
+.game > .battle-layout > .orders-details:has(.unit-drawer:not(.borrowed-skill)),
+.game.team-battle > .team-action-details:has(.unit-drawer) {
+  inline-size: min(100% - 16px, 390px);
+  max-block-size: min(90%, 15rem);
+  transform: translateY(-50%);
+}
+.game :is(.orders-details, .team-action-details) .unit-drawer {
+  gap: 3px;
+  padding: 4px;
+}
+.game .orders-details:has(.borrowed-skill) { inline-size: min(100% - 8px, 15rem); }
+.game .unit-drawer button {
+  align-content: center;
+  padding: 4px 6px;
+  line-height: 1.2;
+  font-size: clamp(12px, 1vw, 16px);
+}
+.game .unit-drawer button :is(span, b) { white-space: nowrap; }
+.game .unit-drawer button b { font-size: .85em; font-variant-numeric: tabular-nums; }
+.game .unit-drawer button small { font-size: max(11px, .8em); }
+@media (max-width: 650px) {
+  .game.team-battle .team-target-hint { display: grid; gap: 2px; }
+  .game.team-battle .team-target-hint header { max-width: none; }
+  .game .unit-drawer button { padding: 3px; grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .game .unit-drawer button span { white-space: normal; }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .game > .battle-layout > .orders-details,
+  .game.team-battle > .team-action-details { transform: translateY(-5px); }
+  .game :is(.orders-details, .team-action-details) .unit-drawer { padding: 2px; }
+  .game .unit-drawer button { padding-block: 2px; }
+}
+@media (orientation: portrait) {
+  .game > .battle-layout > .orders-details,
+  .game.team-battle > .team-action-details { transform: translateY(-50%); }
+}
+.game .battle-layout .battle-advice-dock {
+  grid-area: advice;
+  justify-self: stretch;
+  align-self: center;
+  margin-inline-start: clamp(0px, .75vw, 15px);
+  max-block-size: clamp(55px, 12dvh, 125px);
+  overflow: auto;
+  padding: 3px 6px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--panel);
+}
+.game :is(.battle-layout, .team-battlefield) > .battle-event-rail {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--log-view-edge);
+  grid-area: auto;
+  z-index: 6;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  justify-items: start;
+  gap: 8px;
+  pointer-events: none;
+}
+.game .battle-event-rail > :is(.log, .team-log) {
+  position: static;
+  grid-area: auto;
+  align-self: safe center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 2px;
+  inline-size: var(--battle-log-expanded-width);
+  block-size: auto;
+  min-block-size: 0;
+  max-block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: auto;
+}
+.game .battle-event-rail .team-log > aside { display: grid; min-block-size: 0; }
+.game .battle-event-rail > .log.collapsed { align-self: safe center; }
+.game :is(.battle-layout .battle-side > .log.collapsed, .team-battlefield .team-log[data-log-collapsed]) {
+  inline-size: var(--battle-log-width);
+}
+.game :is(.battle-layout .log.collapsed, .team-log[data-log-collapsed]) .log-entry-icon { justify-items: center; }
+.game :is(.battle-layout .log.collapsed, .team-log[data-log-collapsed]) .log-sequence > :not(:first-child) { display: none; }
+.game .battle-layout .player-panel {
+  align-self: center;
+  padding: 4px 6px 4px calc(6px + var(--table-side-inset) + var(--table-bevel) + 2px);
+  overflow: visible;
+  scrollbar-gutter: auto;
+}
+.game .battle-layout .player-panel .crest { inline-size: clamp(28px, 4.6vw, 72px); }
+.game .battle-layout .player-panel .resources {
+  display: grid;
+  justify-content: start;
+  grid-template-columns: repeat(2, max-content);
+  gap: clamp(7px, 1.15vw, 22px);
+}
+.game .battle-layout :is(.opponent-tray, .hand-tray) {
+  min-block-size: 0;
+  align-items: stretch;
+  gap: 2px;
+  padding: 0 4px;
+  overflow: visible;
+  scrollbar-gutter: auto;
+}
+.game .battle-layout .opponent-tray > .card-backs {
+  flex: none;
+  min-block-size: 0;
+  block-size: var(--table-top);
+  gap: 0;
+}
+/* Leave room for the two tilted ends before sharing spare width among the gaps. */
+.game .battle-layout .opponent-tray > .card-backs .card-back + .card-back {
+  --fan-span: calc(var(--table-top) * (var(--hand-count) * var(--battle-card-ratio) + .36));
+  margin-inline-start: min(5px, (100% - var(--fan-span)) / max(1, var(--hand-count) - 1));
+}
+.game .battle-layout .opponent-tray:has(.card-backs) { display: flex; }
+.compact-influence { display:none; }
+.opponent-status-slot {
+  order: -1;
+  align-self: center;
+  inline-size: min(100%, 240px);
+  block-size: 1.18rem;
+  flex: none;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+}
+.game .battle-layout .card-backs .card-back {
+  inline-size: auto;
+  block-size: min(var(--table-top), 100%);
+  aspect-ratio: var(--battle-card-ratio);
+  flex: 0 0 auto;
+}
+.game .battle-layout .hand {
+  flex: none;
+  block-size: var(--table-hand);
+  padding-block: 0;
+  margin: 0;
+}
+.game .battle-layout .hand-tray > .hand { margin-block-start: 9px; }
+.game .battle-layout .hand .card {
+  flex: 0 0 min(calc(var(--table-hand) * var(--battle-card-ratio)), var(--hand-cell-width));
+  block-size: auto;
+  aspect-ratio: var(--battle-card-ratio);
+}
+.game :is(.battle-layout .hand .card, .battle-layout .card-backs .card-back,
+  .team-fan-row .team-hand-items .card, .team-fan-row .team-concealed-hand) {
+  rotate: calc(var(--hand-fan-angle, 0deg) * var(--hand-fan-scale) * var(--hand-fan-direction, 1));
+  transform-origin: 50% 90%;
+}
+.game :is(.battle-layout .opponent-tray .card, .battle-layout .opponent-tray .card-back, .team-upper-hands .card, .team-upper-hands .card-back) {
+  --hand-fan-direction: -1;
+  transform-origin: 50% 10%;
+}
+.game .team-fan-row .team-hand-items { justify-content: center; padding-inline: var(--card-thickness); }
+.game :is(.battle-layout .hand .card, .team-fan-row .team-hand-items .card):is(:focus-visible, .selected) { rotate: 0deg; }
+.game .battle-layout .hand-tray .hand .card:focus-visible { transform-origin: 50% 0; }
+@media (hover: hover) {
+  .game :is(.battle-layout .hand .card, .team-fan-row .team-hand-items .card)[data-hand-hovered] { rotate: 0deg; }
+  .game .battle-layout .hand-tray .hand .card[data-hand-hovered] { transform-origin: 50% 0; }
+}
+/* Both life bars face the arena. Keep the resources on the hand side. */
+.game .battle-layout :is(.opponent-tray, .hand-tray) > .hand-hud {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(3px, .55dvh, 7px);
+  margin: 0;
+}
+.game .battle-layout .opponent-tray .hand-hud > .hero-life { order: 1; }
+.game .battle-layout .hand-hud > .hero-life { inline-size: 100%; }
+.game .battle-layout .hand-hud .hero-life-space {
+  display: block;
+  flex: 1 1 0;
+}
+.game .battle-layout .hand-hud .energy-burden {
+  justify-self: center;
+  align-items: center;
+}
+/* Allow for the corners of the fanned cards beyond the hand's layout box. */
+@media (min-width: 800px) and (min-height: 501px) {
+  .game .battle-layout .opponent-tray > .hand-hud { margin-block-start: clamp(7px, 1.15dvh, 16px); }
+  .game .battle-layout .hand-tray > .hand-hud { margin-block-end: clamp(7px, 1.15dvh, 16px); }
+}
+@container (min-width: 290px) {
+  .game .battle-layout .hand-hud .energy-burden {
+    display: flex;
+    justify-content: center;
+    gap: clamp(6px, 1.5cqi, 18px);
+  }
+  .game .battle-layout .hand-hud .hero-energy {
+    min-inline-size: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .game .battle-layout .hand-hud .hero-energy-cells {
+    max-inline-size: min(40cqi, 280px);
+  }
+  .game .battle-layout .hand-hud .hero-energy-cells i { min-inline-size: 0; }
+}
+/* Short desktop windows don't use the phone's stacked gauges. Keep the
+   energy readout clear of even the last lit cell in the expanded row. */
+@media (min-width: 800px) and (height < 600px) {
+  .game .battle-layout .hand-hud > .energy-burden > .hero-energy {
+    display: flex;
+    flex: 0 1 auto;
+    gap: 5px;
+    padding-inline: 4px;
+  }
+  .game .battle-layout .hand-hud > .energy-burden .hero-energy-cells {
+    inline-size: auto;
+    min-inline-size: 0;
+    max-inline-size: 23cqi;
+    gap: 1px;
+  }
+  .game .battle-layout .hand-hud > .energy-burden .hero-energy-cells i {
+    flex: 0 1 auto;
+    inline-size: 15px;
+    block-size: 14px;
+  }
+}
+.game .battle-layout .hand-tray-indicators { min-block-size: 0; }
+.game .hand-tray-count { display: inline-flex; align-items: center; gap: .22em; }
+.game .hand-tray-count > .battle-icon { inline-size: 1em; block-size: 1em; }
+.game .opening-cards { --opening-card-size: clamp(57px, min(20dvh, 25vw), 175px); }
+.game .opening-cards .card { aspect-ratio: var(--battle-card-ratio); }
+.game .battle-layout .slot-wrap { block-size: 100%; inline-size: 100%; container-type: size; }
+.game .battle-layout .slot {
+  grid-template: minmax(0, 1fr) / min(58cqw, calc(100cqh * var(--battle-card-ratio))) minmax(0, 1fr);
+  align-items: center;
+}
+.game .battle-layout .slot .unit-card {
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: none;
+  aspect-ratio: var(--battle-card-ratio);
+  grid-template-rows: minmax(0, 1fr);
+}
+.game :is(.battle-layout .slot .unit-card, .team-slot > .unit-card) > .portrait {
+  grid-area: 1 / 1;
+}
+.game :is(.battle-layout .slot .unit-card > .stats, .team-slot > .unit-card > .team-unit-caption) {
+  grid-area: 1 / 1;
+  align-self: end;
+  z-index: 3;
+  pointer-events: none;
+}
+.game .battle-layout .slot .unit-sidebar {
+  border-color: transparent;
+  box-shadow: none;
+  background: transparent;
+  max-block-size: 100%;
+}
+.game .unit-sidebar .unit-effects-scroll { contain: none; }
+.game :is(.battle-layout .empty-slot, .team-unit-slot.empty-slot) {
+  color: transparent;
+  background: none;
+  border-color: transparent;
+}
+
+.game .battle-support,
+.game.team-battle .team-attachments {
+  --support-gap: clamp(2px, .32vw, 5px);
+  --support-height: max(0px, calc(100cqh - var(--support-gap) - var(--card-thickness) - 6px));
+  --support-cipher-fit: max(0px, calc((100cqw - 3 * var(--support-gap)) / 4));
+  --support-image-width: min(clamp(36px, 8.5vw, 146px), 92cqw, calc(var(--support-height) * .54));
+  --support-cipher-width: min(clamp(14px, 2.7vw, 46px), var(--support-cipher-fit), calc(var(--support-height) * .17));
+  display: grid;
+  container-type: size;
+  grid-template-rows: auto auto;
+  align-content: center;
+  justify-items: center;
+  min-block-size: 0;
+  min-inline-size: 0;
+  gap: var(--support-gap);
+  padding: 0;
+  overflow: visible;
+}
+.game .battle-support {
+  margin-inline-end: calc(var(--table-right-inset) + var(--table-bevel) + 3px);
+}
+.game.team-battle .team-half.left .team-attachments {
+  margin-inline-start: max(0px, calc(var(--table-bevel) + 3px - var(--team-gap)));
+}
+.game.team-battle .team-half.right .team-attachments {
+  margin-inline-end: max(0px, calc(var(--table-bevel) + 3px - var(--team-gap)));
+}
+.game.team-battle[data-team-controls] .team-half.right .team-attachments {
+  margin-inline-end: max(0px, calc(var(--table-right-inset) + var(--table-bevel) + 3px - var(--team-gap)));
+}
+.game .enemy-support { grid-area: enemy-support; }
+.game .friendly-support { grid-area: friendly-support; }
+.game.team-battle .team-attachments {
+  --support-image-width: min(clamp(28px, 6.2vw, 103px), 90cqw, calc(var(--support-height) * .46));
+  --support-cipher-width: min(28px, var(--support-cipher-fit), calc(var(--support-height) * .16));
+}
+.game .battle-support .image-zone,
+.game.team-battle .team-attachments .team-image {
+  display: block;
+  container-type: normal;
+  inline-size: var(--support-image-width);
+  aspect-ratio: var(--battle-card-ratio);
+  grid-area: auto;
+}
+.game .battle-support .image-zone-card { display: block; inline-size: 100%; block-size: 100%; container-type: normal; }
+.game .battle-support .image-zone :is(.image-box, .image-button),
+.game.team-battle .team-attachments .team-image .image-button {
+  display: block;
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  border-radius: 5px;
+}
+.game .battle-support .support-image-art { position: absolute; inset: 0; block-size: 100%; aspect-ratio: auto; }
+.game :is(.battle-support .image-zone, .team-attachments .team-image) .support-image-name {
+  position: absolute;
+  inset: auto 2px 2px;
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--panel) 91%, transparent);
+  font-size: clamp(.55rem, .8vw, .77rem);
+}
+.game :is(.battle-support .image-zone, .team-attachments .team-image) .durability { inset: auto 2px 1.45em auto; padding: 1px 4px; }
+.game :is(.battle-support .image-zone, .team-attachments .team-image) .durability b { font-size: clamp(.75rem, 1.2vw, 1.25rem); }
+.game :is(.battle-support .image-zone, .team-attachments .team-image) .durability > span { font-size: .72em; }
+.game .battle-support .cipher-zone,
+.game.team-battle .team-attachments .team-ciphers {
+  display: block;
+  border: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+}
+.game .battle-support .cipher-slots,
+.game.team-battle .team-attachments .cipher-slots {
+  display: grid;
+  grid-template: auto / repeat(4, var(--support-cipher-width));
+  gap: var(--support-gap);
+}
+.game .battle-support .cipher-slots > li,
+.game.team-battle .team-attachments .cipher-slots > li {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: var(--battle-card-ratio);
+  position: relative;
+  display: grid;
+  /* The tabletop hides the two-line caption. Keeping its grid row leaves
+     almost no height for the artwork and the inspection button. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  gap: 0;
+  place-items: center;
+  padding: 0;
+}
+.game.team-battle .team-attachments .cipher-slots > li > button {
+  position: absolute;
+  inset: 0;
+  min-width: 0;
+  min-height: 0;
+  border-radius: inherit;
+}
+.game.team-battle .team-attachments .team-ciphers {
+  /* The projected outer slot can cross the adjacent lane's empty padding. */
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.game.team-battle .team-attachments .cipher-slots > li {
+  pointer-events: auto;
+}
+.game :is(.battle-support, .team-attachments) .cipher-slots > li[data-cipher-visible] {
+  border-radius: min(3px, 12%);
+}
+.game :is(.battle-support, .team-attachments) .cipher-slots > li[data-empty] {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+.game :is(.battle-support, .team-attachments) .cipher-slots > li[data-empty]::after,
+.game :is(.battle-support, .team-attachments) .cipher-slots > li[data-empty]::before { display: none; }
+.game :is(.image-zone-card, .team-image, .cipher-slots > li)[data-support-drop] {
+  outline: 2px dashed var(--teal);
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+.game .battle-support .cipher-slot-art { position: absolute; inset: 0; block-size: 100%; aspect-ratio: auto; }
+.game .battle-support .cipher-slot-name { display: none; }
+.game .cipher-slots > li > button.cipher-card-toggle {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  inline-size: 100%;
+  block-size: 100%;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  border-radius: inherit;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.game .cipher-card-toggle:enabled { cursor: pointer; }
+.game .cipher-card-toggle:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+.game .cipher-mute-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: rgb(3 7 15 / 68%);
+  color: white;
+  border-radius: inherit;
+}
+.game .cipher-mute-overlay svg { width: 92%; height: auto; filter: drop-shadow(0 1px 1px black); }
+.game :is(.battle-support, .team-attachments, .hand, .opening-cards, .team-hand, .unit-plugin, .hand-drag-preview > .hand-glyph)
+  :is(.game-card-picture img, .game-art-frame > img) { object-fit: cover; }
+
+.game :is(.battle-layout .unit-card, .team-battlefield .unit-card,
+  .battle-layout .hand .card, .battle-layout .card-backs .card-back,
+  .team-fan-row .team-hand-items .card, .team-fan-row .team-concealed-hand,
+  .battle-support .image-button, .battle-support .image-box,
+  .team-attachments .image-button, .cipher-slots > li.occupied, .opening-group-cards .card) {
+  box-shadow: var(--card-glass-shadow);
+}
+.game :is(.unit-card .unit-art-window, .hand .game-art-frame, .team-hand-items .game-art-frame, .hand-drag-preview .game-art-frame,
+  .opening-group-cards .game-art-frame, .battle-support .game-art-frame, .team-attachments .game-art-frame,
+  .battle-discard-face .game-art-frame)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 1px 1px #effcff99, inset 0 0 0 var(--card-rim-width) #c1eaff38, inset 0 -2px 2px #111f3d54;
+  background: linear-gradient(155deg, #edfbff24, transparent 26%);
+}
+.game :is(.battle-layout, .team-battlefield, .team-bottom) :is(.unit-card, .card):is(.selected, .target, [data-team-controlled], [data-playable]) {
+  --card-highlight-width: 2px;
+  --card-highlight: var(--teal);
+}
+.game :is(.battle-layout, .team-battlefield, .team-bottom) :is(.unit-card, .card).selected:not([data-playable]) {
+  --card-highlight: #ffd272;
+}
+.game :is(.hand, .team-hand-items) .card[data-playable] {
+  --card-highlight: #83d6ff;
+  --card-highlight-width: 3px;
+  outline: 3px solid var(--card-highlight);
+  outline-offset: -1px;
+}
+.game :is(.hand, .team-hand-items) .card[data-playable="bonus"] {
+  --card-highlight: #ffda7d;
+}
+
+.game.team-battle .team-slot { height: calc(var(--team-art-width) / var(--battle-card-ratio)); }
+.game.team-battle .team-hand-card {
+  flex: 0 1 calc(var(--team-hand-height) * var(--battle-card-ratio));
+  block-size: auto;
+  min-block-size: 0;
+  aspect-ratio: var(--battle-card-ratio);
+}
+.game.team-battle .team-hand-items .card,
+.game.team-battle .team-opening .team-hand-items .card { block-size: 100%; aspect-ratio: var(--battle-card-ratio); }
+.game.team-battle .team-piles { display: flex; flex: none; gap: clamp(6px, .7vw, 11px); margin: 0; align-items: center; }
+.game.team-battle .team-commander { overflow: visible; }
+.game.team-battle .team-unit-info .unit-sidebar {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.game .hero-pile {
+  --pile-width: clamp(24px, 2.95vw, 50px);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  display: grid;
+  position: relative;
+  inline-size: max-content;
+  padding: 0;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+.game .hero-pile dt { display: grid; justify-items: center; gap: 0; }
+.game .hero-pile .discard-link { display: grid; justify-items: center; gap: 0; padding: 0; }
+.game .hero-pile .pile-label { padding-block-start: 2px; font-size: .61rem; white-space: nowrap; }
+.game .hero-pile dd {
+  justify-self: center;
+  min-inline-size: 2ch;
+  margin: 2px 0 0;
+  padding: 0 .24em;
+  border-radius: 3px;
+  border: 1px solid var(--edge);
+  color: #f0fbff;
+  background: #102333;
+  font-size: clamp(.63rem, 1vw, .84rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  line-height: 1.15;
+  text-align: center;
+  pointer-events: none;
+}
+.game.team-battle .hero-pile { --pile-width: clamp(19px, 2.5vw, 40px); }
+.battle-pile-faces { position: relative; display: block; inline-size: var(--pile-width); aspect-ratio: var(--battle-card-ratio); }
+.battle-pile-empty-icon { display: grid; place-items: center; block-size: 100%; color: var(--muted); }
+.battle-pile-empty-icon .log-material { inline-size: 83%; block-size: auto; }
+.battle-pile-face {
+  position: absolute;
+  inset: 0 auto auto 0;
+  inline-size: 100%;
+  aspect-ratio: var(--battle-card-ratio);
+  display: block;
+  border: 1px solid color-mix(in srgb, var(--edge) 60%, #b4c9d4);
+  border-radius: 4px;
+}
+.game .battle-pile-faces > .battle-deck-face.card-back {
+  position: absolute;
+  display: grid;
+  block-size: 100%;
+  font-size: min(.65rem, calc(var(--pile-width) * .32));
+  box-shadow: 0 2px 3px #02070c82;
+}
+.battle-deck-face:nth-last-child(4) { translate: 4px 4px; }
+.battle-deck-face:nth-last-child(3) { translate: 3px 3px; }
+.battle-deck-face:nth-last-child(2) { translate: 1.5px 1.5px; }
+.battle-discard-face { box-shadow: 0 2px 5px #02070cbc; }
+.battle-discard-face:nth-last-child(3) { rotate: -12deg; translate: -10% 1%; }
+.battle-discard-face:nth-last-child(2) { rotate: 11deg; translate: 8% -4%; }
+.battle-discard-face:last-child { rotate: -4deg; }
+.battle-discard-face img { object-fit: cover; }
+.fx-flying-card { aspect-ratio: var(--battle-card-ratio); block-size: auto; }
+.game .unit-plugin { aspect-ratio: var(--battle-card-ratio); }
+
+.game .log .section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.game :is(.log, .team-log) .log-toggle {
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  min-block-size: 22px;
+  padding: 1px;
+}
+.game :is(.log, .team-log) .log-toggle .battle-icon { inline-size: clamp(14px, 1.4vw, 22px); block-size: auto; }
+.game .battle-event-rail > .removed-zone {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  max-inline-size: var(--battle-log-width);
+  min-block-size: 25px;
+  padding: 2px 3px;
+  pointer-events: auto;
+}
+.game :is(.battle-layout .battle-side > .log, .team-log aside) > ol:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  block-size: calc(var(--battle-log-entries-height) + 8px);
+  min-block-size: 0;
+  max-block-size: 100%;
+  contain: none;
+  list-style: none;
+  margin: 0;
+  padding: 3px 1px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--reading-ink);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-gutter: auto;
+  scrollbar-color: var(--edge) var(--panel);
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+}
+.game .battle-event-rail :is(.log.collapsed, .team-log[data-log-collapsed]) ol:not([hidden]) {
+  scrollbar-width: none;
+  /* Keep the narrow scrolling strip separate when a new portrait arrives.
+     Expanded logs and the floating inspection panel keep their own layout. */
+  will-change: transform;
+}
+.game .battle-event-rail :is(.log.collapsed, .team-log[data-log-collapsed]) ol::-webkit-scrollbar { display: none; }
+.game :is(.battle-layout .battle-side .log, .team-log aside) > ol > li { flex: none; }
+.game :is(.battle-layout .battle-side .log, .team-log aside) > ol > li:first-child {
+  margin-block-start: auto;
+}
+.game .log ol {
+  margin: 3px 0 0;
+  max-block-size: var(--battle-log-entries-height);
+  padding: 0;
+  scrollbar-gutter: auto;
+}
+.log .log-visual-row,
+.team-log .log-visual-row {
+  display: block;
+  padding: 2px 1px;
+  border: 0;
+}
+.team-log aside ol { padding-inline-start: 0; }
+.log-entry-icon {
+  display: grid;
+  place-items: center start;
+  inline-size: 100%;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.log-sequence {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  max-inline-size: 100%;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.log-sequence > * { flex: none; }
+.log-row-preview {
+  position: fixed; z-index: 16; visibility: hidden; pointer-events: none; transform-origin: top left;
+  inline-size: max-content; padding: 3px; border: 1px solid var(--edge); border-radius: 6px;
+  color: var(--reading-ink); background: var(--panel); box-shadow: 0 4px 12px #02070c9c;
+}
+.log-row-preview .log-sequence { max-inline-size: none; overflow: visible; }
+.log-entry-icon:focus-visible { outline: 1px solid var(--teal); outline-offset: -1px; }
+.log-visual-row[data-log-selected] { background: color-mix(in srgb, var(--panel) 82%, var(--teal)); }
+.log-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  block-size: var(--battle-log-face-height);
+  inline-size: var(--battle-log-face-height);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--teal);
+}
+.log-sequence[data-log-turn="blue"] { --log-turn-border: #529bfa; }
+.log-sequence[data-log-turn="red"] { --log-turn-border: #e45c70; }
+.log-sequence[data-log-turn="blue-light"] { --log-turn-border: #95cdff; }
+.log-sequence[data-log-turn="red-light"] { --log-turn-border: #ff9ea9; }
+.log-sequence[data-log-turn="blue-deep"] { --log-turn-border: #356bc6; }
+.log-sequence[data-log-turn="red-deep"] { --log-turn-border: #b9314a; }
+.log-sequence[data-log-turn] .log-face {
+  box-sizing: border-box;
+  border: 2px solid var(--log-turn-border);
+}
+.log-face :is(.game-card-picture, .game-art-frame) { inline-size: 100%; block-size: 100%; border-radius: inherit; }
+.log-face :is(.game-art-frame > img, .unit-full-art) {
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.log-face > .concealed-unit-icon { inline-size: 65%; block-size: auto; }
+.battle-log-card-art {
+  position: absolute;
+  inline-size: clamp(42px, 7vmin, 66px);
+  aspect-ratio: var(--battle-card-ratio);
+  border: 1px solid #d5f3ff;
+  border-radius: 6px;
+  translate: -50% -50%;
+  background: #101725;
+  box-shadow: 0 4px 14px #000b;
+}
+.battle-log-card-art img { object-fit: cover; }
+.log-face > .battle-icon { inline-size: 58%; block-size: auto; }
+.log-face-burn { color: #e77b53; }
+.log-face > .log-material { inline-size: 93%; block-size: 93%; object-fit: contain; }
+.game .removed-zone > .log-material { inline-size: 16px; block-size: 16px; }
+.log-face > .player-skin-avatar {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+/* Only one portrait is visible in each collapsed entry. Clip it once
+   instead of nesting a scroll container and two rounded overflow clips.
+   Expanded entries keep their horizontal scroll and the full preview. */
+.game .battle-event-rail :is(.log.collapsed, .team-log[data-log-collapsed]) .log-entry-icon > .log-sequence {
+  overflow: visible;
+  & > .log-face {
+    overflow: visible;
+    clip-path: inset(0 round 4px);
+    & > .player-skin-avatar { overflow: visible; }
+  }
+}
+.log-face-dice > .player-skin-avatar { filter: brightness(.42); }
+.log-face > :is(.log-gain, .log-loss) { font-weight: 700; font-size: clamp(.65rem, 1.7dvh, .85rem); }
+.log-face > .log-gain { color: #84dcb5; }
+.log-face > .log-loss { color: #ff9a97; }
+.log-damage-amount {
+  position: absolute;
+  inset: auto 1px 1px auto;
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: #210f1bee;
+  color: #ffb6ad;
+  font-size: clamp(.62rem, 1.7dvh, .9rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.log-effect-amount { color: #b6f9d5; }
+.log-face-dice > .battle-icon { position: relative; color: #fff3d4; filter: drop-shadow(0 1px 2px #101725); }
+.log-dice-points, .log-action-mark {
+  position: absolute;
+  inset: auto 1px 1px auto;
+  min-inline-size: 1.15em;
+  border-radius: 2px;
+  background: #101725;
+  color: #fff3d4;
+  font: 800 11px/1.1 system-ui, sans-serif;
+  text-align: center;
+}
+
+@media (orientation: portrait) and (max-width: 799px) {
+  .game { --hand-fan-scale: .8; }
+  .game > .battle-layout,
+  .game > .battle-layout:has(> .battle-side > .log.collapsed) {
+    --table-middle: 12px;
+    --table-hand: clamp(43px, 12dvh, 86px);
+    --table-top: clamp(16px, 3.2dvh, 26px);
+    grid-template:
+      "enemy-hud opponent-tray enemy-image" auto
+      "arena arena arena" minmax(0, 1fr)
+      "friendly-hud hand-resources friendly-image" auto
+      "hand-tray hand-tray hand-tray" auto
+      "hand-summary hand-summary hand-summary" auto
+      "log orders orders" auto /
+      minmax(78px, 20vw) minmax(0, 1fr) minmax(49px, 21vw);
+    gap: 3px;
+  }
+  .game > .battle-layout::before { inset-block: 0; }
+  .game .battle-layout > .battle-event-rail:has(> .portrait-cipher-rail) {
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  }
+  .game .battle-layout .player-panel:not(:has(.resources)) { grid-template-rows: auto; }
+  .game .battle-layout .player-panel {
+    padding-inline: calc(var(--table-side-inset) + var(--table-bevel) + 2px) 0;
+  }
+  .game .battle-layout .player-panel .hero-id { gap: 3px; }
+  .portrait-pile-seat {
+    display: grid;
+    justify-items: center;
+    inline-size: var(--battle-log-width);
+    gap: 2px;
+    padding: 3px 1px;
+    border: 1px solid var(--edge);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--reading-ink);
+    font-size: .68rem;
+    font-weight: 700;
+    line-height: 1.15;
+    pointer-events: auto;
+  }
+  .game .portrait-pile-seat .resources {
+    grid-template-columns: repeat(2, max-content);
+    gap: 3px;
+  }
+  .game .portrait-pile-seat .hero-pile {
+    --pile-width: min(21px, calc((var(--battle-log-width) - 13px) / 2));
+    min-block-size: 0;
+    padding: 0;
+    gap: 1px;
+  }
+  .game .battle-layout .slot {
+    grid-template: minmax(0, 1fr) calc(.72rem * 1.2 + 6px) / minmax(0, 1fr);
+    justify-items: center;
+  }
+  .game .battle-layout .slot .unit-card {
+    inline-size: min(100cqw, calc((100cqh - .72rem * 1.2 - 9px) * var(--battle-card-ratio)));
+  }
+  .game .battle-layout .slot .unit-sidebar { inline-size: 100%; padding: 0; }
+  .game .battle-layout .orders-footer { inline-size: auto; }
+  .game .battle-layout .battle-advice-dock { grid-area: auto / 1 / auto / -1; margin: 0; max-block-size: 9dvh; }
+  .game > .battle-layout > .battle-advice-dock {
+    margin-inline-start: max(0px, calc(var(--battle-log-gutter) + var(--log-view-edge) - var(--table-log-inset)));
+  }
+  .game .battle-layout .hand-tray {
+    grid-row: hand-resources-start / hand-summary-end;
+    display: grid;
+    grid-template: subgrid / subgrid;
+    gap: inherit;
+    padding: 0;
+    border: 0;
+    pointer-events: none;
+  }
+  .game .battle-layout .hand-tray > * { pointer-events: auto; }
+  .game .battle-layout .hand-tray > .hand-hud {
+    grid-area: hand-resources;
+    align-self: start;
+    inline-size: auto;
+    margin-inline-start: 10px;
+  }
+  .game .battle-layout .hand-tray > :is(.hand, .card-backs) { grid-area: hand-tray; }
+  .game .battle-layout .hand-tray > .hand-tray-indicators {
+    grid-area: hand-summary;
+    padding-inline: calc(var(--table-side-inset) + var(--table-bevel) + 3px);
+  }
+  .game .battle-layout .hand {
+    --hand-gap: 8px;
+    --hand-fan-scale: .55;
+    container-type: inline-size;
+    block-size: auto;
+    min-block-size: 0;
+    padding-block: 4px calc(var(--card-thickness) + 5px);
+    padding-inline: max(9px, calc(var(--table-side-inset) + var(--table-bevel) + 3px));
+    margin: 0;
+    overflow: visible;
+  }
+  .game .battle-layout .opponent-tray > .hand:has(> .card:nth-child(5)) {
+    --hand-gap: 0px;
+    --hand-fan-scale: .4;
+    padding-inline: 5px;
+  }
+  /* Share the edges on narrow spectator trays, keeping the centre of each face exposed. */
+  .game .battle-layout .open-hand-tray > .hand:has(> .card:nth-child(5)) > .card {
+    --face-width: min(calc(var(--table-hand) * var(--battle-card-ratio)), 120cqw / var(--hand-count));
+    flex-basis: var(--face-width);
+  }
+  .game .battle-layout .open-hand-tray > .hand:has(> .card:nth-child(5)) > .card + .card {
+    margin-inline-start: min(3px, (100cqw - var(--face-width) * var(--hand-count)) / (var(--hand-count) - 1));
+  }
+  .game .battle-layout .open-hand-tray > .hand {
+    block-size: calc(var(--table-hand) + var(--card-thickness) + 9px);
+  }
+  .game .battle-layout .hand-tray > .hand {
+    --table-hand: clamp(44px, 8dvh, 58px);
+    --hand-gap: 5px;
+    --hand-fan-scale: .35;
+  }
+  .game .battle-layout .hand-tray > .hand > .card {
+    --hand-columns: max(7, var(--hand-count));
+    --hand-cell-width: calc((100cqw - (var(--hand-columns) - 1) * var(--hand-gap)) / var(--hand-columns));
+  }
+  .game .battle-layout .hand .card[data-hand-draggable] { touch-action: none; }
+  .game .battle-layout .portrait-energy-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-inline-size: 0;
+  }
+  .game .battle-layout .portrait-energy-row .dice-odds { margin-inline-start: 0; }
+  .game .battle-layout .portrait-energy-row .dice-odds-icon { inline-size: 38px; padding: 6px; }
+  .game .battle-layout .portrait-energy-row .hero-energy {
+    flex: 0 1 auto;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2px;
+  }
+  .game .battle-layout .portrait-energy-row .hero-energy-cells {
+    grid-area: 2 / 1;
+    gap: 2px;
+    max-inline-size: 100%;
+  }
+  .game .battle-layout .portrait-energy-row .hero-energy-cells i {
+    flex: 0 1 clamp(5px, 1.65vw, 11px);
+    block-size: 5px;
+    min-inline-size: 0;
+  }
+  .game .battle-layout .portrait-energy-row .hero-energy[data-expanded-energy] .hero-energy-cells i {
+    flex-basis: clamp(3px, .95vw, 6px);
+  }
+  .game .battle-layout .battle-support { display: contents; }
+  .game .battle-layout .enemy-support .image-zone { grid-area: enemy-image; }
+  .game .battle-layout .friendly-support .image-zone { grid-area: friendly-image; }
+  .game .battle-layout .battle-support .image-zone {
+    inline-size: clamp(28px, 7.5vw, 46px);
+    align-self: center;
+    justify-self: center;
+  }
+  .portrait-cipher-count {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 2px;
+    position: relative;
+    padding: 2px;
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+    background: var(--panel);
+    color: var(--gold);
+    font: 800 .75rem/1 system-ui, sans-serif;
+  }
+  .portrait-cipher-count .battle-icon { inline-size: 12px; block-size: 12px; }
+  .cipher-count-anchor { position: absolute; inset: 0; pointer-events: none; }
+  .game .battle-layout .portrait-cipher-rail {
+    display: block;
+    container-type: normal;
+    inline-size: var(--battle-log-width);
+    margin: 0;
+  }
+  .game .portrait-cipher-rail .cipher-slots {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 0;
+  }
+  .game .portrait-cipher-rail .cipher-slots > li {
+    border: 0;
+    inline-size: clamp(21px, 5.8vw, 26px);
+    flex: 0 0 44px;
+    block-size: 44px;
+    aspect-ratio: auto;
+  }
+  .game .portrait-cipher-rail .cipher-zone .cipher-slots > li.occupied {
+    background: transparent;
+    box-shadow: none;
+  }
+  .game .portrait-cipher-rail .cipher-slots > li::before,
+  .game .portrait-cipher-rail .cipher-slots > li::after { content: none; }
+  .game .portrait-cipher-rail .cipher-slots > li.occupied { pointer-events: auto; }
+  .game .portrait-cipher-rail .cipher-slot-art {
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    inline-size: clamp(21px, 5.8vw, 26px);
+    block-size: auto;
+    aspect-ratio: var(--battle-card-ratio);
+    box-shadow: var(--card-glass-shadow);
+    border-radius: 4px;
+  }
+  .game .portrait-cipher-rail .cipher-mute-overlay {
+    inset: auto;
+    top: 50%;
+    translate: 0 -50%;
+    width: 100%;
+    aspect-ratio: var(--battle-card-ratio);
+    border-radius: 4px;
+  }
+  .game .battle-support .image-zone .support-image-name { display: none; }
+  .game .battle-support .image-zone .durability { inset-block-end: 2px; }
+  .game .battle-support .image-zone .durability > span { display: none; }
+}
+
+@media (orientation: landscape) and (max-height: 550px) {
+  main.game.team-battle[data-team-controls="timed"] {
+    --team-bottom-height: max(58px, var(--team-hand-row));
+  }
+  .game .team-attachments .team-image .durability > span { display: none; }
+  .game { --hand-fan-scale: .82; --table-orders-width: max(55px, 14vw); }
+  .game > .battle-layout,
+  .game > .battle-layout:has(> .battle-side > .log.collapsed) {
+    --table-middle: 12px;
+    --table-hand: clamp(21px, 10dvh, 48px);
+    --table-top: clamp(17px, 5dvh, 30px);
+    grid-template-columns: minmax(64px, 15vw) minmax(0, 1fr) var(--table-orders-width);
+    gap: 3px;
+  }
+  .game .battle-layout .slot .unit-card { inline-size: 100%; }
+  .game .battle-layout .slot {
+    grid-template-columns: min(55cqw, calc(100cqh * var(--battle-card-ratio))) minmax(0, 1fr);
+    gap: 3px;
+  }
+  .game .battle-support .image-zone .support-image-name { display: none; }
+  .game .battle-support .image-zone .durability { inset-block-end: 2px; }
+  .game .battle-support .image-zone .durability > span { display: none; }
+  .game .hero-pile .pile-label { display: none; }
+  .game .hero-pile,
+  .game.team-battle .hero-pile { --pile-width: clamp(21px, 5.85dvh, 27px); }
+  .game :is(.battle-layout .orders-footer, .team-bottom .team-turn-controls) { align-self: end; padding-block-end: 2px; }
+  .game.team-battle[data-team-controls] { --table-end-inset: 0px; --team-bottom-height: max(var(--team-hand-row), 72px); }
+  .game.team-battle .team-turn-controls { margin-block-end: 0; }
+  .game.team-battle .team-unit-info { display: none; }
+  .game.team-battle .team-slot {
+    --team-art-width: min(94cqw, calc(96cqh * var(--battle-card-ratio)));
+    width: var(--team-art-width);
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 550px) {
+  .game .battle-layout .player-panel {
+    grid-template-rows: auto auto;
+    gap: 2px;
+    padding-block: 1px;
+  }
+  .game .battle-layout .player-panel .crest { inline-size: clamp(20px, 6.4dvh, 30px); }
+  .game .battle-layout .player-panel .resources { gap: 4px; }
+  .game .battle-layout .player-panel .hero-pile {
+    --pile-width: clamp(17px, 4.7dvh, 24px);
+    grid-auto-flow: column;
+    align-items: center;
+    min-block-size: 0;
+    gap: 2px;
+  }
+  .game .battle-layout .player-panel .hero-pile dd { margin: 0; }
+}
+
+@media (orientation: landscape) and (max-height: 370px) {
+  .game .battle-layout .enemy-hud { align-self: end; }
+  .game .battle-layout .friendly-hud { align-self: start; }
+}
+
+@media (orientation: landscape) and (min-height: 501px) and (pointer: coarse) {
+  /* The counter occupies its own row here. Clear the rotated top corners. */
+  .game .battle-layout .opponent-tray > .hand-tray-indicators { margin-block-end: 8px; }
+  .game .battle-layout .hand-tray > .hand {
+    padding-inline: 14px;
+    margin-block-end: 8px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 599px) {
+  .game.team-battle {
+    --team-gap: 3px;
+    --team-side-width: clamp(29px, 5vw, 46px);
+    --battle-log-width: 35px;
+    --battle-log-gutter: 41px;
+    --table-orders-width: clamp(104px, 17vw, 150px);
+    --table-end-inset: 0px;
+  }
+  .game.team-battle[data-team-controls] { --team-bottom-height: var(--team-hand-row); }
+  .game.team-battle .team-turn-controls {
+    position: static;
+    inline-size: 100%;
+    min-inline-size: 0;
+    margin: 0;
+  }
+  .game.team-battle .team-bottom:has(> .team-turn-controls) .team-hand-items { padding-inline: 7px; }
+  .game.team-battle .team-turn-controls .team-end-turn { min-block-size: 27px; }
+  .game.team-battle .team-turn-controls .turn-clock { min-block-size: 23px; padding-block: 1px; }
+  .game.team-battle .team-commander {
+    grid-template: "identity piles energy" auto "life life status" auto /
+      minmax(27px, 1fr) max-content clamp(104px, 17.4vw, 132px);
+    column-gap: 3px;
+    row-gap: 2px;
+    padding: 1px 3px;
+  }
+  .game.team-battle .team-commander .hero-id { grid-area: identity; gap: 3px; }
+  .game.team-battle .team-hud-resources { display: contents; }
+  .game.team-battle .team-resource-overview { display: contents; }
+  .game.team-battle .team-player-values { grid-area: piles; }
+  .game.team-battle .team-resource-overview .energy-burden { grid-area: energy; gap: 2px; }
+  .game.team-battle .team-resource-overview .hero-energy-cells i { inline-size: clamp(2px, .55vw, 5px); }
+
+  .game.team-battle .team-player-hp { grid-area: life; }
+  .game.team-battle .team-status-slot { grid-area: status; block-size: 18px; min-inline-size: 0; }
+  .game.team-battle .team-player-hp .hero-life-track { height: 5px; }
+  .game.team-battle .team-piles { gap: 4px; }
+  .game.team-battle .hero-pile { --pile-width: 12px; grid-auto-flow: column; align-items: center; gap: 2px; }
+  .game.team-battle .hero-pile dd { margin: 0; font-size: .64rem; }
+  .game.team-battle .team-unit-info { display: none; }
+  .game.team-battle .team-slot {
+    --team-art-width: min(90cqw, calc(94cqh * var(--battle-card-ratio)));
+    --team-caption-height: clamp(14px, 18cqw, 21px);
+    width: var(--team-art-width);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .game.team-battle .team-unit-caption .stats {
+    grid-template-columns: minmax(0, .36fr) minmax(0, .64fr);
+  }
+  .game.team-battle .team-unit-caption .stats b { font-size: clamp(9px, 14cqw, 13px); }
+}
+
+@media (orientation: landscape) and (min-width: 800px) and (pointer: fine) {
+  .game {
+    --battle-log-expanded-width: min(230px, 20vw);
+    --table-orders-width: clamp(110px, 10.5vw, 188px);
+    --table-right-inset: clamp(6px, .7vw, 16px);
+    --table-end-inset: clamp(9px, 2dvh, 24px);
+    --table-hand: clamp(51px, 11dvh, 136px);
+  }
+  .game > .battle-layout,
+  .game > .battle-layout:has(> .battle-side > .log.collapsed) {
+    --table-top: clamp(26px, 6dvh, 76px);
+    --table-middle: clamp(13px, 2.4dvh, 28px);
+    grid-template-columns: clamp(115px, 12.5vw, 216px) minmax(0, 1fr) var(--table-orders-width);
+    gap: clamp(4px, .65vw, 11px);
+  }
+  .game > .battle-layout .arena { --arena-inline: clamp(5px, .8vw, 14px); padding-inline: var(--arena-inline); }
+  .game > .battle-layout .arena :is(.battle-row, .duel-lines, .lane-surfaces) { column-gap: clamp(6px, 1vw, 22px); }
+}
+
+@media (orientation: landscape) and (min-width: 800px) and (pointer: fine),
+    (orientation: landscape) and (max-height: 500px) {
+  .game .battle-layout :is(.opponent-tray, .hand-tray),
+  .game .battle-layout .opponent-tray:has(.card-backs) {
+    display: grid;
+    grid-template-columns: minmax(64px, 1fr) minmax(0, 5fr) minmax(64px, 1fr);
+    grid-template-areas: "status cards count" "hud hud hud";
+    align-items: center;
+    column-gap: 6px;
+  }
+  .game .battle-layout .hand-tray { grid-template-areas: "hud hud hud" "status cards count"; }
+  .game .battle-layout :is(.opponent-tray, .hand-tray) > .hand-hud { grid-area: hud; }
+  .game .battle-layout :is(.opponent-tray, .hand-tray) > :is(.hand, .card-backs) {
+    grid-area: cards;
+    min-inline-size: 0;
+    margin: 0;
+  }
+  .game .battle-layout :is(.opponent-tray, .hand-tray) > .hand-tray-indicators {
+    grid-area: count;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    justify-items: end;
+    block-size: auto;
+  }
+  .game .battle-layout .hand-tray-indicators > .hand-tray-count { grid-column: 1; }
+  .game .battle-layout .hand-tray-indicators > .player-effects .unit-influences {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-inline-size: 100%;
+    .influence-prefix { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .compact-influence { display:inline; margin-inline-end:.18em; }
+    .compact-influence svg { inline-size:1em; block-size:1em; vertical-align:-.13em; }
+  }
+  .game .battle-layout .hand-tray-indicators > .player-effects {
+    grid-column: 1;
+    grid-row: 2;
+    max-block-size: 1.75em;
+  }
+  .game .battle-layout .opponent-status-slot { grid-area: status; inline-size: 100%; }
+}
+
+@media (orientation: landscape) and (min-width: 800px) and (pointer: fine) {
+  .game .battle-layout .slot-wrap { inline-size: 100%; }
+  .game .battle-layout .slot {
+    --sidebar-reserve: clamp(63px, 28cqw, 106px);
+    grid-template-columns: min(calc(100cqw - var(--sidebar-reserve)), calc((100cqh - 7px) * var(--battle-card-ratio))) minmax(0, 1fr);
+    column-gap: clamp(5px, .55vw, 10px);
+  }
+  .game .battle-layout .unit-sidebar { min-inline-size: 0; }
+  .game .battle-layout[data-star-table] .unit-card > .unit-plugin {
+    --plug-inset: 4px;
+  }
+  .game .battle-layout:not([data-star-table]) .unit-card > .unit-plugin {
+    inset-inline-start: 4px;
+    transform: translateY(-50%);
+  }
+}
+
+@media (min-width: 800px) and (min-height: 600px) {
+  .game.team-battle {
+    --team-gap: clamp(6px, .65vw, 13px);
+    --team-side-width: clamp(52px, 6.4vw, 122px);
+    --team-hand-height: clamp(54px, 10dvh, 134px);
+  }
+  .game.team-battle[data-team-controls] {
+    --team-bottom-height: max(var(--team-hand-row), calc(var(--team-hand-height) + 22px));
+  }
+  .game.team-battle .team-commander {
+    grid-template:
+      "identity piles energy" auto
+      "life life status" auto /
+      minmax(min(120px, 32%), 1fr) max-content minmax(0, max-content);
+    gap: 4px clamp(4px, .32vw, 8px);
+    padding: 3px 5px;
+  }
+  .game.team-battle .team-commander .hero-id { grid-area: identity; }
+  .game.team-battle .team-commander .team-avatar { width: clamp(25px, 4.4dvh, 58px); }
+  .game.team-battle .team-hud-resources,
+  .game.team-battle .team-resource-overview { display: contents; }
+  .game.team-battle .team-player-values { grid-area: piles; }
+  .game.team-battle .team-resource-overview > .energy-burden { grid-area: energy; }
+  .game.team-battle .team-resource-overview .hero-energy-cells i { inline-size: clamp(5px, .9vw, 13px); }
+  .game.team-battle .team-player-hp { grid-area: life; }
+  .game.team-battle .team-status-slot {
+    grid-area: status;
+    block-size: clamp(22px, 2.7dvh, 29px);
+  }
+  .game.team-battle .team-status-slot .unit-effects-scroll {
+    flex-wrap: nowrap;
+    overflow: auto hidden;
+    scrollbar-width: none;
+  }
+  .game.team-battle .team-status-slot :is(.unit-keywords, .unit-influences, .player-required-action) {
+    flex: none;
+    white-space: nowrap;
+  }
+  .game.team-battle .team-status-slot .unit-keywords { flex-wrap: nowrap; }
+  .game.team-battle .team-piles { gap: clamp(4px, .55vw, 9px); }
+  .game.team-battle .hero-pile {
+    --pile-width: clamp(18px, 1.8vw, 34px);
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .game.team-battle .hero-pile .pile-label { display: none; }
+  .game.team-battle .hero-pile dd { margin: 0; }
+
+  .game.team-battle .team-slot {
+    --team-sidebar-width: clamp(64px, 29cqw, 106px);
+    --team-slot-gap: clamp(6px, .55vw, 10px);
+    --team-art-width: min(calc(100cqw - var(--team-sidebar-width) - var(--team-slot-gap) - 6px),
+      calc((100cqh - 8px) * var(--battle-card-ratio)));
+    width: calc(var(--team-art-width) + var(--team-sidebar-width) + var(--team-slot-gap));
+    grid-template-columns: var(--team-art-width) minmax(0, 1fr);
+    column-gap: var(--team-slot-gap);
+  }
+  .game.team-battle .team-unit-info .unit-sidebar { min-block-size: 0; max-block-size: 100%; }
+  @container (max-height: 125px) {
+    .game.team-battle .team-unit-status { font-size: 0; }
+    .game.team-battle .team-unit-status > * { display: none; }
+    .game.team-battle .team-unit-status::before { content: '…'; font-size: 12px; line-height: 1; }
+  }
+  @container (max-width: 179px) or (max-height: 145px) or (max-aspect-ratio: 23 / 20) {
+    .game.team-battle .team-slot {
+      --unit-name-height: 1.3rem;
+      --team-art-width: min(calc(100cqw - 6px), calc((100cqh - var(--unit-name-height) - 12px) * var(--battle-card-ratio)));
+      width: var(--team-art-width);
+      height: calc(var(--team-art-width) / var(--battle-card-ratio) + var(--unit-name-height) + 4px);
+      grid-template: minmax(0, 1fr) var(--unit-name-height) / minmax(0, 1fr);
+      gap: 4px;
+    }
+    .game.team-battle .team-unit-info { display: none; }
+  }
+  @container (max-height: 100px) {
+    .game.team-battle .team-slot {
+      --team-art-width: min(calc(100cqw - 6px), calc((100cqh - 8px) * var(--battle-card-ratio)));
+      height: calc(var(--team-art-width) / var(--battle-card-ratio));
+      grid-template-rows: minmax(0, 1fr);
+    }
+  }
+}
+
+@media (orientation: portrait) and (max-width: 600px) {
+  .game > .battle-layout,
+  .game > .battle-layout:has(> .battle-side > .log.collapsed) {
+    --portrait-side-column: max(78px, 17vw);
+    grid-template-columns: var(--portrait-side-column) minmax(0, 1fr) minmax(42px, 15vw);
+  }
+  .game .battle-layout .hand-hud { display: grid; }
+  .game .battle-layout .hero-life-space { display: block; }
+  .game .battle-layout .hero-life-track { height: 5px; }
+  .game .battle-layout .hand-hud .burden-item {
+    min-block-size: 16px;
+    font-size: clamp(9px, 2.8vw, 13px);
+  }
+  .game .battle-layout .opponent-tray:has(.card-backs) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .game .battle-layout .opponent-tray:has(.card-backs) > .hand-hud { grid-area: 2 / 1 / 3 / -1; }
+  .game .battle-layout .opponent-tray:has(.card-backs) > .hand-tray-indicators { grid-area: 1 / 2; }
+  .game .battle-layout .opponent-status-slot { grid-area: 3 / 1 / 4 / -1; justify-self: center; }
+  .game .battle-layout .opponent-tray:has(.card-backs) > .card-backs {
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+    overflow: visible;
+  }
+}
+
+/* Table lighting stays inside the printed artwork. No transforms on hit targets. */
+:root:not([data-graphics-quality="smooth"]) .game {
+  --felt-shadow: color-mix(in srgb, var(--table-layer) 60%, #030711);
+  --lift: clamp(2px, .55dvh, 7px);
+  --card-glass-shadow:
+    inset 0 1px 1px #effcffbf,
+    inset 0 0 0 var(--card-rim-width) #a9d8e35e,
+    0 0 0 1px var(--card-glass-rim),
+    0 0 0 var(--card-highlight-width, 0) var(--card-highlight, transparent),
+    0 1px 0 1px var(--table-glint),
+    0 var(--card-thickness) 0 1px var(--table-layer),
+    0 calc(var(--card-thickness) + 1px) 0 1px var(--table-rim),
+    0 var(--lift) calc(var(--lift) * 1.15) #020710a6,
+    calc(var(--lift) * .55) calc(var(--lift) * 1.7) calc(var(--lift) * 2.45) #02071060;
+}
+:root:not([data-graphics-quality="smooth"]) .game :is(.unit-card .unit-art-window, .hand .game-art-frame, .team-hand-items .game-art-frame)::after {
+  background: linear-gradient(132deg, #edfbff30, #edfbff05 22%, transparent 36% 75%, #080b1914);
+  box-shadow: inset 0 2px 3px #effcff88, inset 0 0 0 var(--card-rim-width) #c1eaff38,
+    inset 0 -3px 4px #111f3d54, inset 0 0 var(--lift) #0b15272b;
+}
+:root:not([data-graphics-quality="smooth"]) .game :is(.hero-life-track, .hero-energy-cells i) {
+  box-shadow: inset 0 2px 3px #10162166, 0 1px 0 #f6ffff55;
+}
+/* Light crosses the art only. Leave the card transform and hit box to the fan. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-graphics-quality="smooth"]) .game :is(
+    .unit-card:hover .unit-art-window,
+    .hand .card[data-hand-hovered] .game-art-frame,
+    .team-hand-items .card[data-hand-hovered] .game-art-frame
+  )::after {
+    background-image:
+      linear-gradient(115deg, transparent 38%, #eafdff09 44%, #effcff38 49%, #ffffff12 52%, transparent 59%),
+      linear-gradient(132deg, #edfbff30, #edfbff05 22%, transparent 36% 75%, #080b1914);
+    background-size: 340% 100%, 100% 100%;
+    background-repeat: no-repeat;
+    animation: tsod-card-reflection 480ms ease-out both;
+  }
+}
+@keyframes tsod-card-reflection {
+  from { background-position: 100% 0, 0 0; }
+  to { background-position: 0 0, 0 0; }
+}
+:root:not([data-graphics-quality="smooth"]) .game :is(.battle-layout, .team-battlefield)::before {
+  box-shadow: inset 0 1px 0 1px #dcf9ff87, inset 0 0 0 var(--table-bevel) var(--table-layer),
+    inset 0 0 0 calc(var(--table-bevel) + 1px) var(--table-rim),
+    inset 0 5px 12px #081c2e69, inset 0 0 clamp(16px,5vmin,76px) #081c2e61,
+    0 2px 0 2px var(--table-rim), 0 var(--table-bevel) 0 3px var(--felt-shadow),
+    0 10px 24px #040c18bd;
+}
+
+/* Small boards reserve actual space for the two pile counters and the orders. */
+@media (orientation: landscape) and (max-height: 550px) {
+  .game > .battle-layout,
+  .game > .battle-layout:has(> .battle-side > .log.collapsed) {
+    grid-template-columns: max(94px, 15vw) minmax(0, 1fr) max(91px, var(--table-orders-width));
+  }
+  .game .battle-layout .player-panel { padding-inline: calc(var(--table-side-inset) + 3px) 1px; }
+  .game .battle-layout .player-panel .resources { gap: 2px; }
+  .game .battle-layout .player-panel .hero-pile dd { font-size: 11px; }
+  .game .battle-layout .orders-footer :is(.turn-clock, button) { white-space: nowrap; padding-inline: 2px; font-size: clamp(11px, 1.8vw, 14px); }
+  .game.team-battle .team-slot { --team-art-width: min(91cqw, calc((100cqh - 6px) * var(--battle-card-ratio))); }
+  .game.team-battle .team-commander .hero-id { overflow: clip; }
+  .game.team-battle .team-commander .team-player-values { font-size: 10px; gap: 3px; }
+  .game.team-battle .team-commander .team-piles { gap: 3px; }
+  .game.team-battle .team-commander .hero-pile dd { font-size: 10px; }
+  .game.team-battle .team-top .wordmark h1 { white-space: nowrap; }
+}
+@media (orientation: landscape) and (max-width: 680px) {
+  .game.team-battle .team-commander {
+    grid-template-columns: minmax(21px,1fr) max-content minmax(91px, 1.35fr);
+    gap: 1px 2px;
+    padding-inline: 1px;
+  }
+  .game.team-battle .team-commander .team-avatar { width: 20px; }
+  .game.team-battle .team-commander .burden-item { padding-inline: 1px; font-size: 10px; }
+  .game.team-battle .team-commander .energy-burden { min-inline-size: 0; }
+  .game.team-battle .team-commander .hero-pile { --pile-width: 10px; }
+  .game.team-battle .team-commander .team-player-values { gap: 1px; }
+  .game.team-battle .team-commander .team-player-values .battle-icon { width: 10px; }
+}
+@media (orientation: portrait) and (max-width: 799px) {
+  .game.team-battle { --team-side-width: clamp(21px,6vw,40px); --team-gap: 3px; --table-orders-width: clamp(68px,19vw,108px); }
+  .game.team-battle .team-bottom .team-turn-controls { margin-inline-end: 0; }
+  .game.team-battle .team-turn-controls .team-end-turn { padding-inline: 1px; font-size: clamp(11px,3vw,14px); }
+  .game.team-battle .team-turn-controls .turn-clock { padding: 2px 0; }
+  .game.team-battle > .team-top.masthead { flex-wrap: wrap; gap: 3px; }
+  .game.team-battle .team-top .wordmark { flex: 1 1 auto; min-width: 0; }
+  .game.team-battle .team-top .wordmark h1 { white-space: nowrap; font-size: 16px; }
+  .game.team-battle .team-header-actions { flex: 0 1 auto; max-width: 100%; flex-wrap: wrap; margin-inline-start: auto; }
+  .game.team-battle .team-top button > .team-toolbar-label { display: none; }
+  .game.team-battle .team-top .team-toolbar-compact { display: inline; }
+  .game.team-battle :is(.team-battlefield,.team-board-row,.team-half,.team-half-board,.team-commander,.team-bottom,.team-hand) { min-inline-size: 0; }
+  .game.team-battle .team-commander { grid-template: "identity" auto "piles" auto "energy" auto "life" auto "status" auto / minmax(0,1fr); gap: 3px; padding: 1px; }
+  .game.team-battle .team-commander .hero-id { grid-area: identity; }
+  .game.team-battle :is(.team-hud-resources,.team-resource-overview) { display: contents; }
+  .game.team-battle .team-commander .energy-burden { grid-area: energy; min-width: 0; }
+  .game.team-battle .team-player-values { grid-area: piles; font-size: 10px; }
+  .game.team-battle .team-player-hp { grid-area: life; }
+  .game.team-battle .team-status-slot { grid-area: status; height: 18px; }
+  .game.team-battle .hero-pile { --pile-width: 12px; grid-auto-flow: column; align-items: center; gap: 2px; }
+  .game.team-battle .hero-pile dd { margin: 0; font-size: 10px; }
+  .game.team-battle .hero-pile .pile-label, .game.team-battle .team-unit-info { display: none; }
+  .game.team-battle .team-slot { --team-art-width: min(93cqw, calc(92cqh * var(--battle-card-ratio))); width: var(--team-art-width); grid-template-columns: minmax(0,1fr); }
+  .game.team-battle .team-hand { display: flex; padding-inline: 1px; }
+  .game.team-battle .team-hand-items { gap: 1px; }
+}
+
+/* Touch boards: give controls their own line before shrinking the text. */
+@media (orientation: portrait) and (max-width: 1100px) {
+  .game > .battle-layout .orders-footer:not(:empty) {
+    inline-size: auto;
+    justify-self: stretch;
+    margin-inline-end: 0;
+  }
+  .game .battle-layout .orders-footer .end-turn { white-space: nowrap; padding-inline: 3px; }
+}
+@media (orientation: portrait) and (min-width: 800px) and (max-width: 1100px) {
+  .game > .battle-layout .orders-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .game .battle-layout .orders-footer > * { inline-size: 100%; min-inline-size: 0; }
+}
+@media (orientation: portrait) and (max-width: 600px) {
+  .game .masthead[data-live-spectating] .masthead-main { display: contents; }
+  .game .masthead[data-live-spectating] .masthead-info { grid-column: 1 / -1; display: flex; }
+  .game .masthead[data-live-spectating] .masthead-actions { justify-content: flex-end; }
+  .game .masthead[data-live-spectating] .turn { inline-size: min(45vw, 11rem); }
+  .game .masthead[data-live-spectating] .spectator-view-switch { inline-size: auto; }
+}
+@media (orientation: portrait) and (max-height: 640px) {
+  .game .masthead[data-live-spectating] .masthead-main { display: flex; }
+  .game .masthead[data-live-spectating] .masthead-info { flex: 0 0 auto; }
+  .game .masthead[data-live-spectating] .wordmark { display: none; }
+  .game .masthead[data-live-spectating] .turn { inline-size: 80px; }
+  .game .masthead[data-live-spectating] .masthead-actions { flex: 1; }
+  .game .battle-layout .open-hand-tray > .hand { --table-hand: 34px; }
+  /* The same target instruction is already shown in the central prompt. */
+  .game .battle-layout:has(> .orders-details > .card-prompt) .hand-target-prompt { display: none; }
+  .game .battle-layout .orders-footer .end-turn { min-block-size: 32px; font-size: 13px; }
+  .game .battle-layout .orders-footer .turn-clock { min-block-size: 32px; }
+  .game .battle-layout .slot .unit-card .stats { min-block-size: 15px; grid-template-columns: 35% 65%; }
+  .game .battle-layout .slot .unit-card .stats span { gap: 1px; padding: 0; }
+  .game .battle-layout .slot .unit-card .stats b { font-size: 10px; }
+  .game .battle-layout .slot .unit-card .stats .battle-icon { display: none; }
+}
+@media (orientation: landscape) and (max-width: 1366px) and (any-pointer: coarse) {
+  .game .masthead[data-live-spectating] .turn { inline-size: clamp(90px, 13vw, 9rem); }
+  .game.team-battle .team-commander .hero-label {
+    font-size: clamp(11px, 1.15vw, 14px);
+    line-height: 1.15;
+    white-space: normal;
+    word-break: keep-all;
+    max-block-size: 2.3em;
+  }
+  .game.team-battle .team-commander .hero-id { gap: 3px; }
+  .game.team-battle .team-commander .team-avatar { width: clamp(20px, 3.8dvh, 40px); }
+  .game.team-battle .team-commander .team-player-values { gap: 3px; font-size: 12px; }
+  .game.team-battle .team-commander .team-piles { gap: 3px; }
+  .game.team-battle .team-commander .hero-pile dd { font-size: 11px; }
+  .game .battle-support .image-zone .support-image-name,
+  .game.team-battle .team-attachments .team-image .support-image-name { padding-inline: 0; font-size: 10px; }
+}
+@media (orientation: landscape) and (min-height: 600px) and (max-width: 1366px) and (any-pointer: coarse) {
+  .game .masthead-info .position-meter { width: clamp(155px, 16vw, 215px); flex-shrink: 0; }
+  .game.team-battle .team-commander {
+    column-gap: 4px;
+  }
+
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .game.team-battle .team-attachments .team-image .support-image-name { display: none; }
+  .game.team-battle .team-attachments .team-image .durability { inset-block-end: 1px; }
+}
+@media (orientation: landscape) and (max-width: 680px) {
+  .game.team-battle .team-commander .team-player-values,
+  .game.team-battle .team-commander .hero-pile dd { font-size: 10px; gap: 1px; }
+  .game.team-battle .team-unit-caption .stats .battle-icon { display: none; }
+  .game.team-battle .team-unit-status { top: 0; right: 0; min-height: 0; height: 14px; padding: 0 1px; }
+  .game.team-battle .team-commander .hero-label { word-break: normal; }
+  .game .battle-layout .landscape-unit-sidebar { padding-inline: 0; column-gap: 1px; grid-template-columns: 38px minmax(0, 1fr); }
+}
+
+/* Narrow support slots retain artwork and durability. The full name is in the card details. */
+@media (orientation: landscape) and (any-pointer: coarse) {
+  .game .battle-support .image-zone,
+  .game.team-battle .team-attachments .team-image { container-type: inline-size; container-name: support-card; }
+  @container support-card (max-width: 58px) {
+    .game .battle-support .image-zone .support-image-name,
+    .game.team-battle .team-attachments .team-image .support-image-name { display: none; }
+    .game .battle-support .image-zone .durability,
+    .game.team-battle .team-attachments .team-image .durability { inset-block-end: 1px; }
+    .game .battle-support .image-zone .durability > span,
+    .game.team-battle .team-attachments .team-image .durability > span { display: none; }
+  }
+}
+.game.team-battle:has(> .team-scrim) .masthead .surrender-button { z-index: auto; }
+
+
+.game.team-battle:has(> .team-upper-hands) {
+  --team-hand-height: clamp(24px, 8.5dvh, 132px);
+  --team-hand-row: calc(var(--team-hand-height) + 10px);
+  grid-template-rows: auto var(--team-hand-row) minmax(0, 1fr) var(--team-bottom-height);
+}
+.game.team-battle:has(> .team-upper-hands) > .team-action-details { grid-row: 3; }
+.game.team-battle .team-fan-row {
+  --fan-card-width: calc(var(--team-hand-height) * var(--battle-card-ratio));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--team-gap);
+  min-width: 0;
+}
+.game.team-battle .team-fan-row:has(> .team-turn-controls) {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) var(--table-orders-width);
+}
+.game.team-battle .team-fan-row .team-hand { block-size: var(--team-hand-row); }
+.game.team-battle .team-fan-row .team-hand-card {
+  flex: 0 1 var(--fan-card-width);
+  block-size: var(--team-hand-height);
+  min-inline-size: 0;
+}
+/* Leave room for the corners of both rotated cards at each seat boundary.
+   The wrappers can overlap within one hand without changing card dimensions. */
+@media (orientation:portrait) {
+  .game.team-battle .team-fan-row .team-hand .team-hand-items {
+    padding-inline: max(7px, calc(var(--team-hand-height) * .11 + var(--card-thickness)));
+  }
+}
+.game.team-battle .team-fan-row .team-hand-card:last-child { flex-shrink: 0; }
+.game.team-battle .team-fan-row .team-hand-card > :is(.card, .team-concealed-hand) {
+  box-sizing: border-box;
+  inline-size: var(--fan-card-width);
+  max-inline-size: none;
+  block-size: var(--team-hand-height);
+}
+/* The hovered button already rises above its siblings. Keep wrappers out
+   of the stacking order so moving across cards only restyles the buttons. */
+
+@media (orientation:landscape) and (max-height:440px) {
+  .game.team-battle:has(> .team-upper-hands) {
+    --team-gap: 2px;
+    --team-hand-row: calc(var(--team-hand-height) + 6px);
+  }
+  .game.team-battle .team-commander { row-gap: 0; padding-block: 0; }
+  .game.team-battle .team-commander .team-player-hp .hero-life-label { font-size: 10px; padding-block: 0; }
+  .game.team-battle .team-commander .team-status-slot { block-size: 15px; }
+  .game.team-battle .team-commander .energy-burden { gap: 0; padding-block: 0; }
+  .game.team-battle .team-commander .burden-item { line-height: 1; padding-block: 0; }
+  .game.team-battle .team-top { min-height: 0; padding-block: 0; }
+  .game.team-battle .team-slot { --team-art-width: min(91cqw, calc(97cqh * var(--battle-card-ratio))); }
+}
+
+/* Keep the unprojected HUD clear of the 3D support trays without moving the lanes. */
+.game.team-battle .team-half.left .team-commander { margin-inline-start: var(--tray-clearance, 0px); }
+.game.team-battle .team-half.right .team-commander { margin-inline-end: var(--tray-clearance, 0px); }
+
+/* Size printed values against the actual face, including short landscape
+   windows where the lane can be several times wider than its card. */
+.game .slot .unit-card .stats,
+.game .slot .landscape-unit-sidebar > .stats {
+  container: printed-stats / inline-size;
+}
+.game.team-battle .team-slot .team-unit-caption {
+  block-size: auto;
+  grid-template-rows: auto;
+  min-block-size: max(14px, calc(var(--team-caption-height) - 2px));
+}
+.game .slot .unit-card .stats {
+  gap: 1px;
+}
+.game .slot .unit-card .stats > span {
+  min-inline-size: 0;
+  gap: 1px;
+  padding: 0;
+  font-size: clamp(10px, 13cqi, 19px);
+  line-height: 1.05;
+}
+.game .slot .unit-card .stats > span b {
+  font: inherit;
+  font-weight: 750;
+  letter-spacing: -.032em;
+}
+.game .slot .unit-card .stats > span .battle-icon {
+  width: .84em;
+  height: .84em;
+  inline-size: .84em;
+  block-size: .84em;
+  flex: none;
+}
+.game .battle-layout .landscape-unit-sidebar > .stats b { line-height: 1; }
+.game .battle-layout .landscape-unit-sidebar > .stats {
+  min-height: 0;
+  justify-content: safe center;
+}
+/* Keep attack and health together even when the pair exceeds the plate.
+   The text may overhang without changing the slot or hit target. */
+.game .stats.unit-stat-line {
+  display: flex;
+  flex-flow: row nowrap;
+  white-space: nowrap;
+  justify-content: center;
+  overflow: visible;
+  column-gap: 2px;
+}
+/* Fill the whole projected plate, even when the text is much shorter.
+   Each cell centres its own contents. Keep the existing single-line overflow. */
+.game .battle-row .unit-card .stats.unit-stat-line {
+  align-items: stretch;
+  column-gap: 0;
+}
+.game .battle-row .unit-card .stats.unit-stat-line > span { block-size: auto; }
+.game .stats.unit-stat-line > span { flex: 37 0 max-content; }
+.game .stats.unit-stat-line > span + span { flex-grow: 63; }
+@container printed-stats (width < 74px) {
+  .game .slot .unit-card .stats.unit-stat-line > span .battle-icon,
+  .game .slot .landscape-unit-sidebar .stats.unit-stat-line > span .battle-icon { display: none; }
+}
+
+/* On a short table the caption can cover the entire illustration.
+   Use the spare lane width for a separate stat tab, keeping the socket
+   and hit target attached to the full-height card. */
+@media (orientation: landscape) and (max-height: 550px) {
+  @container (height < 82px) and (width >= 70px) and (aspect-ratio >= 3/2) {
+    .game.team-battle .team-unit-slot .team-slot {
+      margin-inline-end: 35px;
+    }
+    .game.team-battle .team-unit-slot .team-unit {
+      overflow: visible;
+    }
+    .game.team-battle .team-slot .team-unit > .team-unit-caption {
+      position: absolute;
+      inset: 50% auto auto calc(100% + 3px);
+      --caption-pivot: calc(-3px - var(--piece-center)) 50%;
+      translate: 0 -50%;
+      width: 31px;
+      border-radius: 4px;
+      overflow: visible;
+      box-shadow: 0 1px 3px #0007;
+    }
+  }
+}
+@media (orientation: portrait) and (max-width: 600px) {
+  .game.team-battle:has(> .team-upper-hands)[data-team-controls] {
+    --team-bottom-height: max(72px, var(--team-hand-row));
+  }
+  .game.team-battle .team-half .team-commander {
+    row-gap: 1px;
+    padding-block: 0;
+  }
+  .game.team-battle .team-commander .team-status-slot { height: 15px; }
+  @container (width < 74px) and (aspect-ratio <= 3/5) and (height > 50px) {
+    .game.team-battle .team-unit-slot .team-slot {
+      --tab-drop: clamp(0px, calc(100cqh - 124cqw - 3px), 20px);
+      margin-block-end: var(--tab-drop);
+    }
+    .game.team-battle .team-unit-slot .team-unit {
+      overflow: visible;
+    }
+    .game.team-battle .team-slot .team-unit > .team-unit-caption {
+      position: absolute;
+      inset: auto 0 calc(1px - var(--tab-drop));
+      --caption-pivot: 50% calc(100% - var(--piece-half-height) - var(--tab-drop) + 1px);
+      border-radius: 3px;
+      overflow: visible;
+      box-shadow: 0 1px 3px #0007;
+    }
+  }
+}
+
+/* Keep the spectator title and round on one row above the controls. */
+@media (orientation: portrait) and (max-width: 600px) {
+  .game.team-battle > .team-top.masthead[data-team-spectating] {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+  .game.team-battle .team-top[data-team-spectating] .team-header-actions {
+    grid-column: 1 / -1;
+  }
+  .game.team-battle .team-top[data-team-spectating] :is(.wordmark > div, .team-turn) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .game.team-battle .team-top[data-team-spectating] .spectator-mode {
+    white-space: normal;
+    line-height: 1.15;
+    font-size: 10px;
+  }
+}
+
+/* The hand counter shares the second row on short phones so that seat
+   labels have room alongside the portrait and both pile counts. */
+@media (orientation: landscape) and (max-width: 680px) {
+  .game.team-battle .team-commander {
+    grid-template-areas: "identity piles energy energy" "life life hand status";
+    grid-template-columns: minmax(0, 1fr) max-content 19px minmax(70px, 1.35fr);
+  }
+  .game.team-battle .team-commander .team-player-values { display: contents; }
+  .game.team-battle .team-commander .team-piles { grid-area: piles; }
+  .game.team-battle .team-commander .team-player-values > span { grid-area: hand; justify-self: center; }
+}
+.game.team-battle .team-hero-summary { container: seat-name / inline-size; }
+@container seat-name (width < 54px) {
+  .game.team-battle .team-commander .hero-label {
+    font-size: clamp(10px, 25cqi, 12px);
+    line-height: 1.2;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .game.team-battle .team-commander .hero-label { overflow: hidden; text-overflow: ellipsis; }
+}
+
+@container seat-name (20px <= width < 40px) {
+  @media (orientation: landscape) {
+    .game.team-battle .team-commander .hero-label {
+      white-space: normal;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+      line-height: 1.1;
+      max-block-size: 2.2em;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+  }
+}
+
+/* Reserve both digits before any action increases a cost. */
+.game.team-battle .team-resource-overview .burden-list > .burden-item dd {
+  box-sizing: content-box;
+  min-inline-size: 2ch;
+  text-align: center;
+}
+/* Size the resource column from the four burden controls. Energy changes
+   must not move the identity, piles, health track or status region. */
+.game.team-battle .team-resource-overview .hero-energy {
+  container: team-charge / inline-size;
+  inline-size: 100%;
+  justify-content: center;
+}
+.game.team-battle .team-resource-overview .hero-energy-cells:has(i:nth-child(9)) {
+  gap: 1px;
+  i:nth-child(5n+6) { margin-inline-start: 2px; }
+}
+/* At phone scale use the theme's instrument colour for narrow segments.
+   Detailed silhouettes become indistinct below four pixels. */
+@container team-charge (max-width: 116px) {
+  .game.team-battle .team-resource-overview .hero-energy-cells:has(i:nth-child(12)) i {
+    block-size: 8px;
+    min-block-size: 0;
+    border: 0;
+    border-radius: 1px;
+    background: currentColor;
+    opacity: .24;
+    box-shadow: none;
+    filter: none;
+    &::after { content: none; }
+    &[data-filled] {
+      opacity: 1;
+      background: linear-gradient(#ffffff60, transparent 40%, #0002), var(--readout, #54ffbb);
+    }
+  }
+}
+
+/* Four two-digit costs share as little as 91px on narrow seats. */
+@media (orientation: landscape) and (max-width: 680px), (max-width: 370px) {
+  .game.team-battle .team-commander .burden-list { gap: 1px; }
+  .game.team-battle .team-commander .burden-list .burden-item {
+    gap: 0;
+    padding-inline: 0;
+    font-size: 10px;
+    dt .battle-icon { inline-size: 8px; block-size: 10px; }
+    dd { padding-inline: 0; border-inline-start: 0; }
+  }
+}
+
+/* Compact desktop and tablet layouts still have three HUD columns. */
+@media (800px <= width <= 1100px) and (min-height: 600px),
+       (800px <= width <= 1280px) and (orientation: portrait) {
+  .game.team-battle .team-commander {
+    grid-template-columns: minmax(0, 1fr) max-content clamp(108px, 13vw, 142px);
+    column-gap: 3px;
+  }
+  .game.team-battle .team-commander .team-player-values,
+  .game.team-battle .team-commander .hero-pile dd { font-size: 11px; gap: 2px; }
+  .game.team-battle .team-commander .team-piles { gap: 3px; }
+  .game.team-battle .team-commander .hero-pile { --pile-width: 16px; }
+  .game.team-battle .team-commander .team-avatar { width: 25px; }
+  .game.team-battle .team-commander :is(.energy-burden, .burden-strip) { inline-size: 100%; }
+  .game.team-battle .team-commander .burden-list { gap: 1px; }
+  .game.team-battle .team-commander .burden-item {
+    gap: 1px;
+    font-size: 10px;
+    padding-inline: 1px;
+    dt .battle-icon { inline-size: 10px; block-size: 10px; }
+  }
+}
+
+.game .unit-drag-preview { container: drag-face / inline-size; }
+.game .unit-drag-preview .unit-sleep-count { font-size: 40cqi; }
+.game .unit-drag-preview .stats {
+  min-height: clamp(14px, 20cqi, 32px);
+}
+.game .unit-drag-preview .stats > span {
+  min-width: 0;
+  gap: 1px;
+  font-size: clamp(10px, 12cqi, 19px);
+  line-height: 1.1;
+}
+.game .unit-drag-preview .unit-drag-print > .portrait { border-radius: 0; }
+/* Leave room for the bottom two corner fasteners. */
+.game .unit-drag-preview .stats > span:first-child { padding-inline-start: 3cqi; }
+.game .unit-drag-preview .stats > span:last-child { padding-inline-end: 3cqi; }
+.game .unit-drag-preview .stats b { font-size: inherit; }
+.game .unit-drag-preview .stats > span .battle-icon { inline-size: .84em; block-size: .84em; flex: none; }
+@container drag-face (width < 74px) {
+  .game .unit-drag-preview .stats.unit-stat-line > span .battle-icon { display: none; }
+  .game .unit-drag-preview .stats.unit-stat-line > span { padding-inline: 1px; }
+}

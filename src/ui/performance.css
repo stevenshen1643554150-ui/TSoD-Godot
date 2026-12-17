@@ -1,0 +1,31 @@
+.settings-panel .perf-options { display:grid; gap:8px; grid-template-columns:minmax(0,1fr); min-width:0; }
+.settings-panel .perf-options label { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; min-height:36px; color:inherit; }
+.settings-panel .perf-options select { min-width:0; max-width:100%; min-height:34px; }
+.settings-panel .perf-options p { font-size:14px; line-height:1.55; margin:0; opacity:1; color:inherit; }
+.settings-panel .perf-options summary { padding:8px 0; cursor:pointer; font-weight:700; color:inherit; }
+.settings-panel .perf-options details { border-block:1px solid color-mix(in srgb,currentColor 23%,transparent); }
+.settings-panel .perf-options input[type=checkbox] { width:20px; height:20px; margin:4px; }
+.perf-tools { display:flex; gap:8px; flex-wrap:wrap; }
+.perf-tools button { flex:1 1 auto; min-height:36px; }
+:root[data-guardians=false] .star-table .guardian,
+:root[data-guardians=false] .star-table .guardian * { animation:none !important; transition:none !important; }
+:root[data-lighting=false] .star-table .guardian { filter:none !important; }
+:root[data-hall-fps="0"] .hall-atmosphere { display:none; }
+@media (any-pointer:coarse) {
+  .settings-panel .perf-options :is(label,summary,button) { min-height:44px; }
+  .settings-panel .perf-options select { font-size:16px; }
+}
+
+:root[data-ui-theme] .settings-panel .perf-options label > select {
+  flex: 0 1 48%;
+  width: 48%;
+  max-width: 13rem;
+  margin: 0;
+}
+:root[data-ui-theme] .settings-panel .perf-options label {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 1.4;
+}
+

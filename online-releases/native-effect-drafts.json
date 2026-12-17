@@ -1,0 +1,19 @@
+{
+  "yuepunk-jinghe|entry": "none",
+  "knights-dagenite|entry": "glow",
+  "potato-tudouqinwang|entry": "earth",
+  "potato-kuleipa|entry": "window",
+  "potato-heijieke|entry": "mist",
+  "capital-hengli|entry": "none",
+  "capital-chali|entry": "none",
+  "capital-zhanmusi|entry": "none",
+  "capital-jini|entry": "mist",
+  "capital-wolun|entry": "none",
+  "capital-yifulin|entry": "none",
+  "capital-yilishabai|entry": "none",
+  "capital-liujie|entry": "none",
+  "capital-zhannifu|entry": "none",
+  "avalon-agravain|entry": "mist",
+  "avalon-taliesin|entry": "glow",
+  "capital-gedeng|trigger:DRAW:after|{\"capital\":\"gordon\",\"handler\":\"capital\"}": "skill-rays-blue"
+}

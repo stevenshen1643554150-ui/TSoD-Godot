@@ -1,0 +1,73 @@
+.combat-healing, .combat-water-splash {
+  position: absolute; translate: -50% -50%; pointer-events: none;
+}
+.combat-healing {
+  inline-size: calc(var(--heal-size) * 1.65); block-size: calc(var(--heal-size) * 1.85);
+  --heal-light: #cfffe9; --heal-flare: #5de7a3; --heal-mist: #28c8956f;
+}
+.combat-healing[data-healing="gold"] { --heal-light: #fffce7; --heal-flare: #ffce6b; --heal-mist: #f9ac456e; }
+.heal-bloom, .heal-circle, .heal-curtain, .heal-emblem, .heal-petal { position: absolute; }
+.heal-bloom {
+  inset: -10% -12%;
+  background: radial-gradient(ellipse at 50% 70%, var(--heal-mist), transparent 63%);
+  animation: heal-bloom var(--heal-time) ease-out both;
+}
+.heal-circle {
+  inset: 62% 7% 7%;
+  border: 2px solid var(--heal-light); border-radius: 50%;
+  box-shadow: 0 0 10px var(--heal-flare), inset 0 0 9px var(--heal-mist);
+  animation: heal-circle var(--heal-time) ease-out both;
+}
+.heal-circle-late { animation-duration: calc(var(--heal-time) * .79); animation-delay: calc(var(--heal-time) * .18); }
+.heal-curtain {
+  inset: 6% 20% 12%;
+  display: flex; justify-content: space-around;
+  animation: heal-curtain var(--heal-time) ease-out both;
+}
+.heal-curtain i {
+  width: 18%; border-radius: 70% 70% 50% 50%;
+  background: linear-gradient(0deg, var(--heal-flare), var(--heal-mist) 38%, transparent 93%);
+  filter: blur(2px); opacity: .63;
+}
+.heal-curtain i:nth-child(2) { width: 27%; }
+[data-healing="gold"] .heal-curtain { inset: -10% 12% 10%; }
+[data-healing="gold"] .heal-curtain i { opacity: .82; clip-path: polygon(41% 0, 67% 12%, 100% 100%, 0 100%); }
+.heal-emblem {
+  inset: 39% 42% 42%; color: var(--heal-light);
+  filter: drop-shadow(0 0 7px var(--heal-flare));
+  animation: heal-emblem var(--heal-time) ease-out both;
+}
+.heal-emblem::before, .heal-emblem::after { position: absolute; content: ''; background: currentColor; border-radius: 30%; }
+.heal-emblem::before { inset: 0 37%; }
+.heal-emblem::after { inset: 37% 0; }
+.heal-petal {
+  left: var(--petal-x); top: var(--petal-y); width: var(--petal-size); aspect-ratio: .75;
+  background: var(--heal-light); box-shadow: 0 0 7px var(--heal-flare); border-radius: 78% 12%;
+  animation: heal-petal calc(var(--heal-time) * .70) ease-out calc(var(--heal-time) * var(--petal-delay)) both;
+}
+[data-healing="gold"] .heal-petal { border-radius: 0; rotate: 45deg; }
+@keyframes heal-bloom { 0% { opacity: 0; scale: .54; } 31% { opacity: 1; } 100% { opacity: 0; scale: 1.16; } }
+@keyframes heal-circle { 0% { opacity: 0; transform: scale(.33); } 17% { opacity: .95; } 100% { opacity: 0; transform: translateY(-38%) scale(1.25); } }
+@keyframes heal-curtain { 0% { opacity: 0; transform: translateY(20%) scaleY(.5); } 34% { opacity: .82; } 100% { opacity: 0; transform: translateY(-19%) scaleY(1.15); } }
+@keyframes heal-emblem { 0%, 12% { opacity: 0; scale: .7; } 35% { opacity: .9; scale: 1; } 100% { opacity: 0; translate: 0 -105%; scale: .78; } }
+@keyframes heal-petal { 0% { opacity: 0; } 20% { opacity: .94; } 100% { opacity: 0; transform: translate(var(--petal-drift), calc(var(--heal-size) * -.84)) scale(.3); } }
+
+.combat-water-splash { inline-size: var(--splash-size); aspect-ratio: 1; }
+.combat-water-splash span, .combat-water-splash i { position: absolute; }
+.combat-water-splash span {
+  inset: 19%; border-radius: 50%; border: 2px solid #aff6ff;
+  background: radial-gradient(circle, #ddfcffac, #31b9e156 44%, transparent 67%);
+  animation: water-ripple var(--splash-time) ease-out both;
+}
+.combat-water-splash i {
+  left: 50%; top: 50%; inline-size: var(--drop-size); aspect-ratio: .7; border-radius: 50%;
+  background: #d7fbff; box-shadow: 0 0 5px #5ad8ff;
+  animation: water-droplet var(--splash-time) ease-out both;
+}
+@keyframes water-ripple { from { opacity: .94; scale: .36; } to { opacity: 0; scale: 1.56; } }
+@keyframes water-droplet { 0% { opacity: .95; } 55% { opacity: .78; transform: translate(var(--drop-x), var(--drop-y)); } 100% { opacity: 0; transform: translate(var(--drop-x), calc(var(--drop-y) + 9px)) scale(.65); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .heal-curtain, .heal-petal, .combat-water-splash i { display: none; }
+  :is(.heal-bloom, .heal-circle, .heal-emblem, .combat-water-splash span) { animation: none; }
+}

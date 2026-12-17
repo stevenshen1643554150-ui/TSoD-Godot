@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810">
+<defs>
+<radialGradient id="hall"><stop stop-color="#f3e8d5"/><stop offset=".71" stop-color="#e7d6b6"/><stop offset="1" stop-color="#cbb58e"/></radialGradient>
+<linearGradient id="velvet" x2="1" y2="0"><stop stop-color="#442633"/><stop offset=".45" stop-color="#713c48"/><stop offset=".68" stop-color="#623540"/><stop offset="1" stop-color="#452735"/></linearGradient>
+<pattern id="damask" width="96" height="120" patternUnits="userSpaceOnUse"><path d="M48 7c0 25 34 24 34 48 0 21-22 27-34 56C36 82 14 76 14 55 14 31 48 32 48 7Zm0 21c0 20 20 17 20 30 0 12-20 15-20 33-1-18-20-21-20-33 0-13 20-10 20-30Z" fill="none" stroke="#946851" stroke-width="1"/></pattern>
+<g id="leaf"><path d="M0 0q20-32 56-32 0 22-39 34 28 18 32 43Q18 39 0 0Z" fill="none" stroke="#a77941" stroke-width="2"/><path d="M3 0q26-1 53-32M8 4q28 9 41 41" stroke="#b58b56"/></g>
+</defs>
+<rect width="1440" height="810" fill="url(#hall)"/>
+<rect width="1440" height="810" fill="url(#damask)" opacity=".14"/>
+<path d="M0 0h242q-15 159-136 268Q84 502 111 810H0zm1440 0h-242q15 159 136 268 22 234-5 542h111z" fill="url(#velvet)"/>
+<path d="M238 0q-15 152-125 260M1202 0q15 152 125 260M107 273q-29 300 4 537m1222-537q29 300-4 537" fill="none" stroke="#ba9055" stroke-width="3"/>
+<rect x="104" y="28" width="1232" height="754" rx="12" fill="none" stroke="#a97c42" stroke-width="2"/>
+<rect x="116" y="41" width="1208" height="728" rx="8" fill="none" stroke="#aa804e" stroke-opacity=".61"/>
+<use href="#leaf" transform="translate(154 91) rotate(-30)"/><use href="#leaf" transform="translate(1286 91) scale(-1 1) rotate(-30)"/><use href="#leaf" transform="translate(154 719) scale(1 -1) rotate(-30)"/><use href="#leaf" transform="translate(1286 719) scale(-1 -1) rotate(-30)"/>
+<g fill="none" stroke="#af854e" stroke-opacity=".64"><path d="M492 56q119 0 159 16t69 26q29-10 69-26t159-16M492 754q119 0 159-16t69-26q29 10 69 26t159 16"/><path d="m720 48 10 10-10 10-10-10Zm0 694 10 10-10 10-10-10Z"/></g>
+</svg>

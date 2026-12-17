@@ -1,0 +1,63 @@
+/* Shared enamel colours on the mode medallions and their tables. */
+:root[data-ui-theme] .lobby {
+  --forum-ice: #a0deee;
+  --forum-amber: #ffce84;
+  --forum-rose: #efabc9;
+  --forum-jade: #9ee2c2;
+}
+:root[data-ui-theme] .walkable-plaza .plaza-world-table .plaza-table-marker .plaza-table-felt:not([data-game-table]) {
+  --enamel: var(--forum-ice);
+  --cloth: color-mix(in srgb,var(--felt) 74%,#0b263e);
+  --inlay: color-mix(in srgb,var(--enamel) 74%,var(--hall-light));
+  &[data-inlay=arena] { --enamel:var(--forum-amber); --cloth:color-mix(in srgb,var(--felt) 58%,#502535) }
+  &[data-inlay=activity] { --enamel:var(--forum-rose); --cloth:color-mix(in srgb,var(--felt) 55%,#3f2154) }
+  &[data-inlay=team] { --enamel:var(--forum-jade); --cloth:color-mix(in srgb,var(--felt) 60%,#0d4f4b) }
+  background:
+    radial-gradient(ellipse at 50% 50%, #060b19ad 10%,transparent 60%),
+    linear-gradient(165deg,#fff1,transparent 58%,#01041c40),
+    var(--cloth);
+  box-shadow:inset 0 1px #fffa,inset 0 -2px #0507139c,
+    inset 0 0 0 clamp(2px,.3cqw,5px) #0c0b1940,
+    0 var(--ledge) var(--key-edge),0 calc(var(--ledge) + 1px) var(--inlay),
+    0 calc(var(--ledge) * 1.65) 1px #0a0915ad,0 calc(var(--ledge) * 2) 8px #05051287;
+  &::before { border:0 }
+  & .table-carving {
+    position:absolute; inset:0; width:100%; height:100%; pointer-events:none; color:var(--inlay);
+  }
+  & .plaza-seat-lights i:not([data-occupied]) {
+    background:radial-gradient(circle at 45% 21%,#ffffff40,transparent 52%),#090e1e;
+  }
+}
+@container (max-width:740px) or (max-height:380px) {
+  .walkable-plaza .table-carving { display:none }
+}
+:root[data-ui-theme] .lobby .online-play-menu .menu-entry[data-play-mode] {
+  --enamel:var(--forum-ice);
+  &[data-play-mode=ai] { --enamel:var(--forum-jade) }
+  &[data-play-mode=ranked], &[data-play-mode=arena] { --enamel:var(--forum-amber) }
+  &[data-play-mode=activity], &[data-play-mode=challenge] { --enamel:var(--forum-rose) }
+  & .menu-icon {
+    position:relative; isolation:isolate; color:var(--enamel); border-radius:50%;
+    border-color:color-mix(in srgb,var(--enamel) 75%,var(--studio-metal));
+    background:radial-gradient(circle at 42% 20%,color-mix(in srgb,var(--enamel) 24%,#132131),#0b1021 77%);
+    box-shadow:inset 0 2px 2px #fff3,inset 0 0 0 2px #0005,0 2px 0 #090f1d,0 3px 6px #0009;
+    &::before,&::after {
+      content:''; position:absolute; left:50%; top:0; width:.21em; height:.21em;
+      background:currentColor; transform:translate(-50%,-55%) rotate(45deg);
+    }
+    &::after { top:100% }
+  }
+  & .menu-arrow {color:var(--enamel)}
+  &::after {
+    height:3px; inset:auto 0 0;
+    background:linear-gradient(90deg,transparent 2%,var(--enamel) 17%,transparent 58%);
+  }
+  &:enabled:is(:hover,:focus-visible) {
+    border-color:var(--enamel);
+    & .menu-icon {background:var(--enamel); color:#131d2b}
+  }
+}
+@media (max-width:500px), (max-width:940px) and (orientation:landscape) {
+  :root[data-ui-theme] .lobby .online-play-menu .menu-entry[data-play-mode] .menu-icon {position:absolute}
+}
+

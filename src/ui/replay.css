@@ -1,0 +1,38 @@
+.replay-library { width: min(960px, 100%); margin-top: 15px; container-type: inline-size; }
+.replay-disk { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1rem; overflow-wrap: anywhere; }
+.replay-library form label { flex: 1 1 18rem; min-inline-size: 0; }
+.replay-library input { width: 100%; }
+.replay-folder { margin-top: .6rem; font-size: .9rem; }
+.replay-folder summary { cursor: pointer; padding: .5rem 0; overflow-wrap: anywhere; }
+.replay-folder summary strong { margin-inline-start: .45rem; }
+.replay-folder form { margin: .4rem 0 1rem; }
+.replay-list { display: grid; gap: .6rem; list-style: none; padding: 0; margin: .65rem 0 0; }
+.replay-list li {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto;
+  grid-template-areas: 'play title remove' 'play info remove';
+  align-items: center; gap: .25rem 1rem; padding: .8rem 1rem;
+  border: 1px solid #637e9d55;
+}
+.replay-list strong { grid-area: title; overflow-wrap: anywhere; line-height: 1.35; }
+.replay-meta { grid-area: info; display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .84rem; font-variant-numeric: tabular-nums; }
+.replay-meta > * { overflow-wrap: anywhere; }
+.replay-list .replay-play { grid-area: play; display: inline-flex; gap: .45em; align-items: center; justify-content: center; }
+.replay-list .quiet { grid-area: remove; }
+@container (max-width: 29rem) {
+  .replay-list li {
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-areas: 'title title' 'info info' 'play remove';
+    padding: .7rem; gap: .4rem .8rem;
+  }
+  .replay-meta { gap: .25rem .7rem; margin-bottom: .2rem; }
+  .replay-list .lobby-button { min-height: 42px; }
+  .replay-disk { font-size: .88rem; }
+}
+.replay-export { display: grid; justify-items: center; gap: .35rem; }
+.replay-export output { min-block-size: 1.4em; overflow-wrap: anywhere; }
+.replay-transport { min-block-size: 46px; display: flex; align-items: center; justify-content: center; gap: .45rem; padding: .25rem; }
+.replay-transport input { width: min(30vw, 22rem); }
+.replay-player .game { --game-available-height: calc(100dvh - 46px); block-size: var(--game-available-height); }
+.replay-overlay { position: fixed; inset: 0; display: grid; place-items: center; padding: 12px; background: #080e17bd; z-index: 600; }
+.replay-inspector { inline-size: min(810px, 100%); max-block-size: 82dvh; overflow: auto; background: #172338; }
+.replay-inspector pre { white-space: pre-wrap; overflow-wrap: anywhere; }

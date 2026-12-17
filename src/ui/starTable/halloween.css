@@ -1,0 +1,80 @@
+/* A single clipped strip keeps full and extinguished lanterns in register. */
+:root[data-ui-theme="halloween"] .game {
+  .hero-life-track {
+    container-type: inline-size;
+    position: relative;
+    border-radius: 4px;
+    background: linear-gradient(#1b1024e6,#391b42dc);
+    height: clamp(18px, 2.45dvh, 32px);
+    box-shadow: 0 1px #ffbc6944, inset 0 1px 3px #100a19;
+  }
+  .hero-life-track::before, .hero-life-track i {
+    display: block;
+    height: 100%;
+    border-radius: 0;
+    background: url('./jack-light.svg') 0 center / var(--life-step) 100% repeat-x;
+    box-shadow: none;
+  }
+  .hero-life-track::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('./jack-dim.svg');
+  }
+  .hero-life-track i {
+    position: relative;
+    background-image: url('./jack-light.svg'), radial-gradient(ellipse at 50% 56%, #ff81238a 24%, transparent 72%);
+  }
+  .hero-life-label { color: #ffe6a9; }
+  .energy-burden { background: #21112ef2; color: #fff3cc; border-radius: 6px; }
+  .hero-energy-cells i {
+    border: none;
+    background: url('./wisp.svg') center / contain no-repeat;
+    filter: grayscale(1) brightness(.45);
+    box-shadow: none;
+  }
+  .hero-energy-cells i[data-filled] { filter: drop-shadow(0 0 2px #36ffac99); }
+  .hero-energy-label { color: #bbffcf; text-shadow: 0 1px 2px #041e20; }
+  .team-battlefield .team-player-hp .hero-life-track,
+  .battle-layout .hand-hud .hero-life-track { min-block-size: 12px; }
+  .team-battlefield .hero-energy-cells i,
+  .battle-layout .portrait-energy-row .hero-energy .hero-energy-cells i {
+    min-block-size: 10px;
+  }
+  .burden-item {
+    --burden-accent: #9e6dff;
+    border-color: color-mix(in srgb, var(--burden-accent) 55%, #412844);
+    background: linear-gradient(180deg,#49334e,#241327);
+    color: #ffe6b5;
+  }
+  .burden-item:nth-child(2) { --burden-accent: #ff6443; }
+  .burden-item:nth-child(3) { --burden-accent: #33bbdd; }
+  .burden-item:nth-child(4) { --burden-accent: #83c853; }
+  .burden-item dd { color: #fff3cc; }
+  .team-battlefield .burden-item, .battle-layout .portrait-energy-row .burden-item {
+    background: linear-gradient(180deg, #33213f 42%, color-mix(in srgb, var(--burden-accent) 45%, #201329) 100%);
+    box-shadow: inset 0 -2px var(--burden-accent);
+    border-radius: 4px 4px 8px 8px;
+  }
+  .burden-item-blocked { outline: 1px solid #fff3cb; }
+  @media (min-width: 800px) and (min-height: 600px) {
+    .battle-layout .hand-hud .hero-energy {
+      display: flex;
+      gap: 5px;
+      padding-inline: 5px;
+    }
+    .battle-layout .hand-hud .hero-energy-cells { gap: 1px; max-width: 23cqi; }
+    .battle-layout .hand-hud .hero-energy-cells i { inline-size: 19px; block-size: clamp(17px, 2.25dvh, 28px); }
+    .battle-layout .burden-item { padding: 1px 5px; gap: .25em; }
+  }
+  @media (max-height: 550px), (max-width: 799px) {
+    .hero-life-track { height: 12px; }
+    .hero-energy-cells i { background-size: 100% 100%; }
+    .burden-item { border-block-end: 2px solid var(--burden-accent); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-life-track i { transition: width calc(320ms * var(--battle-motion-factor, 1)) ease-out; }
+    .hero-energy-cells i[data-filled] { animation: wisp-light 450ms ease-out; }
+  }
+}
+@keyframes wisp-light { from { transform: scaleY(.5); opacity: .4; } }

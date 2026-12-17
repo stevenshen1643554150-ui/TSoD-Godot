@@ -1,0 +1,66 @@
+.utility-vfx {
+  position: absolute;
+  width: var(--utility-size);
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.utility-crystal {
+  filter: drop-shadow(0 0 7px #68b7ff7c);
+  animation: utility-crystal-rise var(--utility-life) ease-in-out both;
+}
+.utility-orbit { fill: #243c635c; stroke: #a1deff99; stroke-width: 1.1px; }
+
+.utility-skill-rays {
+  transform-origin: 50% 50%;
+  fill: none;
+  stroke-linecap: round;
+  animation: utility-skill-release var(--utility-life) ease-out both;
+}
+.utility-skill-ray-rim { stroke: #f7e9bc85; stroke-width: 4.1px; }
+.utility-skill-ray-core {
+  stroke: var(--skill-ray-color);
+  stroke-width: 2.45px;
+  filter: drop-shadow(0 0 3px var(--skill-ray-color));
+}
+
+.utility-curse-shadow {
+  fill: #1c102cf2;
+  filter: blur(7px);
+  transform-origin: 50% 50%;
+  animation: utility-curse-shadow var(--utility-life) ease-in-out both;
+}
+.utility-curse-seal {
+  transform-origin: 50% 50%;
+  animation: utility-curse-close var(--utility-life) ease-out both;
+}
+.utility-curse-rim { stroke: #be77d9; stroke-width: 1.85px; filter: drop-shadow(0 0 3px #8f47aa); }
+.utility-curse-script { stroke: #eabeff; stroke-width: 1.35px; opacity: .73; }
+.utility-curse-pupil { fill: #e294b6; stroke: #ffe2f2; stroke-width: 1px; }
+
+@keyframes utility-crystal-rise {
+  0% { opacity: 0; transform: translateY(9px); }
+  29% { opacity: 1; }
+  72% { opacity: .93; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+@keyframes utility-skill-release {
+  0% { opacity: .16; transform: scale(.71); }
+  16% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.48); }
+}
+@keyframes utility-curse-shadow {
+  0%, 100% { opacity: 0; transform: scale(.9); }
+  24%, 65% { opacity: .85; transform: scale(1.08); }
+}
+@keyframes utility-curse-close {
+  0% { opacity: 0; transform: scale(1.35) rotate(-13deg); }
+  23% { opacity: .96; transform: scale(1) rotate(0deg); }
+  65% { opacity: .9; }
+  100% { opacity: 0; transform: scale(.95) rotate(3deg); }
+}
+@keyframes utility-hide { 0%, 100% { opacity: 0; } 21%, 72% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .utility-crystal, .utility-skill-rays, .utility-curse-shadow, .utility-curse-seal { animation-name: utility-hide; }
+}

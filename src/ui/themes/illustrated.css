@@ -1,0 +1,223 @@
+/* Each palette supplies artwork and finishes. The battle layout is shared with every other theme. */
+:root:is([data-ui-theme="pixel"], [data-ui-theme="dark-magic"], [data-ui-theme="chinese-classical"],
+    [data-ui-theme="european-classical"], [data-ui-theme="summer-beach"],
+    [data-ui-theme="winter-snow"], [data-ui-theme="christmas"], [data-ui-theme="halloween"],
+    [data-ui-theme="valentines"], [data-ui-theme="rainy-courtyard"],
+    [data-ui-theme="modern-city"], [data-ui-theme="cyberpunk"]) {
+  --appearance-radius: var(--theme-radius);
+  --appearance-tile: var(--theme-raised);
+  --appearance-active: var(--theme-soft);
+  --appearance-accent: var(--teal);
+  --reading-ink: var(--theme-ink);
+  --reading-card: var(--theme-soft);
+  --overlay-frame-image: var(--theme-frame);
+  --overlay-frame-slice: 27;
+  --overlay-frame-width: clamp(14px, 1.7vw, 26px);
+  --theme-mixed-edge: color-mix(in srgb, var(--edge) 70%, var(--teal));
+  --plugin-card-edge: color-mix(in srgb, #a03d52 82%, var(--teal));
+  --theme-button: linear-gradient(155deg, var(--theme-raised), var(--panel));
+  --theme-field: linear-gradient(180deg, var(--theme-away-field), var(--theme-mid-field) 48% 52%, var(--theme-home-field));
+  --theme-shadow: 0 3px 9px color-mix(in srgb, var(--theme-shade) 18%, transparent);
+  color: var(--theme-ink);
+  accent-color: var(--teal);
+  background: var(--theme-ground) var(--theme-field-art) center / var(--theme-tile, 185px) repeat;
+
+  .lobby {
+    --lobby-border: var(--edge);
+    --lobby-surface: var(--panel);
+    color: var(--theme-ink);
+    background: linear-gradient(180deg, var(--theme-ground), var(--theme-ground) 72%, transparent), var(--theme-field-art) center / var(--theme-tile, 185px) repeat;
+  }
+  :is(.lobby-home, .startup-screen) {
+    background: var(--theme-hall-veil, none), var(--theme-hall-art) center top / cover no-repeat, var(--theme-ground);
+  }
+  .appearance-preview[data-theme-preview] { background: var(--theme-hall-art) center 35% / cover no-repeat, var(--theme-ground); }
+  .lobby-hero::before, .lobby-hero::after { content: none; }
+  .lobby-hero h1 { color: var(--theme-title); text-shadow: var(--theme-title-shadow, none); }
+  :is(.lobby-hero p, .lobby-mark, .intermission-mark, .lobby-wordmark, .wordmark > span) { color: var(--theme-heading); }
+  .lobby-top:has(.profile-trigger) {
+    padding-inline: clamp(5px, 1vw, 14px);
+    background: var(--panel);
+    border-block-end: 1px solid var(--edge);
+    border-radius: var(--theme-radius);
+  }
+  .lobby-home .lobby-footer > span { background: var(--panel); padding: 4px 8px; border-radius: var(--theme-radius); }
+  :is(.menu-icon, .menu-arrow, .lobby label, .page-note, .lobby-footer, .menu-entry small) { color: var(--muted); }
+
+  :is(.lobby-panel, .startup-panel, .player-panel, .hand-tray, .opponent-tray, .support-zone, .log, .intermission,
+      .orders-details, .event-tester, .discard-panel, .choice-panel, .card-preview, .choice-resume, .dice-odds-panel,
+      .replay-inspector, .online-match-dock, .related-card-dialog, .plaza-toast, .touch-dice-preview,
+      .drawer, .result-photo, .tutorial-bubble) {
+    color: var(--theme-ink);
+    background: var(--panel);
+    border-color: var(--edge);
+    border-radius: var(--theme-radius);
+    box-shadow: var(--theme-shadow);
+  }
+  :is(.lobby-mission, .match-seat, .online-seats li, .deck-slot, .deck-peek li, .discard-preview li,
+      .replay-list li, .plaza-player-stats > div, .tester-controls, .keyword-chip) { background: var(--theme-soft); border-color: var(--edge); }
+  :is(.menu-entry, .lobby-button, .log-toggle, .removed-zone, .discard-close, .unit-drawer button, .primary,
+      .item-actions button, .event-tester button, .cipher-mic) {
+    color: var(--theme-ink);
+    background: var(--theme-button);
+    border-color: var(--edge);
+    border-radius: var(--theme-radius);
+    box-shadow: var(--theme-button-shadow, none);
+  }
+  :is(.menu-entry, .lobby-button, .unit-drawer button, .appearance-option):hover:not(:disabled, [aria-disabled="true"]) { border-color: var(--teal); }
+  :is(.menu-primary, .lobby-button.accent, .primary, .end-turn:not(:disabled)) {
+    color: var(--theme-cta-ink);
+    background: var(--theme-cta);
+    border-color: var(--theme-cta-edge);
+  }
+  .menu-primary :is(small, .menu-icon, .menu-arrow) { color: var(--theme-cta-ink); }
+  :is(.menu-primary, .lobby-button.accent, .primary, .end-turn):hover:not(:disabled) { background: var(--theme-cta-hover); }
+  :is(.surrender-button, .online-match-surrender, .game-confirm-accept).lobby-button {
+    color: var(--theme-warning);
+    background: var(--theme-warning-surface);
+    border-color: var(--theme-warning-edge);
+  }
+  .unit-drawer button[aria-disabled="true"] { color: var(--muted); background: var(--theme-soft); opacity: .68; box-shadow: none; }
+  :is(.lobby, .event-tester, .online-wager, .plaza-bet-dialog, .game) :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+    color: var(--theme-ink);
+    background: var(--theme-raised);
+    border-color: var(--edge);
+  }
+  .settings-panel input { accent-color: var(--teal); }
+  :is(.reason, .profile-error, .item-shortage, .deck-errors, .restricted-card-label, .item-actions button.item-shortage) { color: var(--theme-warning); }
+  .online-error { color: var(--theme-warning) !important; }
+
+  #root:has(.game) {
+    min-block-size: 100dvh;
+    background: var(--theme-board-art, none) center / cover no-repeat;
+  }
+  .arena {
+    background: var(--theme-field);
+    border-color: var(--theme-mixed-edge);
+    border-radius: var(--theme-radius);
+    box-shadow: var(--theme-shadow);
+  }
+  .lane-surfaces span { background: transparent; border-color: color-mix(in srgb, var(--theme-mixed-edge) 67%, transparent); border-radius: var(--theme-radius); }
+  .enemy-hud { --seat-accent: var(--theme-away); --seat-surface: var(--theme-soft); }
+  .friendly-hud { --seat-accent: var(--theme-home); --seat-surface: var(--theme-soft); }
+  .battle-row { --seat-card: var(--theme-home); --seat-card-fill: var(--theme-raised); }
+  .enemy-row { --seat-card: var(--theme-away); --seat-card-fill: var(--theme-raised); }
+  :is(.unit-card, .unit-sidebar, .image-box, .image-button, .cipher-slots li) { border-radius: var(--theme-radius); box-shadow: var(--theme-shadow); }
+  .unit-card { --theme-rim-size: clamp(10px, 1.4vw, 23px); padding: 3px; background: var(--seat-card-fill); }
+  .unit-card[data-unit-status="DORMANT"] { background: var(--theme-soft); }
+  .unit-card[data-unit-status="NOT_DEPLOYED"] { border-style: dashed; }
+  .unit-card.concealed-unit { color: var(--theme-heading); background: var(--theme-soft); }
+  .unit-sidebar { background: var(--panel); border-color: var(--seat-card); }
+  .portrait { border-radius: max(0px, calc(var(--theme-radius) - 3px)); }
+  .stats { background: var(--theme-soft); color: var(--theme-ink); border-radius: 0 0 var(--theme-radius) var(--theme-radius); }
+  .stats > span + span { border-inline-start-color: var(--edge); }
+  .stats .battle-icon { color: var(--teal); inline-size: clamp(10px, 1.1vw, 17px); block-size: auto; }
+  .stats > span + span .battle-icon { color: var(--theme-warning); }
+  .duel-lines { color: var(--theme-duel-ink, var(--muted)); }
+  .duel-lines.targeting { color: var(--theme-duel-target, var(--teal)); }
+  :is(.lane-label, .log li, .preview-keywords dd, .state-not_deployed, .unit-effects .unit-influences,
+      .unit-preview .unit-influences, .plaza-deck small, .plaza-table-footer small, .plaza-table .panel-heading > span,
+      .deck-peek-count.uncertain, .battle-showcase > p, .showcase-sheet > p) { color: var(--muted); }
+  .state-dormant { color: var(--theme-cipher-ink); }
+  :is(.unit-effects, .burden-item, .hero-target, .unit-keywords .keyword-chip) { background: var(--theme-soft); border-color: var(--edge); color: var(--theme-ink); }
+  .unit-effects.player-effects:empty { background: transparent; border-color: transparent; }
+  .burden-item-blocked { border-color: #fff; box-shadow: inset 0 0 0 1px #fff, 0 0 0 1px var(--edge); }
+  .log ol { scrollbar-color: var(--edge) var(--theme-soft); }
+
+  .image-zone-title { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+  .image-zone[data-side="enemy"] > small { color: var(--theme-away); }
+  :is(.image-box, .image-button) { background: var(--theme-raised); border-color: var(--theme-image-ink); --theme-rim-size: clamp(13px, 1.3vw, 21px); }
+  .image-zone :is(.durability, .support-image-name) { color: var(--theme-image-ink); background: var(--panel); z-index: 3; }
+  .cipher-slots li { background: var(--theme-soft); border-color: var(--edge); color: var(--theme-cipher-ink); }
+  .cipher-slots li.occupied { background: var(--theme-cipher-fill); color: var(--theme-cipher-ink); border-color: var(--edge); }
+  .sealed-cipher { position: absolute; inset: 0; display: grid; place-items: center; }
+  .sealed-cipher .battle-icon { inline-size: 38%; block-size: auto; }
+  .cipher-mic { z-index: 3; color: var(--theme-cipher-ink); }
+  .cipher-mic[aria-pressed="false"] { color: var(--theme-warning); border-color: var(--theme-warning-edge); }
+  .card-back { --card-back-print: var(--theme-back-art); color: transparent; background: var(--panel); border: 0; border-radius: var(--theme-radius); box-shadow: var(--theme-shadow); }
+  :is(.fx-hand-arrival, .fx-process-back) > .card-back {
+    background: none; box-shadow: none;
+  }
+
+  :is(.card-surface[data-card-tone], .collection-card, .detail-emblem) {
+    --card-ink: var(--teal);
+    --card-fill: var(--theme-soft);
+    color: var(--theme-ink);
+    background: linear-gradient(155deg, var(--card-fill), var(--theme-raised) 66%);
+    border-color: var(--edge);
+  }
+  :is(.card-surface[data-card-tone="image"], .collection-card.card-image) { --card-ink: var(--theme-image-ink); --card-fill: var(--theme-image-fill); }
+  :is(.card-surface[data-card-tone="cipher"], .collection-card.card-cipher) { --card-ink: var(--theme-cipher-ink); --card-fill: var(--theme-cipher-fill); }
+  :is(.collection-card, .detail-card-art)[data-card-tone="plugin"] {
+    --card-ink: color-mix(in srgb, var(--plugin-card-edge) 85%, var(--theme-ink));
+    --card-fill: color-mix(in srgb, var(--plugin-card-edge) 14%, var(--theme-soft));
+    border-color: var(--plugin-card-edge);
+  }
+  .card-surface[data-card-tone="ember"] { --card-ink: var(--theme-warning); --card-fill: var(--theme-warning-surface); }
+  .card-surface[data-card-tone="violet"] { --card-ink: var(--theme-cipher-ink); --card-fill: var(--theme-cipher-fill); }
+  .card-surface[data-card-tone] .card-art { background: var(--card-fill); }
+  :is(.card, .collection-card, .detail-card-art, .detail-unit-art, .view-option, .display-card-art) { border-radius: var(--theme-radius); }
+  :is(.image-box, .image-button, .collection-card, .detail-unit-art, .choice-panel, .discard-panel) { position: relative; }
+
+  /* Nine-sliced frames decorate each surface without occupying layout space or intercepting clicks. */
+  :is(.unit-card, .image-box, .image-button, .cipher-slots .occupied, .card, .view-option, .collection-card,
+      .detail-card-art, .detail-unit-art,
+      .battle-showcase:not(.battle-showcase-destroy), .showcase-sheet)::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border: 1px solid transparent;
+    border-image: var(--theme-frame) 27 / var(--theme-rim-size, 13px) stretch;
+    opacity: var(--theme-rim-opacity, .9);
+    pointer-events: none;
+  }
+  .cipher-slots li.occupied { --theme-rim-size: clamp(8px, .9vw, 14px); }
+  :is(.collection-card, .detail-card-art)[data-card-tone="plugin"]::after {
+    filter: sepia(.7) saturate(1.5) hue-rotate(325deg);
+  }
+  .unit-card:is([data-unit-status="DORMANT"], [data-unit-status="NOT_DEPLOYED"], [data-unit-concealed])::after { opacity: .5; }
+  :is(.card, .support-image-art, .cipher-slot-art) > .card-marks { z-index: 3; }
+  .card-preview > .preview-label { border-block-end: 1px solid var(--edge); padding-block-end: 4px; }
+  .card-preview .preview-label small { color: var(--card-ink); }
+  .view-action-art { color: var(--teal); background: var(--theme-soft); }
+  .view-action-art > .view-action-symbol { text-shadow: none; }
+  .selected { border-color: var(--theme-image-ink) !important; box-shadow: inset 0 0 0 2px var(--theme-image-ink); }
+  .target { border-color: var(--teal) !important; box-shadow: inset 0 0 0 1px var(--teal), 0 0 0 2px var(--teal); }
+  .target:hover { background: var(--theme-soft); }
+  .end-turn-ready { outline: 2px solid var(--theme-image-ink); outline-offset: 2px; box-shadow: none; }
+  .turn-notice { color: var(--theme-heading); background: var(--panel); border-color: var(--theme-mixed-edge); box-shadow: var(--theme-shadow); }
+
+  :is(.choice-scrim, .touch-preview-scrim, .replay-overlay) { background: var(--theme-overlay); }
+  dialog::backdrop { background: var(--theme-overlay); }
+  :is(.cipher-prompt, .cipher-wait-banner) { background: var(--theme-cipher-fill); border-color: var(--edge); color: var(--theme-cipher-ink); }
+  .challenge-map-scroll { background: var(--theme-soft); border-color: var(--edge); }
+  .challenge-map-plane {
+    background-image: linear-gradient(to right, color-mix(in srgb, var(--edge) 50%, transparent) 1px, transparent 1px),
+      linear-gradient(to top, color-mix(in srgb, var(--edge) 50%, transparent) 1px, transparent 1px);
+    box-shadow: -1px 1px var(--edge);
+  }
+  :is(.challenge-map-axis, .challenge-map-name, .challenge-goal) { color: var(--theme-heading); text-shadow: none; }
+  .challenge-map-node > strong { background: var(--theme-raised); }
+  .challenge-map-node[data-latest] { border-color: var(--teal); box-shadow: 0 0 0 4px var(--theme-mixed-edge); }
+  .challenge-map-link:not([data-locked]) { background: var(--teal); }
+  .lottery-stage { background: radial-gradient(ellipse, var(--theme-raised), var(--theme-soft) 76%); border-color: var(--edge); }
+  .lottery-seal { color: var(--teal); border-color: var(--theme-mixed-edge); background: var(--panel); box-shadow: var(--theme-shadow); }
+  .lottery-stage[data-celebrate="true"] { background: radial-gradient(ellipse, var(--theme-image-fill), var(--theme-soft) 80%); }
+  .online-match-toggle .online-match-your-turn { color: var(--teal); }
+  .online-match-dock[data-collapsed="true"] { background: transparent; box-shadow: none; }
+
+  @media (min-width: 800px) and (max-height: 650px) {
+    .image-zone-title { flex-direction: column; gap: 0; }
+  }
+}
+
+:root:is([data-ui-theme="summer-beach"], [data-ui-theme="winter-snow"], [data-ui-theme="christmas"],
+    [data-ui-theme="halloween"], [data-ui-theme="valentines"])
+  :is(.card-preview[data-card-tone] > .preview-label, .card-details > h2) {
+  background-image: var(--theme-stamp);
+  background-position: right 4px center;
+  background-size: 21px;
+  background-repeat: no-repeat;
+  padding-inline-end: 30px;
+}

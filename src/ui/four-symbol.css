@@ -1,0 +1,249 @@
+.four-symbol-preparation .online-seats li { min-height: 3.15rem; }
+.four-symbol-preparation .online-seats .plaza-seat-label { display: flex; align-items: center; gap: .55rem; }
+.four-symbol-preparation .plaza-seat-label div { min-width: 0; display: grid; }
+.four-symbol-preparation .player-skin-avatar { width: 2rem; height: 2rem; flex: none; }
+.four-symbol-preparation .online-actions { column-gap: .55rem; }
+
+html[data-layer-minigame] :is(.online-walkable-plaza, .lobby > .lobby-top) { visibility: hidden; }
+.four-symbol-screen {
+  --four-panel: var(--panel, #101d2c);
+  --four-line: color-mix(in srgb, var(--edge, #52738a) 76%, transparent);
+  --four-light: var(--teal, #7ad8e5);
+  --four-muted: var(--muted, #adc3d2);
+  --four-ink: var(--theme-ink, var(--reading-ink, #edf5f9));
+  --four-board-art: var(--theme-board-art, url('../../美术/界面/次元召唤科幻风/战场背景.jpg'));
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  box-sizing: border-box;
+  padding: clamp(12px, 2.4vw, 38px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline: none;
+  color: var(--four-ink);
+  background:
+    radial-gradient(ellipse at 50% 36%, color-mix(in srgb, var(--four-panel) 65%, transparent), var(--four-panel) 92%),
+    var(--four-board-art) center / cover no-repeat, var(--four-panel);
+}
+.four-symbol-shell { width: min(100%, 1480px); margin-inline: auto; }
+.four-symbol-heading, .four-symbol-brand, .four-symbol-hand > header,
+.four-symbol-result, .four-symbol-history { display: flex; align-items: center; gap: .55rem 1rem; }
+.four-symbol-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0 0 .85rem;
+  border-bottom: 1px solid var(--four-line);
+  margin-bottom: clamp(10px, 1.5vw, 22px);
+}
+.four-symbol-brand > .battle-icon {
+  width: 1.55rem;
+  height: 1.55rem;
+  color: var(--four-light);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--four-light) 70%, transparent));
+}
+.four-symbol-heading h1 {
+  color: var(--theme-title, var(--four-ink));
+  margin: 0 0 .12rem;
+  font-size: clamp(1.35rem, 2.55vw, 2.2rem);
+  font-weight: 750;
+  letter-spacing: .045em;
+}
+.four-symbol-brand span, .four-symbol-identity span { color: var(--four-muted); font-size: .79rem; }
+
+.four-symbol-board {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto minmax(9rem, 1fr) auto;
+  gap: clamp(12px, 2.1vw, 28px);
+  min-height: min(72dvh, 830px);
+  padding: clamp(12px, 2.25vw, 32px);
+  border: 1px solid var(--four-line);
+  border-radius: clamp(12px, 2.1vw, 26px);
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--four-light) 10%, transparent), transparent 56%),
+    color-mix(in srgb, var(--four-panel) 81%, transparent);
+  box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--four-line) 36%, transparent), 0 18px 56px #050c1738;
+}
+.four-symbol-board::before {
+  position: absolute;
+  inset: 9px;
+  z-index: -1;
+  border: 1px solid color-mix(in srgb, var(--four-line) 53%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+  content: '';
+}
+.four-symbol-hands { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.35vw, 20px); }
+.four-symbol-board[data-spectator] { grid-template-rows: auto minmax(9rem, 1fr); }
+.four-symbol-board[data-spectator] .four-symbol-hands { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.four-symbol-hand {
+  min-width: 0;
+  border: 1px solid var(--four-line);
+  border-radius: 12px;
+  padding: clamp(8px, 1.15vw, 15px);
+  background: color-mix(in srgb, var(--four-panel) 80%, transparent);
+  box-shadow: inset 0 1px #fff2, 0 4px 14px #050c171f;
+}
+.four-symbol-hand[data-active] {
+  border-color: color-mix(in srgb, var(--four-light) 74%, var(--four-line));
+  box-shadow: inset 0 2px var(--four-light), 0 0 24px color-mix(in srgb, var(--four-light) 24%, transparent);
+}
+.four-symbol-hand[data-own] { width: min(100%, 880px); justify-self: center; padding: clamp(10px, 1.55vw, 22px); }
+.four-symbol-hand > header { flex-wrap: nowrap; gap: .42rem .6rem; margin-block-end: .6rem; min-height: 2.35rem; }
+.four-symbol-hand > header b {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(.85rem, 1.25vw, 1.08rem);
+}
+.four-symbol-hand[data-own] > header b { font-size: clamp(1rem, 1.65vw, 1.4rem); }
+.four-symbol-identity { display: grid; min-width: 0; }
+.four-symbol-identity strong, .four-symbol-identity span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.four-symbol-identity i { display: inline-block; width: .56rem; height: .56rem; margin-inline-end: .34rem; border-radius: 50%; border: 1px solid currentColor; }
+.four-symbol-hand .player-skin-avatar, .four-symbol-ai {
+  width: clamp(1.75rem, 3.2vw, 2.7rem);
+  height: clamp(1.75rem, 3.2vw, 2.7rem);
+  flex: none;
+  border: 1px solid var(--four-line);
+  border-radius: 8px;
+}
+.four-symbol-ai { display: grid; place-items: center; color: var(--four-light); background: color-mix(in srgb, var(--four-light) 9%, transparent); }
+.four-symbol-ai .battle-icon { width: 50%; height: auto; }
+
+.four-symbol-center {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 1.4fr) minmax(0, 1fr);
+  gap: clamp(7px, 1.6vw, 20px);
+  align-items: center;
+  text-align: center;
+  border-block: 1px solid color-mix(in srgb, var(--four-line) 60%, transparent);
+  padding-block: .8rem;
+}
+.four-symbol-controls { grid-column: 2; display: grid; justify-items: center; min-width: 0; gap: .6rem; overflow-wrap: anywhere; }
+.four-symbol-turn { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .35rem .7rem; }
+.four-symbol-turn strong { font-size: clamp(.96rem, 1.65vw, 1.5rem); }
+.four-symbol-turn[data-yours] strong { color: var(--four-light); }
+.four-symbol-clock {
+  color: var(--four-ink);
+  border: 1px solid var(--four-line);
+  padding: .18rem .55rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+}
+.four-symbol-help { margin: 0; color: var(--four-muted); font-size: .8rem; }
+.four-symbol-decisions:not(:empty) { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.four-symbol-pool, .four-symbol-drawn { display: grid; justify-items: center; gap: .55rem; }
+.four-symbol-pool { grid-column: 1; }
+.four-symbol-drawn { grid-column: 3; }
+.four-symbol-pool > span, .four-symbol-drawn > span:last-child {
+  display: inline-flex; gap: .36rem; align-items: center; color: var(--four-muted); font-size: .8rem;
+}
+.four-symbol-pool > span .battle-icon { width: .95rem; height: .95rem; }
+.four-symbol-pool > div, .four-symbol-history > div { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: .3rem; }
+.four-symbol-drawn > .four-symbol-tile {
+  width: clamp(2.5rem, 5vw, 4rem); height: clamp(3.2rem, 7vw, 5.3rem);
+  font-size: clamp(1.35rem, 3.2vw, 2.6rem);
+}
+
+.four-symbol-screen [data-color='green'] { --symbol-card-back: #22564a; --symbol-card-edge: #63ad89; --symbol-card-ink: #e7faef; }
+.four-symbol-screen [data-color='white'] { --symbol-card-back: #f0ecdc; --symbol-card-edge: #ad9f79; --symbol-card-ink: #332d25; }
+.four-symbol-screen [data-color='red'] { --symbol-card-back: #913e3c; --symbol-card-edge: #d88976; --symbol-card-ink: #fff3ea; }
+.four-symbol-screen [data-color='black'] { --symbol-card-back: #292b39; --symbol-card-edge: #8d95b7; --symbol-card-ink: #f2eefc; }
+.four-symbol-identity i[data-color] { background: var(--symbol-card-back); border-color: var(--symbol-card-edge); }
+.four-symbol-slots { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: clamp(2px, .42vw, 7px); }
+.four-symbol-slot { min-width: 0; display: flex; flex-direction: column; gap: .25rem; }
+.four-symbol-tile {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 2rem;
+  border: 1px solid var(--four-line);
+  border-radius: clamp(3px, .45vw, 7px);
+  box-sizing: border-box;
+  background:
+    var(--theme-back-art, none) center / 100% 100%,
+    repeating-linear-gradient(45deg, transparent 0 5px, #b2d8ec16 5px 6px),
+    color-mix(in srgb, var(--four-panel) 83%, var(--four-light));
+  color: var(--four-ink);
+  box-shadow: inset 0 1px #fff3, 0 2px 3px #0004;
+  font-size: .82rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.four-symbol-tile[data-color] {
+  color: var(--symbol-card-ink);
+  border-color: var(--symbol-card-edge);
+  background:
+    linear-gradient(145deg, #fff4, transparent 48%, #0002),
+    var(--symbol-card-back);
+}
+.four-symbol-tile[data-color]::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--symbol-card-edge) 44%, transparent);
+}
+.four-symbol-tile > .battle-icon { width: 45%; height: auto; color: var(--four-light); opacity: .7; }
+.four-symbol-main { position: relative; border: 0; background: transparent; padding: 0; color: inherit; }
+.four-symbol-main .four-symbol-tile { width: 100%; height: clamp(1.9rem, 3.7vw, 3.1rem); }
+.four-symbol-hand[data-own] .four-symbol-main .four-symbol-tile { height: clamp(2.7rem, 6.2vw, 5.6rem); font-size: clamp(1.15rem, 3vw, 2.65rem); }
+.four-symbol-main:enabled:hover .four-symbol-tile, .four-symbol-main:focus-visible .four-symbol-tile {
+  outline: 2px solid var(--four-light);
+  outline-offset: -2px;
+}
+.four-symbol-main small {
+  position: absolute; inset-block-start: 2px; inset-inline-end: 2px; padding: 1px 3px;
+  border-radius: 3px; background: #101927; color: white; font-size: .55rem;
+}
+.four-symbol-river, .four-symbol-small {
+  position: relative;
+  min-height: 1.55rem;
+  padding: .12rem;
+  border-radius: 4px;
+  border: 1px solid var(--four-line);
+  background: color-mix(in srgb, var(--four-light) 6%, transparent);
+  color: inherit;
+  font-size: .67rem;
+  overflow-wrap: anywhere;
+}
+.four-symbol-river { display: grid; place-items: center; }
+.four-symbol-river[data-direct], .four-symbol-small[aria-pressed='true'] { background: color-mix(in srgb, var(--four-panel) 84%, #000); }
+.four-symbol-river > .battle-icon { width: .75rem; height: .75rem; opacity: .5; }
+.four-symbol-river .four-symbol-tile { width: min(100%, 1.45rem); height: 1.2rem; font-size: .62rem; }
+.four-symbol-river-count { position: absolute; bottom: 0; inset-inline-end: 1px; border-radius: 4px; background: var(--four-panel); padding: 0 .15rem; }
+.four-symbol-main, .four-symbol-river { transition: filter .12s, transform .12s; }
+.four-symbol-screen button:enabled { cursor: pointer; }
+.four-symbol-screen :is(.four-symbol-main, .four-symbol-river):enabled:hover { filter: brightness(1.18); transform: translateY(-2px); }
+.four-symbol-drawn > .four-symbol-tile { animation: four-symbol-reveal .19s ease-out; }
+@keyframes four-symbol-reveal { from { opacity: .4; transform: translateY(5px) scale(.96); } }
+@media (prefers-reduced-motion: reduce) {
+  .four-symbol-drawn > .four-symbol-tile { animation: none; }
+  .four-symbol-main, .four-symbol-river { transition: none; }
+}
+
+.four-symbol-result { flex-direction: column; justify-content: center; }
+.four-symbol-result > strong { color: var(--four-light); font-size: clamp(.98rem, 1.85vw, 1.45rem); }
+.four-symbol-result ol { margin: .25rem 0; text-align: start; }
+.four-symbol-footer { padding: .7rem .2rem .25rem; }
+.four-symbol-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
+.four-symbol-summary > p { flex: 1 0 100%; margin: 0; color: var(--four-muted); }
+.four-symbol-summary > strong { color: var(--four-light); }
+.four-symbol-history { flex-wrap: wrap; margin-block: .4rem; }
+.four-symbol-history > div { flex-basis: 100%; justify-content: flex-start; max-height: 6rem; overflow: auto; }
+.four-symbol-settings { margin-block: .35rem; }
+@media (max-width: 950px) {
+  .four-symbol-board[data-spectator] .four-symbol-hands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .four-symbol-hands { grid-template-columns: minmax(0, 1fr); }
+  .four-symbol-center { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .four-symbol-controls { grid-column: 1 / -1; grid-row: 2; }
+  .four-symbol-drawn { grid-column: 2; }
+  .four-symbol-center:not(:has(.four-symbol-drawn)) .four-symbol-pool { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .four-symbol-board[data-spectator] .four-symbol-hands { grid-template-columns: minmax(0, 1fr); }
+}

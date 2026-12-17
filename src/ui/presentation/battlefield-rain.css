@@ -1,0 +1,99 @@
+.battlefield-rain { position: absolute; inset: 0; }
+.battlefield-rain-screen { position: absolute; inset: 0; overflow: hidden; }
+.battlefield-rain > span {
+  position: absolute; top: -100px; opacity: 0;
+  animation: battlefield-rain-drop var(--rain-time) linear var(--rain-delay) infinite;
+}
+.battlefield-rain i, .holy-sword-sprite i {
+  display: block; position: relative; height: var(--rain-size);
+}
+.battlefield-rain i { rotate: var(--rain-tilt); }
+
+[data-rain="hail"] i {
+  width: calc(var(--rain-size) * .45);
+  clip-path: polygon(42% 0, 76% 18%, 100% 61%, 68% 100%, 22% 91%, 0 56%);
+  background: linear-gradient(90deg, #639dc4, #eff9ff 48%, #9edcfb 64%, #cbefff);
+}
+[data-rain="hail"] span:not([data-flake]) { filter: drop-shadow(0 -3px 4px #a5e9fe98); }
+[data-rain="hail"] [data-flake] i {
+  width: var(--rain-size); clip-path: none; border-radius: 50%;
+  background: #d3efff; box-shadow: 0 0 4px #bde8fc;
+}
+[data-rain="arrows"] i {
+  width: calc(var(--rain-size) * .20);
+  background: linear-gradient(90deg, transparent 38%, #805f44 38%, #ecd8ab 55%, #c8a479 64%, transparent 64%);
+}
+[data-rain="arrows"] i::before, [data-rain="arrows"] i::after {
+  content: ''; position: absolute; left: 0; width: 100%;
+}
+[data-rain="arrows"] i::before {
+  top: 0; height: 23%;
+  clip-path: polygon(0 0, 50% 20%, 100% 0, 91% 78%, 50% 100%, 9% 78%);
+  background: linear-gradient(90deg, #7d858b, #d5dad9 50%, #8d9297);
+}
+[data-rain="arrows"] i::after {
+  bottom: 0; height: 28%; clip-path: polygon(0 0, 50% 15%, 100% 0, 50% 100%);
+  background: linear-gradient(90deg, #727e93, #f8f6dd 50%, #a9ac9f);
+}
+
+[data-rain="swords"] i, .holy-sword-sprite i {
+  width: calc(var(--rain-size) * .35);
+  background: url('./astral-rain.svg') center / contain no-repeat;
+}
+[data-rain="swords"] > span { filter: drop-shadow(0 -2px 3px #ffd35684); }
+[data-rain="swords"] i::before, .holy-sword-sprite i::before {
+  content: ''; position:absolute; inset:-63% 31% 50%;
+  background:linear-gradient(transparent,#ffeab485);
+  clip-path:polygon(47% 0,100% 100%,0 100%);
+}
+[data-rain="hail"] span:not([data-flake]) i {
+  background:conic-gradient(from 25deg at 44% 58%,#7dc4e9,#ddf8ff 20%,#fff 22%,#8bbcec 23%,#5f85d4 45%,#dcfeff 46%,#fff 75%,#9adaff 76%);
+}
+
+@keyframes battlefield-rain-drop {
+  0% { opacity: 0; transform: translate(0, 0); }
+  10%, 87% { opacity: var(--rain-alpha); }
+  100% { opacity: 0; transform: translate(var(--rain-drift), var(--rain-fall)); }
+}
+.battlefield-rain [data-ground] { animation-name: battlefield-rain-ground; }
+[data-rain="hail"] [data-ground] i { animation: hail-ground-shatter var(--rain-time) linear var(--rain-delay) infinite; }
+@keyframes battlefield-rain-ground {
+  0% { opacity: 0; transform: translate(0, 0); }
+  12%, 74% { opacity: var(--rain-alpha); }
+  75%, 100% { transform: translate(var(--rain-drift), var(--rain-fall)); }
+  100% { opacity: 0; }
+}
+@keyframes hail-ground-shatter {
+  0%, 74% { scale: 1; }
+  80% { scale: 2 .35; }
+  100% { scale: 2.8 .07; }
+}
+[data-area-phase="paused"] .battlefield-rain :is(span, i) { animation-play-state: paused; }
+
+.holy-sword-landing { position: absolute; z-index: 2; pointer-events: none; }
+.holy-sword-sprite {
+  --rain-size: var(--sword-size);
+  position: absolute; bottom: 0; left: calc(var(--sword-size) * -.175);
+  filter: drop-shadow(0 0 9px #ffe28c);
+  animation: holy-sword-drop var(--sword-time) linear both;
+}
+.holy-sword-ring {
+  position: absolute; inset: -11px auto auto -22px; width: 44px; height: 22px;
+  border: 2px solid #fff3bb; border-radius: 50%; box-shadow: 0 0 11px #ffda7c;
+  animation: holy-sword-ring var(--sword-time) ease-out both;
+}
+@keyframes holy-sword-drop {
+  0% { opacity: 0; transform: translateY(calc(var(--sword-size) * -1.35)); }
+  12% { opacity: 1; }
+  31%, 64% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes holy-sword-ring {
+  0%, 30% { opacity: 0; transform: scale(.2); }
+  34% { opacity: .94; }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .battlefield-rain, .holy-sword-ring { display: none; }
+  .holy-sword-sprite { animation: none; }
+}

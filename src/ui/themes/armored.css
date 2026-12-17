@@ -1,0 +1,175 @@
+:root[data-ui-theme="armored"] {
+  --steel-hall: url('../../../美术/界面/武装风/大厅钢板.svg');
+  --steel-floor: url('../../../美术/界面/武装风/战场钢板.svg');
+  --steel-frame: url('../../../美术/界面/武装风/铆钉卡框.svg');
+  --steel-emblem: url('../../../美术/界面/武装风/盾形徽记.svg');
+  --plugin-card-edge: #a26058;
+  --steel-ink: #161a1b;
+  --panel: #272d2f;
+  --edge: #65716e;
+  --muted: #c3ccc5;
+  --gold: #f4ca7a;
+  --teal: #f3be5e;
+  --steel-raised: #394340;
+  --reading-ink: #f3f5ef;
+  --reading-card: var(--steel-raised);
+  --overlay-frame-image: var(--steel-frame);
+  --overlay-frame-slice: 25;
+  --overlay-frame-width: clamp(14px, 1.6vw, 24px);
+  --steel-bevel: inset 0 1px #ced5c64d, inset 0 -2px #0a0e10b3, 0 3px 10px #0b0e1059;
+  --steel-hazard: repeating-linear-gradient(135deg, #dbab55 0 7px, #272a27 7px 14px);
+  --appearance-tile: #242929;
+  --appearance-active: #4c3c26;
+  --appearance-accent: #ffdf9c;
+  --appearance-radius: 3px;
+  color: var(--reading-ink);
+  background: var(--steel-ink);
+  accent-color: var(--gold);
+
+  .lobby {
+    --lobby-border: var(--edge);
+    --lobby-surface: var(--panel);
+    color: inherit;
+    background: linear-gradient(#161a1be6, #191c1ce0), var(--steel-floor) top left / 212px repeat;
+  }
+  .lobby-home { background: linear-gradient(90deg, #1115152b, #11151523 65%, #1115155c), var(--steel-hall) center / cover no-repeat; }
+  .startup-screen { background: var(--steel-hall) center / cover no-repeat; }
+  .appearance-preview[data-theme-preview="armored"] { background: var(--steel-hall) center 16% / cover no-repeat; box-shadow: var(--steel-bevel); }
+  .lobby-hero::before, .lobby-hero::after { transform: translate(-50%, -50%); border: 0; }
+  .lobby-hero::before { width: min(84%, 480px); aspect-ratio: 4.5; opacity: .9; background: linear-gradient(120deg, #56615c, #282e2d 45%, #414947); clip-path: polygon(4% 0, 100% 0, 100% 82%, 96% 100%, 0 100%, 0 18%); }
+  .lobby-hero::after { width: min(80%, 460px); aspect-ratio: 5; opacity: .65; background: var(--steel-hazard) bottom right / 15% 5px no-repeat; }
+  .lobby-hero h1 { color: #ecf0e8; text-shadow: 0 2px #141717, 0 4px 0 #141718; }
+  :is(.lobby-hero p, .menu-icon, .menu-arrow, .lobby-mark, .lobby-wordmark) { color: var(--gold); }
+  :is(.lobby-top, .lobby-footer, .game .masthead) { text-shadow: 0 1px 3px #131616; }
+  .lobby-top:has(.profile-trigger) {
+    padding-inline: clamp(5px, 1vw, 14px);
+    background: #222928ed;
+    border-block-end: 1px solid var(--edge);
+    border-radius: 3px;
+    box-shadow: var(--steel-bevel);
+  }
+
+  :is(.lobby-panel, .player-panel, .hand-tray, .opponent-tray, .support-zone, .log, .intermission, .orders-details,
+      .event-tester, .discard-panel, .choice-panel, .card-preview, .choice-resume, .dice-odds-panel,
+      .replay-inspector, .online-match-dock, .related-card-dialog, .plaza-toast, .touch-dice-preview,
+      .drawer, .startup-panel, .result-photo) {
+    border-color: var(--edge);
+    border-radius: 4px;
+    color: inherit;
+    background: linear-gradient(148deg, #353f3d, var(--panel) 40%, #212729);
+    box-shadow: var(--steel-bevel);
+  }
+  :is(.lobby-mission, .match-seat, .online-seats li, .deck-slot, .deck-peek li, .replay-list li, .plaza-player-stats > div, .unit-effects, .burden-item) {
+    background: #202626; border-color: #596561;
+  }
+  .unit-effects.player-effects:empty { border-color: transparent; background: transparent; }
+  .burden-item-blocked { border-color: #fff; }
+
+  :is(.menu-entry, .lobby-button, .log-toggle, .removed-zone, .discard-close, .unit-drawer button, .primary, .item-actions button, .event-tester button) {
+    color: #eef2ed;
+    background: linear-gradient(#46514e, #313a38 50%, #292f2e 51%, #343d3b);
+    border-color: #77837b;
+    border-radius: 3px;
+    box-shadow: var(--steel-bevel);
+  }
+  .menu-entry {
+    background: linear-gradient(90deg, #1e2826, #202725) left center / 55px 100% no-repeat,
+      linear-gradient(110deg, #45514a, #292f2d 65%);
+  }
+  :is(.menu-primary, .lobby-button.accent, .primary, .end-turn:not(:disabled)) {
+    color: #211a0f;
+    border-color: #f9d085;
+    background: linear-gradient(#f6ce7e, #c99646) center / cover no-repeat;
+    box-shadow: inset 0 1px #fff2ae99, inset 0 -3px #7f592c93, 0 3px 8px #10111191;
+  }
+  .menu-primary {
+    background: var(--steel-hazard) left bottom / 100% 5px no-repeat, linear-gradient(110deg, #f6ce7e, #af7b33);
+    & :is(small, .menu-icon, .menu-arrow) { color: #312215; }
+  }
+  :is(.lobby-button.game-confirm-accept, .surrender-button.lobby-button, .online-match-surrender.lobby-button) { color: #ffe3d8; background: linear-gradient(#793f32, #4d271f); border-color: #b97d65; }
+  .unit-drawer button[aria-disabled="true"] { color: var(--muted); background: #272d2c; box-shadow: none; }
+  :is(.menu-entry, .lobby-button, .primary, .end-turn, .unit-drawer button):active:not(:disabled, [aria-disabled="true"]) { box-shadow: inset 0 3px 8px #0b0d0bb3; }
+  :is(.lobby, .event-tester) :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea), .game select { color: #f3f5ef; background: #1c2223; border-color: #6d7670; }
+  :is(.choice-scrim, .touch-preview-scrim, .replay-overlay) { background: #0c1012bd; }
+  dialog::backdrop { background: #0c1012bd; }
+
+  #root:has(.game) {
+    min-block-size: 100dvh;
+    background: radial-gradient(ellipse at 50% 42%, transparent, #0a1012b5), var(--steel-floor) top center / 224px repeat;
+  }
+  .arena {
+    background: linear-gradient(#1a2024db, #222826d9);
+    border-color: #85908a;
+    border-radius: 5px;
+    box-shadow: inset 0 0 0 2px #141a1b, 0 3px 14px #111515b5;
+  }
+  .lane-surfaces span { background: linear-gradient(#893c292e, transparent 47% 55%, #6b88752e); border-color: #7b847b7a; border-radius: 4px; }
+  .enemy-hud { --seat-accent: #ee9b7a; }
+  .friendly-hud { --seat-accent: #a7d8ac; }
+  .battle-row { --seat-card: #89ad94; --seat-card-fill: #303b36; }
+  .enemy-row { --seat-card: #be8670; --seat-card-fill: #3a322d; }
+  :is(.unit-card, .unit-sidebar, .image-box, .image-button, .cipher-slots li) { border-radius: 3px; }
+  .unit-card {
+    --steel-rim-width: clamp(11px, 1.3vw, 22px);
+    padding: clamp(2px, .26vw, 4px);
+    box-shadow: var(--steel-bevel);
+    background: var(--seat-card-fill);
+  }
+  .unit-card.concealed-unit { color: #e1bca1; background: radial-gradient(#564239, #242729 69%); }
+  .unit-sidebar { background: linear-gradient(90deg, var(--seat-card), transparent 66%) top / 100% 2px no-repeat, linear-gradient(#303935, #242b29); }
+  .stats { background: #1b2222; border-block-start: 1px solid #6e7871; color: #f2d48e; border-radius: 2px; }
+  .stats > span + span { border-inline-start-color: #747d72; }
+  .stats .battle-icon { inline-size: clamp(10px, 1.1vw, 17px); block-size: auto; }
+  .stats > span + span .battle-icon { color: #f8b197; }
+  .image-zone-title { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+  :is(.image-box, .image-button) { background: linear-gradient(120deg, #4e4940, #282c28); border-color: #a69b77; }
+  .image-zone :is(.durability, .support-image-name) { background: #222620ed; color: #ffe2a4; z-index: 3; }
+  .cipher-slots li { background: #222827; border-color: #5b6561; }
+  .cipher-slots li.occupied { background: #343538; border-color: #b8a991; }
+  .cipher-slots li.occupied:not([data-cipher-visible]) { background: var(--steel-emblem) center / 44% no-repeat, #303638; }
+  .sealed-cipher { position: absolute; inset: 0; display: grid; place-items: center; }
+  .sealed-cipher .battle-icon { inline-size: 21%; block-size: auto; color: #f8d38b; }
+  .cipher-mic { z-index: 3; background: #303937; border-color: #93a094; }
+  .card-back {
+    color: transparent;
+    background: var(--steel-emblem) center / 73% no-repeat, var(--steel-floor) center / 140px repeat;
+    border-color: #a4ada2;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 3px #1e2422;
+  }
+  .card-surface[data-card-tone="audio"], .collection-card.card-audio { --card-ink: #b7d9c7; --card-fill: #314d43; }
+  .card-surface[data-card-tone="image"], .collection-card.card-image { --card-ink: #f4d38b; --card-fill: #53452e; }
+  .card-surface[data-card-tone="cipher"], .collection-card.card-cipher { --card-ink: #dfbddc; --card-fill: #473846; }
+  :is(.image-box, .image-button, .collection-card, .detail-unit-art, .choice-panel, .discard-panel) { position: relative; }
+
+  /* Corner rivets keep their proportions as cards, dialogs and support slots resize. */
+  :is(.unit-card, .image-box, .image-button, .cipher-slots .occupied, .card, .view-option, .collection-card,
+      .detail-card-art, .detail-unit-art,
+      .battle-showcase:not(.battle-showcase-destroy), .showcase-sheet)::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border: 1px solid transparent;
+    border-image: var(--steel-frame) 25 / var(--steel-rim-width, 13px) stretch;
+    pointer-events: none;
+  }
+  .cipher-slots li.occupied { --steel-rim-width: clamp(7px, .9vw, 14px); }
+  :is(.collection-card, .detail-card-art)[data-card-tone="plugin"]::after {
+    filter: grayscale(1) sepia(.85) saturate(2) hue-rotate(322deg);
+  }
+  .unit-card:is([data-unit-status="DORMANT"], [data-unit-status="NOT_DEPLOYED"], [data-unit-concealed])::after { opacity: .55; }
+  :is(.card, .support-image-art, .cipher-slot-art) > .card-marks { z-index: 3; }
+  .target, .selected, .end-turn-ready { outline-color: var(--teal); }
+  .end-turn-ready { outline: 2px solid #fce09c; outline-offset: 2px; }
+  :is(.cipher-prompt, .cipher-wait-banner, .turn-notice) { background: #373527; border-color: #a69a6d; color: #f7e3ae; }
+  .challenge-map-scroll { background: #202927; border-color: var(--edge); }
+  .challenge-map-node[data-latest] { border-color: var(--teal); box-shadow: 0 0 0 3px #f3be5e44; }
+  .lottery-stage { background: radial-gradient(ellipse, #3b443e, #151a1b 78%); border-color: var(--edge); }
+  .lottery-stage[data-celebrate="true"] { background: radial-gradient(ellipse, #625032, #161a1b 78%); border-color: var(--gold); }
+  .lottery-seal { border-color: var(--gold); color: var(--gold); }
+  .online-match-dock[data-collapsed="true"] { background: transparent; box-shadow: none; }
+  @media (min-width: 800px) and (max-height: 650px) {
+    .image-zone-title { flex-direction: column; gap: 0; }
+  }
+}

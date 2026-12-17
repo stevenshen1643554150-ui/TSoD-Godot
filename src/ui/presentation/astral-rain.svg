@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 200">
+ <defs>
+  <linearGradient id="gold" x2="0" y2="1">
+   <stop stop-color="#fffadf"/><stop offset=".23" stop-color="#fbb449"/><stop offset=".39" stop-color="#8c4723"/>
+   <stop offset=".56" stop-color="#ffdc86"/><stop offset=".68" stop-color="#fffdec"/><stop offset="1" stop-color="#be722a"/>
+  </linearGradient>
+  <linearGradient id="glass" x2="0" y2="1">
+   <stop stop-color="#ed9d41"/><stop offset=".37" stop-color="#fff0b0"/><stop offset=".95" stop-color="#fbfcff"/>
+  </linearGradient>
+ </defs>
+ <path fill="url(#glass)" stroke="#ffedac" stroke-width="2" d="M24 50h22l-4 115-7 33-7-33z"/>
+ <path fill="#fffdf3" d="M25 51h10v143l-6-33z"/>
+ <path fill="#97603d" opacity=".62" d="M35 64l6 9-6 69z"/>
+ <path fill="#fff7cd" d="M35 64l-6 9 6 69z"/>
+ <path fill="url(#gold)" stroke="#ffe592" stroke-width="1.5" d="M35 2l7 10-4 6 2 28 12-1 16-10-6 15-17 7-10 15-10-15-17-7-6-15 16 10 12 1 2-28-4-6z"/>
+ <path fill="none" stroke="#ffe8b1" stroke-width="2" d="M30 22l10 4-10 4 10 4-10 4"/>
+ <path fill="#69342b" stroke="#fff3bd" d="M35 37l10 14-10 13-10-13z"/>
+ <path fill="#ffe384" d="M35 41l6 10-6 9-6-9z"/>
+ <path fill="#fff" d="M35 41v10h-6zM35 51h6l-6 9z"/>
+</svg>

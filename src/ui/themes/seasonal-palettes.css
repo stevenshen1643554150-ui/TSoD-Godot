@@ -1,0 +1,247 @@
+:root[data-ui-theme="winter-snow"] {
+  --theme-hall-art: url('../../../美术/界面/冬日雪季风/大厅场景.webp');
+  --theme-board-art: url('../../../美术/界面/冬日雪季风/战场质感.jpg');
+  --theme-field-art: url('../../../美术/界面/冬日雪季风/战场纹理.svg');
+  --theme-frame: url('../../../美术/界面/冬日雪季风/节日饰边.svg');
+  --theme-stamp: url('../../../美术/界面/冬日雪季风/角标.svg');
+  --theme-back-art: url('../../../美术/界面/冬日雪季风/牌背.svg');
+  --theme-ink: #284757;
+  --theme-ground: #d8e8f1;
+  --theme-raised: #f5fbfd;
+  --theme-soft: #e4eff5;
+  --theme-shade: #37576d;
+  --panel: #edf6fa;
+  --edge: #8eaebf;
+  --muted: #486174;
+  --gold: #694d34;
+  --teal: #285e7d;
+  --theme-radius: 9px;
+  --theme-heading: #254e66;
+  --theme-title: #234c65;
+  --theme-title-shadow: 0 1px #f9fdff;
+  --theme-hall-veil: linear-gradient(#edf7f326, transparent 60%);
+  --theme-cta: #386c89;
+  --theme-cta-hover: #457f9e;
+  --theme-cta-ink: #fff;
+  --theme-cta-edge: #366481;
+  --theme-away-field: #e8f2f78c;
+  --theme-mid-field: #f4fafb90;
+  --theme-home-field: #d0e5f0a6;
+  --theme-away: #7e535c;
+  --theme-home: #356d88;
+  --theme-warning: #8b4149;
+  --theme-warning-surface: #fae9e9;
+  --theme-warning-edge: #ba9295;
+  --theme-image-ink: #645079;
+  --theme-image-fill: #edeaf4;
+  --theme-cipher-ink: #335c80;
+  --theme-cipher-fill: #dcecf8;
+  --theme-overlay: #263e527d;
+  --theme-tile: 165px;
+  --button-hover-brightness: .92;
+  color-scheme: light;
+
+  .arena { box-shadow: inset 0 0 0 4px #faffffab, inset 0 0 0 6px #9bbdce6e, var(--theme-shadow); }
+  .lane-surfaces span { background: linear-gradient(90deg, #fafcff66, transparent 14% 86%, #fafcff66); }
+  .image-button, .card-preview > .preview-label { background: var(--theme-image-fill); }
+  .card-preview > .preview-label { padding-inline: 6px; }
+}
+
+:root[data-ui-theme="christmas"] {
+  --theme-hall-art: url('../../../美术/界面/圣诞主题/大厅背景.svg');
+  --theme-field-art: url('../../../美术/界面/圣诞主题/战场纹理.svg');
+  --theme-frame: url('../../../美术/界面/圣诞主题/节日饰边.svg');
+  --theme-stamp: url('../../../美术/界面/圣诞主题/角标.svg');
+  --theme-back-art: url('../../../美术/界面/圣诞主题/牌背.svg');
+  --theme-ink: #faf0d7;
+  --theme-ground: #213c32;
+  --theme-raised: #365647;
+  --theme-soft: #2b473d;
+  --theme-shade: #102219;
+  --panel: #253f35;
+  --edge: #72977b;
+  --muted: #d7dcc2;
+  --gold: #f4d38d;
+  --teal: #c4dca0;
+  --theme-radius: 8px;
+  --theme-heading: #f8db9e;
+  --theme-title: #fff1cd;
+  --theme-title-shadow: 0 2px 12px #14291e;
+  --theme-hall-veil: linear-gradient(#142b2124, transparent 60%);
+  --theme-cta: linear-gradient(120deg, #8c4747, #74343c);
+  --theme-cta-hover: #a15453;
+  --theme-cta-ink: #fff3dd;
+  --theme-cta-edge: #c48471;
+  --theme-away-field: #543638f0;
+  --theme-mid-field: #293f33fa;
+  --theme-home-field: #2f5041f5;
+  --theme-away: #ffb4a4;
+  --theme-home: #c4dca0;
+  --theme-warning: #ffc6b9;
+  --theme-warning-surface: #66383a;
+  --theme-warning-edge: #ac6b67;
+  --theme-image-ink: #f1d597;
+  --theme-image-fill: #5a4a34;
+  --theme-cipher-ink: #e8cebc;
+  --theme-cipher-fill: #55423e;
+  --theme-overlay: #14271dbf;
+  --theme-tile: 156px;
+  --button-hover-brightness: 1.17;
+  color-scheme: dark;
+
+  .menu-entry:not(.menu-primary) { background: linear-gradient(110deg, #3d5b45, #263d33 72%); }
+  .menu-primary { box-shadow: inset 0 0 0 2px #eab77966; }
+  .arena { box-shadow: inset 0 0 0 3px #d7a96a5c, inset 0 0 0 5px #1b3127, var(--theme-shadow); }
+  .lane-surfaces span { border-color: #a9b79461; }
+  .card-preview > .preview-label { border-block-end: 2px solid #b47e60; }
+}
+
+:root[data-ui-theme="halloween"] {
+  --theme-hall-art: url('../../../美术/界面/万圣主题/大厅背景.svg');
+  --theme-field-art: url('../../../美术/界面/万圣主题/战场纹理.svg');
+  --theme-frame: url('../../../美术/界面/万圣主题/节日饰边.svg');
+  --theme-stamp: url('../../../美术/界面/万圣主题/角标.svg');
+  --theme-back-art: url('../../../美术/界面/万圣主题/牌背.svg');
+  --theme-ink: #f5ebef;
+  --theme-ground: #2b2237;
+  --theme-raised: #46334c;
+  --theme-soft: #3f2f47;
+  --theme-shade: #170f21;
+  --panel: #382a43;
+  --edge: #86678e;
+  --muted: #e2cde0;
+  --gold: #f6c482;
+  --teal: #ffcb84;
+  --theme-radius: 5px;
+  --theme-heading: #ffce8c;
+  --theme-title: #fff0db;
+  --theme-title-shadow: 0 2px #201623, 0 4px 22px #262031;
+  --theme-hall-veil: linear-gradient(#241a291e, transparent 60%);
+  --theme-cta: linear-gradient(130deg, #efad5e, #ce7e43);
+  --theme-cta-hover: #f1b36e;
+  --theme-cta-ink: #291a25;
+  --theme-cta-edge: #eaaa66;
+  --theme-away-field: #543645ef;
+  --theme-mid-field: #392942f8;
+  --theme-home-field: #40314df3;
+  --theme-away: #ffae8a;
+  --theme-home: #ebbb96;
+  --theme-warning: #ffbeae;
+  --theme-warning-surface: #613744;
+  --theme-warning-edge: #a97677;
+  --theme-image-ink: #fbce92;
+  --theme-image-fill: #5e403a;
+  --theme-cipher-ink: #e4bbef;
+  --theme-cipher-fill: #47314f;
+  --theme-overlay: #1c1524bf;
+  --theme-tile: 176px;
+  --button-hover-brightness: 1.17;
+  color-scheme: dark;
+
+  .menu-entry:not(.menu-primary) { background: linear-gradient(120deg, #4b3550, #34263c 72%); }
+  .menu-primary { box-shadow: inset 0 -3px #8a482a81; }
+  .arena { background: radial-gradient(ellipse, #d48b5634, transparent 54%), var(--theme-field); }
+  .lane-surfaces span { border-color: #ad78914f; border-style: dashed; }
+  .cipher-slots li.occupied:not([data-cipher-visible]) { background: radial-gradient(circle, #633f4c, #47314f 62%); color: #ffcb84; }
+  .card-preview > .preview-label { border-block-end-color: #b58a76; }
+}
+
+:root[data-ui-theme="valentines"] {
+  --theme-hall-art: url('../../../美术/界面/情人节主题/大厅背景.svg');
+  --theme-field-art: url('../../../美术/界面/情人节主题/战场纹理.svg');
+  --theme-frame: url('../../../美术/界面/情人节主题/节日饰边.svg');
+  --theme-stamp: url('../../../美术/界面/情人节主题/角标.svg');
+  --theme-back-art: url('../../../美术/界面/情人节主题/牌背.svg');
+  --theme-ink: #4a3139;
+  --theme-ground: #ebd9ca;
+  --theme-raised: #fff4e7;
+  --theme-soft: #f2e0de;
+  --theme-shade: #70495a;
+  --panel: #f9ebdf;
+  --edge: #bd98a0;
+  --muted: #694b57;
+  --gold: #76443c;
+  --teal: #8a405c;
+  --theme-radius: 7px;
+  --theme-heading: #784257;
+  --theme-title: #693445;
+  --theme-title-shadow: 0 1px #fff7ef;
+  --theme-hall-veil: linear-gradient(#fbebdc13, transparent 60%);
+  --theme-cta: linear-gradient(120deg, #91445d, #75394f);
+  --theme-cta-hover: #a24f69;
+  --theme-cta-ink: #fff3e5;
+  --theme-cta-edge: #ad7482;
+  --theme-away-field: #f1dcd9f1;
+  --theme-mid-field: #fbeddd;
+  --theme-home-field: #eadfd6f0;
+  --theme-away: #874354;
+  --theme-home: #5a6654;
+  --theme-warning: #963949;
+  --theme-warning-surface: #f7e2de;
+  --theme-warning-edge: #d29a9c;
+  --theme-image-ink: #8b4b45;
+  --theme-image-fill: #f6dfd0;
+  --theme-cipher-ink: #774868;
+  --theme-cipher-fill: #eedbe7;
+  --theme-overlay: #492c3a79;
+  --theme-tile: 188px;
+  --button-hover-brightness: .92;
+  color-scheme: light;
+
+  .lobby-hero h1 { font-family: Georgia, "Songti SC", SimSun, serif; letter-spacing: .15em; }
+  .lobby-hero p { font-family: Georgia, serif; }
+  .menu-entry { box-shadow: inset 0 0 0 2px #fff6eb; }
+  .menu-primary { box-shadow: inset 0 0 0 2px #b7768c; }
+  .arena { box-shadow: inset 0 0 0 4px #fdf0e4, inset 0 0 0 5px #cea8a95e, var(--theme-shadow); }
+  .lane-surfaces span { border-color: #b488956d; border-style: dashed; }
+  .card-preview > .preview-label { border-block-end-color: #b57b90; background: var(--card-fill); padding-inline: 6px; }
+}
+
+:root[data-ui-theme="rainy-courtyard"] {
+  --theme-hall-art: url('../../../美术/界面/梅雨庭院/大厅场景.webp');
+  --theme-board-art: url('../../../美术/界面/梅雨庭院/战场质感.jpg');
+  --theme-field-art: url('../../../美术/界面/梅雨庭院/战场纹理.svg');
+  --theme-frame: url('../../../美术/界面/梅雨庭院/卡框.svg');
+  --theme-back-art: url('../../../美术/界面/梅雨庭院/牌背.svg');
+  --theme-ink: #273f38;
+  --theme-ground: #d2dfd3;
+  --theme-raised: #f2f6eb;
+  --theme-soft: #e3ece1;
+  --theme-shade: #44675c;
+  --panel: #edf2e7;
+  --edge: #8da99e;
+  --muted: #455e55;
+  --gold: #665645;
+  --teal: #325d52;
+  --theme-radius: 6px;
+  --theme-heading: #31564a;
+  --theme-title: #244638;
+  --theme-title-shadow: 0 1px #eff6e7;
+  --theme-hall-veil: linear-gradient(#edf4e31c, transparent 60%);
+  --theme-cta: #366456;
+  --theme-cta-hover: #46776a;
+  --theme-cta-ink: #f2faec;
+  --theme-cta-edge: #3b6a5e;
+  --theme-away-field: #e3e9d9a8;
+  --theme-mid-field: #eff2e5a8;
+  --theme-home-field: #cee3d8ad;
+  --theme-away: #765b4c;
+  --theme-home: #37695b;
+  --theme-warning: #85483e;
+  --theme-warning-surface: #f2e7db;
+  --theme-warning-edge: #b69889;
+  --theme-image-ink: #6f5839;
+  --theme-image-fill: #ece7d0;
+  --theme-cipher-ink: #426070;
+  --theme-cipher-fill: #dfecef;
+  --theme-overlay: #27433d7d;
+  --theme-tile: 175px;
+  --button-hover-brightness: .92;
+  color-scheme: light;
+
+  .lobby-hero h1 { font-family: LiSu, "隶书", "隸書", HanWangLiSuMedium, STLiti, "Noto Serif CJK SC", serif; font-weight: 400; letter-spacing: .17em; }
+  .menu-entry:not(.menu-primary) { background: linear-gradient(110deg, #f0f5e9, #e0eade); }
+  .arena { box-shadow: inset 0 0 0 3px #688e7b47, inset 0 0 0 4px #f0f5e7b4, var(--theme-shadow); }
+  .lane-surfaces span { background: linear-gradient(90deg, #3658480d, transparent 12% 88%, #3658480d); }
+  .card-preview > .preview-label { background: var(--card-fill); padding-inline: 6px; }
+}

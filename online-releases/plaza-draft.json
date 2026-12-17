@@ -1,0 +1,131 @@
+{
+  "layout": {
+    "walkers": 11,
+    "gameHallWalkers": 9,
+    "tables": [
+      {
+        "id": 1,
+        "x": 0.35,
+        "y": 0.29985190668092976
+      },
+      {
+        "id": 2,
+        "x": 0.275,
+        "y": 0.53079201435678
+      },
+      {
+        "id": 3,
+        "x": 0.35,
+        "y": 0.7617321220326303,
+        "ai": true
+      },
+      {
+        "id": 4,
+        "x": 0.5,
+        "y": 0.29985190668092976,
+        "mode": "arena"
+      },
+      {
+        "id": 5,
+        "x": 0.425,
+        "y": 0.53079201435678,
+        "mode": "arena"
+      },
+      {
+        "id": 6,
+        "x": 0.5,
+        "y": 0.7617321220326303,
+        "ai": true,
+        "team": true,
+        "mode": "classic"
+      },
+      {
+        "id": 7,
+        "x": 0.65,
+        "y": 0.29985190668092976,
+        "mode": "activity"
+      },
+      {
+        "id": 8,
+        "x": 0.575,
+        "y": 0.53079201435678,
+        "mode": "activity"
+      },
+      {
+        "id": 9,
+        "x": 0.65,
+        "y": 0.7617321220326303,
+        "ai": true
+      },
+      {
+        "id": 10,
+        "x": 0.725,
+        "y": 0.53079201435678
+      },
+      {
+        "id": 11,
+        "x": 0.345,
+        "y": 0.7617321220326303,
+        "game": "four-symbols"
+      },
+      {
+        "id": 12,
+        "x": 0.655,
+        "y": 0.7617321220326303,
+        "game": "bluff-cards"
+      },
+      {
+        "id": 13,
+        "x": 0.5,
+        "y": 0.2844558995025397,
+        "game": "round-table"
+      }
+    ],
+    "entrances": {
+      "casual": {
+        "x": 0.15999999999999998,
+        "y": 0.11509982054024948
+      },
+      "ranked": {
+        "x": 0.38,
+        "y": 0.11509982054024948
+      },
+      "arena": {
+        "x": 0.62,
+        "y": 0.11509982054024948
+      },
+      "activity": {
+        "x": 0.8400000000000001,
+        "y": 0.11509982054024948
+      }
+    },
+    "dwell": {
+      "min": 30,
+      "max": 120
+    },
+    "queueOrder": [
+      "example-fortress",
+      "example-shared-fate",
+      "example-explosion-magic",
+      "example-healing-blessing",
+      "example-dazzled",
+      "3c895df2-a79a-4c76-a532-2b581b7fff36",
+      "example-empire-end",
+      "d8ae381e-7c99-4d04-99cf-bb2abafe9db9",
+      "example-top-secret",
+      "example-eternal-promise",
+      "example-lucky-star",
+      "example-literary-legend",
+      "example-sidestep-shot",
+      "example-deep-sea-terror",
+      "example-demon-king",
+      "example-strength-in-unity",
+      "a2a3aea2-ef03-47d4-8f1d-ecd02c1989fe",
+      "example-illusion",
+      "example-malignant-healing",
+      "example-eye-of-authority",
+      "example-debt-king",
+      "example-after-disaster"
+    ]
+  }
+}

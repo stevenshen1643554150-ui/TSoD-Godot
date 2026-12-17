@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#ecf1f4"/><stop offset=".46" stop-color="#8f9eab"/><stop offset="1" stop-color="#495565"/></linearGradient>
+    <g id="links" fill="none">
+      <path d="M-24 0h148" stroke="#101722" stroke-width="10" opacity=".74"/>
+      <g stroke="#202832" stroke-width="5">
+        <rect x="-18" y="-4" width="15" height="8" rx="4"/><rect x="1" y="-4" width="15" height="8" rx="4"/><rect x="20" y="-4" width="15" height="8" rx="4"/>
+        <rect x="39" y="-4" width="15" height="8" rx="4"/><rect x="58" y="-4" width="15" height="8" rx="4"/><rect x="77" y="-4" width="15" height="8" rx="4"/>
+        <rect x="96" y="-4" width="15" height="8" rx="4"/><rect x="115" y="-4" width="15" height="8" rx="4"/>
+      </g>
+      <path d="M-6 0h11m8 0h11m8 0h11m8 0h11m8 0h11m8 0h11m8 0h11" stroke="url(#steel)" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M-14-4h7a4 4 0 0 1 0 8h-7a4 4 0 0 1 0-8m19 0h7a4 4 0 0 1 0 8H5a4 4 0 0 1 0-8m19 0h7a4 4 0 0 1 0 8h-7a4 4 0 0 1 0-8m19 0h7a4 4 0 0 1 0 8h-7a4 4 0 0 1 0-8m19 0h7a4 4 0 0 1 0 8h-7a4 4 0 0 1 0-8m19 0h7a4 4 0 0 1 0 8h-7a4 4 0 0 1 0-8m19 0h7a4 4 0 0 1 0 8h-7a4 4 0 0 1 0-8" stroke="url(#steel)" stroke-width="2.2"/>
+    </g>
+  </defs>
+  <use href="#links" transform="translate(11 20) rotate(34)"/>
+  <use href="#links" transform="translate(8 79) rotate(-31)"/>
+  <path d="M44 51v-4a6 6 0 0 1 12 0v4" stroke="#d9e0e8" fill="none" stroke-width="3"/>
+  <rect x="42" y="50" width="16" height="12" rx="2" fill="#465768" stroke="#d9e0e8" stroke-width="1.5"/>
+  <path d="M50 54v3" stroke="#e7ecf3" stroke-width="1.5"/>
+</svg>

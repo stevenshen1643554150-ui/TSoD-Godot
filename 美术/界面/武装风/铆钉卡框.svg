@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#cdd3c7"/><stop offset=".2" stop-color="#747e7c"/><stop offset=".49" stop-color="#a4aeaa"/><stop offset=".76" stop-color="#48504f"/><stop offset="1" stop-color="#697471"/></linearGradient><g id="bolt"><circle r="4.2" fill="#191f1f" stroke="#c6cec4" stroke-width=".8"/><path d="m-1.8 1.8 3.6-3.6" stroke="#a2aca2" stroke-width="1.3"/></g></defs>
+  <path d="M12 1h72l11 11v72L84 95H12L1 84V12Zm4 12-3 3v64l3 3h64l3-3V16l-3-3Z" fill="url(#metal)" fill-rule="evenodd" stroke="#171c1d" stroke-width="1.2"/>
+  <path d="M13 3h70l10 10v70L83 93H13L3 83V13Z" fill="none" stroke="#e1e6d9" stroke-opacity=".5"/>
+  <path d="M18 11h60m9 7v60M18 85h60M9 18v60" stroke="#2c3334" stroke-opacity=".75"/>
+  <use href="#bolt" x="8.5" y="8.5"/><use href="#bolt" x="87.5" y="8.5"/><use href="#bolt" x="8.5" y="87.5"/><use href="#bolt" x="87.5" y="87.5"/>
+  <path d="M15 4h9m48 0h9m-66 88h9m48 0h9" stroke="#e2b86e" stroke-width="2"/>
+</svg>

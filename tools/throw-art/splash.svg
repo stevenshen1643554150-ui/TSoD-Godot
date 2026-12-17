@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="milk" cx=".38" cy=".26" r=".72">
+      <stop stop-color="#fffbf1" stop-opacity=".9"/>
+      <stop offset=".68" stop-color="#fbf3d9" stop-opacity=".63"/>
+      <stop offset="1" stop-color="#e8ddb2" stop-opacity=".37"/>
+    </radialGradient>
+  </defs>
+  <path d="M37 33C43 29 39 5 46 4S47 36 56 33Q59 32 68 16C72 7 78 14 74 21L68 38Q64 46 91 39C102 36 101 47 93 47L79 51Q68 54 87 78C93 86 82 92 77 83Q58 60 58 89C57 104 48 101 48 92Q46 66 34 78C23 90 18 82 26 72Q33 62 12 77C1 85 1 74 8 69L25 57C30 52 16 53 6 46S4 34 12 38Q34 48 22 30C13 15 24 11 29 23Q35 35 37 33Z" fill="url(#milk)" stroke="#fffae5" stroke-opacity=".62" stroke-width="1.2"/>
+  <g fill="#fffaec" opacity=".8"><circle cx="19" cy="12" r="3"/><circle cx="84" cy="22" r="2"/><ellipse cx="92" cy="62" rx="4" ry="2"/><circle cx="39" cy="89" r="2.2"/></g>
+  <path d="M24 49Q37 42 39 36M64 60Q61 65 54 68" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

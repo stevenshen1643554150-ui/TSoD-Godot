@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810">
+<defs>
+<linearGradient id="mist" x2="0" y2="1"><stop stop-color="#a6b8ab"/><stop offset=".5" stop-color="#dce3d8"/><stop offset="1" stop-color="#c2d4c8"/></linearGradient>
+<pattern id="rain" width="94" height="79" patternUnits="userSpaceOnUse"><path d="m9 33 7-20m46 57 8-22m19-33 4-12m-58 54 5-12" stroke="#f1f7eb" stroke-width="1.3" opacity=".52" stroke-linecap="round"/></pattern>
+<pattern id="eaves" width="32" height="14" patternUnits="userSpaceOnUse"><path d="M0 12q16-20 32 0M0 14h32" fill="none" stroke="#829892" stroke-width="1.2"/></pattern>
+<g id="bamboo"><path d="M0 168Q1 72 28 0M32 169Q28 99 57 45m-129 139q27-91 51-137m1 140q-2-64-28-96" fill="none" stroke="#315b4e" stroke-width="3" stroke-linecap="round"/><path d="M21 21q-20-6-29-23 23 4 29 23Zm-4 14q16-15 35-17-10 18-35 17Zm-8 41q-22-1-31-13 21-2 31 13Zm30 25q17-20 40-17-10 15-40 17Zm-72 19q-20-2-33-17 23 1 33 17Zm10-26q9-19 29-18-6 18-29 18Z" fill="#578173"/></g>
+<g id="ripple"><ellipse rx="40" ry="7"/><ellipse rx="27" ry="5"/><ellipse rx="13" ry="2"/></g>
+</defs><rect width="1440" height="810" fill="url(#mist)"/>
+<path d="M0 415q120-104 268-68l80 84q160 47 342 24 240-108 488-95 143 9 262 75v375H0Z" fill="#9eb6aa" opacity=".49"/>
+<path d="M0 500q162-23 268 10 153 61 342 19 218-51 425-18 224 55 405 13v286H0Z" fill="#afc5b8"/>
+<path d="M0 619q274-66 466-22 161 31 322-8 235-54 652 24" fill="none" stroke="#dbe8db" stroke-width="2"/>
+<g fill="none" stroke="#78998d" opacity=".64"><use href="#ripple" x="107" y="650"/><use href="#ripple" x="327" y="705"/><use href="#ripple" x="1240" y="672"/><use href="#ripple" x="1355" y="597"/><use href="#ripple" x="1109" y="751"/></g>
+<path d="M0 20h1440v40q-70 21-134 23H134Q70 80 0 60Z" fill="#4c6d68"/><path d="M0 37h1440v35H0Z" fill="url(#eaves)"/><path d="M0 68q75 31 208 28h1024q133 3 208-28" fill="none" stroke="#718e85" stroke-width="2"/>
+<path d="M0 107q176 22 171 102-24 37-54 50l2 162-7 62H0Zm1440 0q-176 22-171 102 24 37 54 50l-2 162 7 62h112Z" fill="#618175" opacity=".52"/>
+<use href="#bamboo" transform="translate(123 499) rotate(-12) scale(1.18)"/><use href="#bamboo" transform="translate(1323 469) scale(-1.16 1.26)"/><use href="#bamboo" transform="translate(222 570) scale(.62)" opacity=".64"/>
+<rect width="1440" height="810" fill="url(#rain)"/>
+</svg>

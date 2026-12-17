@@ -1,0 +1,53 @@
+/* Keep scenic art local to the front door and its settings preview. */
+:root[data-ui-theme="halloween"] {
+  --hall-scene: url('../../../美术/界面/万圣主题/大厅场景.webp');
+  --hall-focus: 12% 54%;
+}
+:root[data-ui-theme="christmas"] {
+  --hall-scene: url('../../../美术/界面/圣诞主题/大厅场景.webp');
+  --hall-focus: 16% 46%;
+}
+:root[data-ui-theme="valentines"] {
+  --hall-scene: url('../../../美术/界面/情人节主题/大厅场景.webp');
+  --hall-focus: 64% 25%;
+}
+:root[data-ui-theme="cute"] { --hall-scene:var(--cute-stripes); }
+:root[data-ui-theme="armored"] {
+  --hall-scene: url('../../../美术/界面/武装风/晨光机库.webp');
+  --hall-focus: 55% 40%;
+}
+:root[data-ui-theme="paper"] {
+  --hall-scene: url('../../../美术/界面/简约风/大厅场景.webp');
+  --hall-focus: 50% 36%;
+}
+:root[data-ui-theme="pixel"] {
+  --hall-scene: url('../../../美术/界面/像素风/大厅场景.webp');
+  --hall-focus: 36% 96%;
+}
+:root[data-ui-theme="sci-fi"] { --hall-scene: var(--space-orbit); --hall-focus: 57% 35%; }
+:root[data-ui-theme="chinese-classical"] { --hall-focus: 58% 30%; }
+:root[data-ui-theme="european-classical"] { --hall-focus: 52% 25%; }
+:root[data-ui-theme="dark-magic"] { --hall-focus: 54% 26%; }
+:root[data-ui-theme="winter-snow"] { --hall-focus: 62% 33%; }
+:root[data-ui-theme="summer-beach"] { --hall-focus: 60% 44%; }
+:root[data-ui-theme="rainy-courtyard"] { --hall-focus: 42% 34%; }
+:root[data-ui-theme="modern-city"] { --hall-focus: 63% 39%; }
+:root[data-ui-theme="cyberpunk"] { --hall-focus: 54% 38%; }
+
+:root[data-ui-theme] .lobby.lobby-home[data-lobby-screen],
+:root[data-ui-theme] main.startup-screen,
+:root[data-ui-theme] .appearance-settings .appearance-preview[data-theme-preview] {
+  background: var(--hall-scene, var(--theme-hall-art)) var(--hall-focus, center) / cover no-repeat var(--bar-base);
+}
+:root[data-ui-theme="paper"] .lobby-home .lobby-hero { text-shadow: 0 1px 2px #fff, 0 0 9px #fff; }
+
+
+:root[data-ui-theme="cute"] :is(.lobby.lobby-home[data-lobby-screen], main.startup-screen, .appearance-settings .appearance-preview[data-theme-preview]) {
+  background:var(--cute-stripes) repeat #f9d5e2;
+}
+@media (min-aspect-ratio: 19/10) {
+  :root[data-ui-theme="sci-fi"] .lobby-home { --hall-focus:57% 91%; }
+}
+@media (max-aspect-ratio: 1/1) {
+  :root[data-ui-theme="sci-fi"] .lobby-home { --hall-focus:29% 35%; }
+}

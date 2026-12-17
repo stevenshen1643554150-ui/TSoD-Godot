@@ -1,0 +1,62 @@
+.replacement-glow { position: absolute; translate: -50% -50%; pointer-events: none; isolation: isolate; }
+.replacement-glow-card {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  overflow: hidden; border-radius: 8px; color: #dec8ec; z-index: 0;
+}
+/* The opaque rim has a known footprint. Cast from it without filtering
+   the full transparent card surface while both faces cross-fade. */
+.replacement-glow .replacement-art-face {
+  filter: none;
+  border-radius: var(--notch);
+  box-shadow: 0 4px 5px -1px #060e1a66;
+}
+.replacement-glow[data-player] .replacement-glow-card { background: #192035; }
+.replacement-glow[data-player] .player-skin-avatar { width: 100%; height: 100%; }
+.replacement-glow-old { animation: glow-replace-old var(--glow-time) step-end both; }
+.replacement-glow-new { animation: glow-replace-new var(--glow-time) step-end both; }
+.replacement-glow:not([data-player]) .replacement-glow-new {
+  animation: glow-replace-unit-reveal var(--glow-reveal-time) linear var(--glow-reveal-at) both;
+}
+.replacement-glow[data-live-handoff] .replacement-glow-new {
+  animation: glow-replace-unit-handoff var(--glow-time) linear both;
+}
+.replacement-glow-light {
+  position: absolute; left: 50%; top: 50%; width: var(--glow-size); aspect-ratio: 1; translate: -50% -50%;
+  z-index: 2;
+  /* The opaque core covers the whole card during the handoff. Feather
+     inside the radius so the halo needs no clipped blur surface. */
+  background: radial-gradient(circle closest-side,
+    #fffbea 0%, #fff8cc 63%, #ffe79d 74%, #ffce68df 82%, #ffb64d65 89%, #ffad2a19 95%, #ffad2a00 100%);
+  animation: glow-replace-cover var(--glow-time) both;
+}
+@keyframes glow-replace-old { 0% { visibility: visible; } 48%, 100% { visibility: hidden; } }
+@keyframes glow-replace-new { 0% { visibility: hidden; } 48%, 100% { visibility: visible; } }
+@keyframes glow-replace-unit-reveal { from { opacity: 0; } to { opacity: 1; } }
+@keyframes glow-replace-unit-handoff {
+  0%, 60% { opacity: 0; }
+  84%, 88% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+/* Keep the projected frame and owner rim on the table throughout entry. */
+.slot[data-glow-swap="in-place"] .unit-card > .table-piece {
+  animation: glow-entry-light var(--glow-swap-time) linear both;
+}
+@keyframes glow-entry-light {
+  0%, 36% { filter: brightness(.72) saturate(.58); }
+  60%, 100% { filter: brightness(1) saturate(1); }
+}
+.slot[data-glow-swap="cover"] { opacity: 0; }
+.slot[data-glow-swap="reveal"] { animation: glow-live-slot-reveal var(--glow-swap-time) linear both; }
+@keyframes glow-live-slot-reveal {
+  0%, 88% { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+@keyframes glow-replace-cover {
+  0% { opacity: 0; scale: .58; }
+  18% { opacity: .53; scale: .87; }
+  36% { opacity: 1; scale: 1; }
+  60% { opacity: 1; scale: 1; animation-timing-function: cubic-bezier(.58,.04,.68,1); }
+  85% { opacity: .93; scale: .37; }
+  100% { opacity: 0; scale: .01; }
+}
+@media (prefers-reduced-motion: reduce) { .replacement-glow[data-player] { display: none; } }

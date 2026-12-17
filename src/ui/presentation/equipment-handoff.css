@@ -1,0 +1,127 @@
+.equipment-handoff, .handoff-travel {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.handoff-travel { animation: handoff-travel var(--handoff-time) both; }
+.handoff-metal {
+  position: absolute;
+  width: var(--gear-size);
+  height: var(--gear-size);
+  left: calc(var(--gear-size) * -.5);
+  top: calc(var(--gear-size) * -.16);
+  transform-origin: 50% 16%;
+  animation: handoff-inertia var(--handoff-time) both;
+  filter: drop-shadow(0 5px 5px #030817d9) drop-shadow(0 0 5px #b6d8ff80);
+}
+.handoff-metal i { position: absolute; display: block; }
+.handoff-sword {
+  top: calc(var(--gear-size) * -.8);
+  transform-origin: 50% 80%;
+  animation-name: handoff-sword-inertia;
+}
+.handoff-sword-art {
+  position: absolute;
+  inset: 0;
+  transform: rotate(180deg);
+}
+.handoff-blade {
+  inset: 30% 36% 0;
+  clip-path: polygon(3% 0, 97% 0, 86% 13%, 70% 76%, 50% 100%, 30% 76%, 14% 13%);
+  background:
+    linear-gradient(147deg,#fff0 24%,#f6fcffe6 33%,#fff0 44%,#a7d6fd74 73%,#fff0 86%),
+    linear-gradient(90deg,#d9efff,#52718f 17%,#b1d1e4 46%,#f4fcff 50%,#44617f 53%,#82abc9 82%,#e0f6ff);
+}
+.handoff-grip {
+  inset: 8% 45% 68%;
+  border: 1px solid #b68b55;
+  border-radius: 20%;
+  background: linear-gradient(90deg,#130e1a,transparent 35%,#110f20b0),
+    repeating-linear-gradient(157deg,#5a3342 0 3px,#261c2d 3px 5px,#9c7564 5px 6px);
+}
+.handoff-guard {
+  inset: 25% 24% 61%;
+  clip-path: polygon(0 0,19% 34%,38% 38%,50% 14%,62% 38%,81% 34%,100% 0,93% 66%,73% 80%,50% 100%,27% 80%,7% 66%);
+  background: linear-gradient(165deg,#733d23,#fff2ba 25%,#ac7541 40%,#503023 58%,#e6bb78 76%,#5f341f);
+}
+.handoff-pommel {
+  inset: 0 43% 87%;
+  clip-path: polygon(50% 0,99% 37%,77% 87%,50% 100%,23% 87%,1% 37%);
+  background: radial-gradient(ellipse at 42% 33%,#efffff,#5ea6d9 24%,#233756 42%,#c0975b 49%,#fff1c1 59%,#75401e 83%);
+}
+.handoff-shield {
+  --shield-shape: polygon(50% 0,92% 9%,97% 17%,92% 53%,81% 71%,67% 86%,50% 100%,33% 86%,19% 71%,8% 53%,3% 17%,8% 9%);
+}
+.handoff-shield-face {
+  inset: 8% 13% 2%;
+  clip-path: var(--shield-shape);
+  background: linear-gradient(125deg,#d9edfb,#496988 19%,#b5d5e7 30%,#324b69 51%,#e8fbff 76%,#466584 95%);
+}
+.handoff-shield-border {
+  inset: 13% 18% 9%;
+  clip-path: var(--shield-shape);
+  background: linear-gradient(147deg,transparent 30%,#cbf3ff66 46%,transparent 55%),
+    conic-gradient(from 180deg,#22375c,#486a89,#7da7bb,#305371,#132748,#6f9ab6,#22375c);
+}
+.handoff-shield-boss {
+  inset: 35% 36% 37%;
+  border-radius: 48%;
+  box-shadow: 0 2px 6px #050e23;
+  background: radial-gradient(circle at 37% 30%,#faffff,#97c2d1 18%,#284362 47%,#142a44 56%,#b9dbe9 62%,#435b74 73%);
+}
+.handoff-rivet {
+  width: 5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 28%,#fff,#a9bfd1 27%,#344b6b 67%,#112237);
+}
+.handoff-rivet:nth-of-type(4) { left: 20%; top: 20%; }
+.handoff-rivet:nth-of-type(5) { right: 20%; top: 20%; }
+.handoff-rivet:nth-of-type(6) { left: 26%; top: 61%; }
+.handoff-rivet:nth-of-type(7) { right: 26%; top: 61%; }
+.handoff-ring {
+  --ring-color: #ffe6aa;
+  position: absolute;
+  width: calc(var(--gear-size) * .68);
+  aspect-ratio: 1;
+  border: 1px solid var(--ring-color);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--ring-color), inset 0 0 7px var(--ring-color);
+  animation: handoff-ring var(--handoff-time) ease-out both;
+}
+[data-effect="shield-handoff"] .handoff-ring { --ring-color: #a7dfff; }
+
+@keyframes handoff-travel {
+  0% { opacity: 0; transform: translate(var(--travel-x),var(--travel-y)) scale(.18); animation-timing-function: cubic-bezier(.52,.05,.55,.72); }
+  23% { opacity: 1; transform: translate(calc(var(--travel-x) * .76),calc(var(--travel-y) * .76 - 14px)) scale(.65); animation-timing-function: cubic-bezier(.34,.03,.43,1); }
+  68% { opacity: 1; transform: translate(var(--overshoot),-5px) scale(1.05); animation-timing-function: ease-out; }
+  82% { opacity: 1; transform: translate(0,0) scale(1); }
+  100% { opacity: 0; transform: translate(0,0) scale(.93); }
+}
+@keyframes handoff-inertia {
+  0% { transform: rotate(calc(var(--tilt) * -.45)); animation-timing-function: ease-out; }
+  34% { transform: rotate(var(--tilt)); animation-timing-function: ease-in-out; }
+  69% { transform: rotate(calc(var(--tilt) * -.51)); animation-timing-function: ease-in-out; }
+  84% { transform: rotate(calc(var(--tilt) * .18)); }
+  96%, 100% { transform: rotate(0deg); }
+}
+@keyframes handoff-sword-inertia {
+  0%, 12% { transform: rotate(0deg); }
+  37% { transform: rotate(calc(var(--tilt) * -1)); animation-timing-function: ease-in-out; }
+  71% { transform: rotate(calc(var(--tilt) * .46)); animation-timing-function: ease-in-out; }
+  86% { transform: rotate(calc(var(--tilt) * -.11)); animation-timing-function: ease-out; }
+  98%, 100% { transform: rotate(0deg); }
+}
+@keyframes handoff-ring {
+  0%, 62% { opacity: 0; transform: translate(-50%,-50%) scale(.48); }
+  72% { opacity: .56; }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(1.28); }
+}
+@keyframes handoff-still { 0%, 100% { opacity: 0; } 20%, 76% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .handoff-travel { animation-name: handoff-still; }
+  .handoff-metal, .handoff-ring { animation: none; }
+  .handoff-ring { display: none; }
+}

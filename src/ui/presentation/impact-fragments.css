@@ -1,0 +1,27 @@
+.impact-fragments { position:absolute; left:0; top:0; pointer-events:none; }
+.impact-fragments i {
+  position:absolute; width:1em; height:1.55em; border-radius:60% 40% 60% 50%;
+  background:radial-gradient(ellipse at 29% 21%,white,var(--ink) 35%,color-mix(in srgb,var(--ink),#301a42 42%));
+  animation:fragment-flight var(--life) linear var(--start) both;
+}
+.impact-fragments:is([data-material=throw-beer],[data-material=throw-egg]) i:nth-child(odd),
+.impact-fragments[data-material=throw-dirt-bomb] i {
+  border-radius:0; clip-path:polygon(5% 0,100% 24%,52% 100%,0 66%);
+}
+.impact-fragments[data-material=throw-hammer] i,
+.impact-fragments[data-material=fang-bite] i {
+  width:.45em; height:2.6em; border-radius:100% 0; box-shadow:0 0 .6em var(--ink);
+}
+.impact-fragments[data-material=throw-slipper] i,
+.impact-fragments[data-material=drift-heart] i {
+  height:1.6em; width:1.6em; clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%);
+}
+.impact-fragments[data-material=drift-soul] i { border-radius:100% 0; box-shadow:0 0 1em var(--ink); }
+@keyframes fragment-flight {
+  0% { opacity:0; transform:scale(.3) }
+  9% { opacity:1 }
+  32% { transform:translate(calc(.61 * var(--x)),calc(.61 * var(--y) + .1 * var(--fall))) rotate(calc(.42 * var(--spin))) }
+  66% { opacity:.9; transform:translate(calc(.89 * var(--x)),calc(.89 * var(--y) + .43 * var(--fall))) rotate(calc(.74 * var(--spin))) scale(.82) }
+  100% { opacity:0; transform:translate(var(--x),calc(var(--y) + var(--fall))) rotate(var(--spin)) scale(.15) }
+}
+@media (prefers-reduced-motion:reduce) { .impact-fragments {display:none} }

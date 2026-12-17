@@ -1,0 +1,257 @@
+:root[data-ui-theme="sci-fi"] {
+  --space-armor: url('../../../../美术/界面/次元召唤科幻风/随从装甲框.svg');
+  --space-projector: url('../../../../美术/界面/次元召唤科幻风/影像投影框.svg');
+  --space-socket: url('../../../../美术/界面/次元召唤科幻风/密文锁槽.svg');
+  --space-console: url('../../../../美术/界面/次元召唤科幻风/通用控制台框.svg');
+  --plugin-card-edge: #a9495a;
+  --overlay-frame-image: var(--space-console);
+  --overlay-frame-slice: 30;
+  --overlay-frame-width: 9px;
+
+  /* Nine-sliced rims keep the corner artwork sharp at any component size. */
+  :is(.unit-card, .image-box, .image-button, .cipher-slots li, .card, .view-option, .collection-card,
+      .detail-card-art, .detail-unit-art,
+      .battle-showcase:not(.battle-showcase-destroy), .showcase-sheet)::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    z-index: 2;
+    inset: var(--frame-inset, 0px);
+    border: 1px solid transparent;
+    border-image: var(--frame-art, var(--space-console)) 30 / var(--frame-size, 15px) stretch;
+    opacity: var(--frame-opacity, .88);
+  }
+  :is(.image-box, .image-button, .collection-card, .choice-panel, .discard-panel) { position: relative; }
+
+  .unit-card {
+    --frame-art: var(--space-armor);
+    --frame-size: clamp(10px, 1.3vw, 23px);
+    --frame-inset: -1px;
+    padding: clamp(2px, .3vw, 5px);
+    gap: 2px;
+    background: linear-gradient(148deg, #203f55, #0a1525 54%, #152c42);
+    box-shadow: inset 0 0 0 2px #081525, 0 3px 10px #020811aa;
+  }
+  .enemy-row .unit-card::after { filter: hue-rotate(136deg) saturate(.68); }
+  .unit-card[data-unit-status="DORMANT"]::after { opacity: .56; filter: hue-rotate(78deg) saturate(.65); }
+  .unit-card[data-unit-status="NOT_DEPLOYED"]::after { opacity: .48; filter: saturate(.3); }
+  .unit-card.selected::after, .unit-card.target::after { opacity: 1; }
+  .unit-card:has(.slot-hit:hover)::after { filter: brightness(1.22); }
+  .unit-card .portrait { border-radius: 2px 6px; }
+  .unit-card.concealed-unit {
+    background: repeating-linear-gradient(132deg, #14223578 0 1px, transparent 1px 9px),
+      radial-gradient(circle, #45344c, #172136 59%, #11192b);
+  }
+  .unit-card.concealed-unit .concealed-unit-icon { color: #d9b8df; filter: drop-shadow(0 0 8px #b17ec468); }
+  .unit-sidebar {
+    background: linear-gradient(90deg, var(--seat-card) 0 34%, transparent 34%) left top / 100% 2px no-repeat,
+      linear-gradient(155deg, #132940, #091626 58%);
+  }
+  .stats { gap: 2px; border-radius: 2px; background: #071322; color: #f6fafb; }
+  .unit-card:has(.slot-hit) > .stats { pointer-events: none; }
+  .unit-card > .stats { z-index: 3; }
+  .stats > span {
+    min-inline-size: 0;
+    block-size: 100%;
+    background: linear-gradient(135deg, #1b344a 7px, #101d31 7px, #13283b);
+    border-block-start: 1px solid #6085a1;
+  }
+  .stats > span + span { border-inline-start: 0; background: linear-gradient(135deg, #3f2c43 7px, #171e34 7px, #272539); }
+  .stats .battle-icon { inline-size: clamp(10px, 1.1vw, 17px); block-size: auto; color: #95edff; }
+  .stats > span + span .battle-icon { color: #ff9fae; }
+
+  .image-zone-title { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+  .image-zone-title .battle-icon { color: #a9edff; }
+  :is(.image-box, .image-button) {
+    --frame-art: var(--space-projector);
+    --frame-size: clamp(12px, 1.35vw, 22px);
+    border-color: #416581;
+    background: linear-gradient(90deg, #1d4161, #091a30 11% 89%, #1d4161);
+    box-shadow: inset 0 0 9px #3b89bb4d, 0 4px 12px #030a15a8;
+  }
+  .image-button.selected, .image-button:hover { border-color: #81e3f7; }
+  .image-button:is(:hover, .selected)::after { filter: brightness(1.2); }
+  .image-zone :is(.durability, .support-image-name) { text-shadow: 0 1px 2px #030914; }
+  .support-image-name { z-index: 3; }
+  .durability { z-index: 3; border-inline-start: 2px solid #78b9f5; background: #091829; }
+
+  .cipher-slots li {
+    --frame-art: var(--space-socket);
+    --frame-size: clamp(7px, .95vw, 15px);
+    --frame-opacity: .42;
+    background: radial-gradient(ellipse at 50% 37%, #172239, #0c1729 69%);
+  }
+  .cipher-slots li.occupied { --frame-opacity: 1; background-color: #251c3b; }
+  .cipher-slots li.occupied:not([data-cipher-visible]) {
+    background: repeating-linear-gradient(135deg, #211b3788 0 2px, transparent 2px 7px),
+      radial-gradient(ellipse at 50% 36%, #453569, #211933 67%);
+  }
+  .sealed-cipher { position: absolute; inset: 0; display: grid; place-items: center; color: #cfbafd; }
+  .sealed-cipher .battle-icon { inline-size: 44%; block-size: auto; filter: drop-shadow(0 0 6px #a988ff99); }
+  .cipher-mic { z-index: 3; color: #9cecff; border-color: #6198c2; box-shadow: inset 0 -2px #3b91ad; }
+  .cipher-mic[aria-pressed="false"] { box-shadow: inset 0 -2px #9b4e79; }
+
+  :is(.card, .view-option, .collection-card, .detail-card-art, .detail-unit-art) { --frame-size: 12px; }
+  :is(.view-option, .collection-card) { --frame-size: 8px; }
+  .collection-card { padding-inline: 8px; }
+  .collection-card > :is(strong, small) { z-index: 4; }
+  .choice-option-row[data-slots="4"] > .view-option { position: relative; inset: auto; }
+  .view-option > :is(.view-option-label, .view-option-type) { z-index: 3; }
+  :is(.card, .view-option, .collection-card)[data-card-tone="image"] { --frame-art: var(--space-projector); }
+  :is(.card, .view-option, .collection-card)[data-card-tone="cipher"] { --frame-art: var(--space-socket); }
+  :is(.collection-card, .detail-card-art)[data-card-tone="plugin"]::after {
+    filter: hue-rotate(153deg) saturate(1.35);
+  }
+  .card > .card-marks { z-index: 3; }
+  .card-back { border-radius: 2px 7px; box-shadow: inset 0 0 0 3px #0b172c, inset 0 0 0 4px #638eb16a; }
+
+  :is(.battle-showcase:not(.battle-showcase-destroy), .showcase-sheet) {
+    --frame-size: 8px;
+    background: var(--panel);
+    padding: clamp(10px, 1.1vw, 15px);
+  }
+  :is(.battle-showcase, .showcase-sheet) > :is(small, strong, p) { z-index: 3; }
+
+  :is(.menu-entry, .lobby-button, .primary, .unit-drawer button, .removed-zone, .log-toggle) {
+    border-radius: 2px 9px 2px 9px;
+    box-shadow: inset 0 1px #b7eaff2e, inset 0 -3px #04111fba;
+  }
+  .menu-primary, .lobby-button.accent, .primary {
+    background-image: linear-gradient(133deg, #89e6f380 0 6px, transparent 7px),
+      linear-gradient(115deg, #185c79, #122c4a 74%);
+    box-shadow: inset 0 0 0 2px #071a2b93, inset 0 -3px #4fd9f055, 0 0 12px #40daf127;
+  }
+  .end-turn:not(:disabled) {
+    background-image: linear-gradient(133deg, #fff1b4 0 8px, transparent 9px), linear-gradient(115deg, #b27a35, #f7cc7b 45%, #ffe3a0);
+    box-shadow: inset 0 0 0 2px #7a4f36a0, inset 0 -3px #ffedb46e, 0 0 13px #f9c76b44;
+  }
+  .lobby-button:is(.surrender-button, .game-confirm-accept) {
+    color: #ffd6de;
+    border-color: #a66c8a;
+    background-image: linear-gradient(133deg, #d489aa80 0 6px, transparent 7px), linear-gradient(115deg, #562e49, #281e35);
+  }
+  :is(.menu-entry, .lobby-button, .primary, .unit-drawer button, .removed-zone, .log-toggle):active:not(:disabled) {
+    box-shadow: inset 0 3px 8px #020916c4, inset 0 -1px #acdeff84;
+  }
+
+  :is(.choice-panel, .discard-panel, dialog.lobby-panel, .card-preview) {
+    background-image: linear-gradient(90deg, #77d5ee 0 13%, #4385aa44 13% 32%, transparent 32%),
+      repeating-linear-gradient(132deg, #7092c55e 0 2px, transparent 2px 5px),
+      linear-gradient(145deg, #172e47, #0a182b 60%);
+    background-position: top left, right 13px top 9px, center;
+    background-size: 100% 2px, 44px 5px, 100% 100%;
+    background-repeat: no-repeat;
+  }
+  .choice-panel:has(.cipher-prompt) { --frame-art: var(--space-socket); }
+
+  @media (min-width: 800px) and (max-height: 650px) {
+    .image-zone-title { flex-direction: column; gap: 0; }
+  }
+  @media (max-width: 480px) {
+    .stats > span { gap: 1px; }
+    .stats .battle-icon { inline-size: 9px; }
+  }
+}
+
+/* Match the brushed orbital dial without moving the card's printed plane. */
+:root[data-ui-theme="sci-fi"] .game [data-star-table] {
+  --rail-light: #78ebff;
+  & .enemy-row { --rail-light: #ffb18e; }
+  & .unit-card .stats.unit-stat-line > span {
+    --instrument: #81ecff;
+    border-block-start-color: #b7eeff9c;
+    background:
+      linear-gradient(115deg, #fff2, transparent 26% 74%, #05091a80),
+      linear-gradient(180deg, #27526b, #142f47 43%, #0c2036 48%, #102d45);
+    box-shadow: inset 0 1px #fff2, inset 0 -2px #030816a8, inset 0 -3px #68d6ff40;
+    text-shadow: 0 1px 2px #020714, 0 2px 0 #020714;
+  }
+  & .unit-card .stats.unit-stat-line > span + span {
+    --instrument: #ffadbc;
+    border-block-start-color: #ffb0bd9e;
+    background:
+      linear-gradient(115deg, #fff2, transparent 26% 74%, #05091a80),
+      linear-gradient(180deg, #693951, #3e233d 43%, #27192d 48%, #42253e);
+    box-shadow: inset 0 1px #fff2, inset 0 -2px #030816a8, inset 0 -3px #ff80983d;
+  }
+  & .unit-card .stats.unit-stat-line > span .battle-icon { color:var(--instrument); }
+  & .unit-card .table-piece[data-rendered] + .piece-foil::before {
+    --metal: var(--seat-ink, var(--rail-light));
+    background:
+      linear-gradient(135deg,#fff9,transparent 11%) top left / 42% 42% no-repeat,
+      linear-gradient(90deg,transparent 15%,var(--metal) 43%,#fff 50%,var(--metal) 57%,transparent 85%) top center / 70% 1.1% no-repeat;
+    box-shadow: inset 0 0 0 1px #fff5, inset 0 0 0 3px #01061580, inset 0 0 12px #01081888;
+  }
+  & :is(.team-commander, .hero-heading:not(.team-commander *), .player-panel > .resources) {
+    background:
+      linear-gradient(115deg, #bddfff16, transparent 28% 80%, #6ebaff0c),
+      linear-gradient(180deg, #1d3853f7,#0d1e34fa 51%,#091423f7);
+    box-shadow: inset 0 1px #bde8ff55, inset 0 -2px #02091e9c, 0 3px 6px #0005;
+  }
+}
+
+
+/* One print for stock, flight, hand and concealed replacements. */
+:root[data-ui-theme="sci-fi"] {
+  .card-back {
+    --card-back-print: url("./orbital-back.svg");
+    color:transparent;
+    background:#09162a;
+  }
+  .card-back::before { transform:none; background-size:100% 100%; }
+  .game > [data-star-table] {
+    .friendly-hud { --hud-edge:#67e7ff; }
+    .enemy-hud { --hud-edge:#ffab87; }
+    :is(.team-commander[data-team-owner], .hero-heading:not(.team-commander *), .player-panel > .resources) {
+      --pole:var(--seat-ink,var(--hud-edge,#83daf9));
+      --reflection:color-mix(in srgb,var(--pole) 24%,transparent);
+      background:
+        linear-gradient(90deg,transparent 4%,var(--pole) 8% 24%,transparent 55%) top left / 100% 2px no-repeat,
+        linear-gradient(124deg,var(--reflection),transparent 30%),
+        linear-gradient(178deg,#314a65,#162a40 44%,#0a1a2e 46%,#0b172a 91%,#192e47);
+      box-shadow:inset 0 1px #d5faff99,inset 0 -2px #050c1f,inset 0 -3px #789cc755,0 3px 6px #02071988;
+    }
+    .team-commander[data-team-owner].active { --reflection:color-mix(in srgb,var(--pole) 44%,transparent); }
+    .team-commander .hero-label { color:color-mix(in srgb,var(--pole) 70%,white); text-shadow:0 1px 2px #000; }
+    .team-seat-name { color:#e7f6ff; border-color:var(--pole); }
+    .hero-heading:not(.team-commander *) .hero-label { color:var(--pole); }
+  }
+  .game .orders-footer button.end-turn:enabled:not([aria-disabled=true],[data-urgent]) {
+    color:#052335;
+    border-color:#c1fcff #56abc1 #276f87 #8bdced;
+    text-shadow:0 1px #c7ffffaa;
+    background:
+      linear-gradient(122deg,#fff8,transparent 21% 73%,#d1ffff66 77%,transparent 78%),
+      linear-gradient(#bfffff,#5ee8fa 46%,#46c9e6 50%,#72edff 90%,#2688ac 91%);
+    box-shadow:inset 0 1px white,inset 0 0 0 2px #19314d99,0 3px #071422,0 4px 9px #0009,0 0 11px #43cbff5c;
+    &:active {box-shadow:inset 0 3px 5px #003d5caa,0 1px #061124;}
+    &.end-turn-ready {
+      background:linear-gradient(#fff0b4,#ffc766 46%,#ed9a3e 50%,#ffd986 95%,#a06128);
+      color:#301704; border-color:#ffe8b0; text-shadow:0 1px #fff3ccaa;
+      box-shadow:inset 0 0 0 2px #935c2c88,0 3px #382316,0 0 12px #fbaf4599;
+    }
+  }
+}
+
+
+:root[data-ui-theme="sci-fi"] .game {
+  .battle-event-rail :is(.log,.team-log aside) > ol {
+    border-color:#547190 #1e3c56 #3e6683 #12283c;
+    background:
+      linear-gradient(90deg,#01061099,transparent 11% 89%,#030f1e88),
+      repeating-linear-gradient(#729bb525 0 1px, transparent 1px 9px) right 3px top / 3px 100% no-repeat,
+      linear-gradient(#071527e6,#142b4099 50%,#08172aea);
+    box-shadow:inset 0 3px 5px #0108178c,0 1px #8dd9fa38;
+  }
+  .battle-layout[data-star-table] .slot .unit-sidebar {
+    background:
+      linear-gradient(90deg,var(--table-light),transparent 82%) left top / 62% 1px no-repeat,
+      linear-gradient(90deg,#44627f66,transparent 72%) left bottom / 94% 1px no-repeat,
+      linear-gradient(90deg,#061428cf,#06162bb0 58%,transparent) border-box no-repeat;
+    border-radius:3px;
+  }
+  .unit-sidebar .unit-info small {color:#cedff1;}
+  .unit-sidebar .unit-cap {box-shadow:0 1px #7bb7de3b;}
+  .unit-sidebar .lane-label {color:color-mix(in srgb,var(--table-light,#b5e7ff) 62%,white);}
+}
+

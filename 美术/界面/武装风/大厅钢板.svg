@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="steel" x2=".88" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#51595b"/><stop offset=".36" stop-color="#282e30"/><stop offset=".62" stop-color="#42494a"/><stop offset="1" stop-color="#15191b"/></linearGradient>
+    <linearGradient id="plate" x2="0" y2="1"><stop stop-color="#3a4041"/><stop offset=".55" stop-color="#23282a"/><stop offset="1" stop-color="#2d3234"/></linearGradient>
+    <pattern id="grain" width="91" height="13" patternUnits="userSpaceOnUse"><path d="M0 2h74m4 0h13M0 6h43m15 0h29M0 11h24m12 0h47" stroke="#c9cecb" opacity=".08"/><path d="M0 4h91M3 9h57m13 0h17" stroke="#0d1112" opacity=".24"/></pattern>
+    <pattern id="stripes" width="26" height="22" patternUnits="userSpaceOnUse"><rect width="26" height="22" fill="#191b19"/><path d="M-16 22 6 0h13L-3 22Zm26 0L32 0h13L23 22Z" fill="#bb8d40"/></pattern>
+    <pattern id="vents" width="27" height="16" patternUnits="userSpaceOnUse"><path d="M5 4h17l-4 7H1Z" fill="#111516" stroke="#7b8180" stroke-opacity=".45"/></pattern>
+    <g id="rivet"><circle r="9" fill="#121617"/><circle r="6.5" fill="#737b7b"/><path d="m-3 2 6-4" stroke="#282e2f" stroke-width="2"/></g>
+  </defs>
+  <rect width="1600" height="900" fill="url(#steel)"/>
+  <path d="M0 33h1600M0 868h1600M43 0v900M1557 0v900" stroke="#121617" stroke-width="6"/>
+  <path d="M0 38h1600M0 863h1600M48 0v900M1552 0v900" stroke="#818983" opacity=".62"/>
+  <path d="M63 62h682l64 40h728v704h-304l-64 57H63Z" fill="url(#plate)" stroke="#0e1113" stroke-width="6"/>
+  <path d="M66 67h677l64 40h726v695h-302l-64 56H68Z" fill="none" stroke="#697272" stroke-opacity=".75"/>
+  <path d="M69 67h672l44 28H69Zm1464 707v27h-308l30-27Z" fill="url(#stripes)" opacity=".8"/>
+  <path d="M86 757h252v67H86Zm1205-625h216v66h-216Z" fill="url(#vents)"/>
+  <path d="M1160 134h335m-100 83h110m-88 513h84M87 715h140" stroke="#838987" opacity=".25"/>
+  <rect width="1600" height="900" fill="url(#grain)"/>
+  <use href="#rivet" x="77" y="123"/><use href="#rivet" x="1523" y="123"/><use href="#rivet" x="77" y="839"/><use href="#rivet" x="1523" y="751"/>
+</svg>

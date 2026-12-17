@@ -1,0 +1,31 @@
+html[data-page-motion] {
+  --page-exit-scale: 1.12;
+  --page-arrival-scale: 1.025;
+}
+html[data-page-motion="back"] {
+  --page-exit-scale: .88;
+  --page-arrival-scale: 1.12;
+}
+html[data-page-motion]::view-transition-old(root) {
+  animation: page-motion-exit 180ms ease-in both;
+  mix-blend-mode: normal;
+}
+html[data-page-motion]::view-transition-new(root) {
+  animation: page-motion-arrival 230ms cubic-bezier(.2,.72,.24,1) 85ms both;
+  mix-blend-mode: normal;
+}
+html[data-page-motion="settle"] {
+  --page-exit-scale: 1.04;
+  --page-arrival-scale: 1.045;
+}
+html[data-page-motion="settle"]::view-transition-old(root) { animation-duration: 240ms; }
+html[data-page-motion="settle"]::view-transition-new(root) { animation-duration: 300ms; }
+@keyframes page-motion-exit {
+  from { transform: scale(1); opacity: 1; }
+  55% { opacity: .88; }
+  to { transform: scale(var(--page-exit-scale)); opacity: 0; }
+}
+@keyframes page-motion-arrival {
+  from { transform: scale(var(--page-arrival-scale)); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

@@ -1,0 +1,464 @@
+:root[data-ui-theme="sci-fi"], .appearance-option[data-ui-theme-option="sci-fi"] {
+  --bar-base: #102538;
+  --key-face: #20405b;
+  --key-trim: #68eaff;
+  --key-ink: #e9faff;
+  --key-edge: #081623;
+  --key-radius: 3px 9px;
+  --key-grain: linear-gradient(112deg, transparent 0 62%, #70eaff12 62% 65%, transparent 65% 67%, #70eaff12 67% 68%, transparent 68%);
+}
+:root[data-ui-theme="armored"], .appearance-option[data-ui-theme-option="armored"] {
+  --bar-base: #282d2c;
+  --key-face: #484d46;
+  --key-trim: #ffcd71;
+  --key-ink: #fff4db;
+  --key-edge: #191a17;
+  --key-radius: 3px;
+  --key-grain: repeating-linear-gradient(175deg, #fff1 0 .4px, transparent .7px 3px, #0001 3px 4px);
+}
+:root[data-ui-theme="paper"], .appearance-option[data-ui-theme-option="paper"] {
+  --bar-base: #eee8d9;
+  --key-face: #fffaf1;
+  --key-trim: #376552;
+  --key-ink: #293c33;
+  --key-edge: #948772;
+  --key-radius: 3px;
+  --key-grain: repeating-linear-gradient(0deg, #53796912 0 1px, transparent 1px 9px);
+  --engraving: 0 1px #ffffffc4;
+  --face-light: #ffffffab;
+}
+:root[data-ui-theme="pixel"], .appearance-option[data-ui-theme-option="pixel"] {
+  --bar-base: #22203d;
+  --key-face: #493875;
+  --key-trim: #ffcf63;
+  --key-ink: #fffbec;
+  --key-edge: #130e27;
+  --key-radius: 0px;
+  --key-grain: repeating-conic-gradient(#ffffff09 0 25%, transparent 0 50%) 0 0 / 8px 8px;
+}
+:root[data-ui-theme="cute"], .appearance-option[data-ui-theme-option="cute"] {
+  --bar-base: #f8d4e4;
+  --key-face: #fff0f8;
+  --key-trim: #96375e;
+  --key-ink: #52213e;
+  --key-edge: #ba7392;
+  --key-radius: 14px;
+  --key-grain: radial-gradient(circle,#ffffff86 1.2px,transparent 1.6px) 2px 3px / 12px 12px;
+  --engraving: 0 1px #ffffffc4;
+  --face-light: #ffffffab;
+}
+:root[data-ui-theme="dark-magic"], .appearance-option[data-ui-theme-option="dark-magic"] {
+  --bar-base: #25172f;
+  --key-face: #482864;
+  --key-trim: #e5b3ff;
+  --key-ink: #fcf0ff;
+  --key-edge: #170d24;
+  --key-radius: 10px 3px;
+  --key-grain: repeating-linear-gradient(48deg,#e3afff10 0 1px, transparent 1px 14px), repeating-linear-gradient(-48deg,#e3afff10 0 1px, transparent 1px 14px);
+}
+:root[data-ui-theme="chinese-classical"], .appearance-option[data-ui-theme-option="chinese-classical"] {
+  --bar-base: #173834;
+  --key-face: #26524a;
+  --key-trim: #f6d590;
+  --key-ink: #fff4d8;
+  --key-edge: #0e2423;
+  --key-radius: 4px 11px;
+  --key-grain: repeating-radial-gradient(ellipse at 50% 110%, transparent 0 4px, #eac17417 4px 5px) 0 0 / 30px 16px;
+}
+:root[data-ui-theme="european-classical"], .appearance-option[data-ui-theme-option="european-classical"] {
+  --bar-base: #3b241d;
+  --key-face: #60392b;
+  --key-trim: #ffdc98;
+  --key-ink: #fff5db;
+  --key-edge: #21130e;
+  --key-radius: 7px;
+  --key-grain: repeating-radial-gradient(ellipse 75% 22% at 20% 140%,#f6ba7110 0 1px,transparent 2px 5px);
+}
+:root[data-ui-theme="summer-beach"], .appearance-option[data-ui-theme-option="summer-beach"] {
+  --bar-base: #d1f2ef;
+  --key-face: #e9fcfa;
+  --key-trim: #09617a;
+  --key-ink: #103c50;
+  --key-edge: #5397a1;
+  --key-radius: 16px 6px;
+  --key-grain: radial-gradient(ellipse at 50% 120%,transparent 56%,#fff7 58% 64%,transparent 66%) 0 0 / 26px 12px;
+  --engraving: 0 1px #ffffffc4;
+  --face-light: #ffffffab;
+}
+:root[data-ui-theme="winter-snow"], .appearance-option[data-ui-theme-option="winter-snow"] {
+  --bar-base: #d7e8f4;
+  --key-face: #f0f9ff;
+  --key-trim: #235479;
+  --key-ink: #17334e;
+  --key-edge: #7295af;
+  --key-radius: 7px;
+  --key-grain: linear-gradient(118deg,transparent 24%,#ffffff66 25% 35%,transparent 36% 68%,#fff6 69% 72%,transparent 73%);
+  --engraving: 0 1px #ffffffc4;
+  --face-light: #ffffffab;
+}
+:root[data-ui-theme="christmas"], .appearance-option[data-ui-theme-option="christmas"] {
+  --bar-base: #143b35;
+  --key-face: #215248;
+  --key-trim: #ffdb8d;
+  --key-ink: #fff7e2;
+  --key-edge: #0b201f;
+  --key-radius: 8px;
+  --key-grain: repeating-linear-gradient(45deg, transparent 0 10px,#ffffff0d 10px 12px),repeating-linear-gradient(-45deg, transparent 0 10px,#ffffff0d 10px 12px);
+}
+:root[data-ui-theme="halloween"], .appearance-option[data-ui-theme-option="halloween"] {
+  --bar-base: #291d35;
+  --key-face: #493050;
+  --key-trim: #ffc66b;
+  --key-ink: #fff1da;
+  --key-edge: #180f24;
+  --key-radius: 5px 10px;
+  --key-grain: linear-gradient(122deg, transparent 47%, #f6a97110 48% 51%,transparent 52%) 0 0 / 21px 21px;
+}
+:root[data-ui-theme="valentines"], .appearance-option[data-ui-theme-option="valentines"] {
+  --bar-base: #ffe2e2;
+  --key-face: #fff0e9;
+  --key-trim: #952749;
+  --key-ink: #551c36;
+  --key-edge: #c37c84;
+  --key-radius: 17px;
+  --key-grain: repeating-linear-gradient(132deg,#ffffff54 0 4px, transparent 5px 15px);
+  --engraving: 0 1px #ffffffc4;
+  --face-light: #ffffffab;
+}
+:root[data-ui-theme="rainy-courtyard"], .appearance-option[data-ui-theme-option="rainy-courtyard"] {
+  --bar-base: #d7e7d4;
+  --key-face: #eef6e2;
+  --key-trim: #305e44;
+  --key-ink: #233d37;
+  --key-edge: #76917d;
+  --key-radius: 10px 4px;
+  --key-grain: repeating-linear-gradient(112deg,transparent 0 11px,#ffffff63 11px 12px,transparent 12px 18px);
+  --engraving: 0 1px #ffffffc4;
+  --face-light: #ffffffab;
+}
+:root[data-ui-theme="modern-city"], .appearance-option[data-ui-theme-option="modern-city"] {
+  --bar-base: #324655;
+  --key-face: #465f73;
+  --key-trim: #ffdc9a;
+  --key-ink: #f5fbff;
+  --key-edge: #182937;
+  --key-radius: 4px;
+  --key-grain: linear-gradient(90deg,transparent 94%,#d1e8ff11 94%) 0 0 / 18px 100%;
+}
+:root[data-ui-theme="cyberpunk"], .appearance-option[data-ui-theme-option="cyberpunk"] {
+  --bar-base: #15152e;
+  --key-face: #302350;
+  --key-trim: #68ffef;
+  --key-ink: #fbf4ff;
+  --key-edge: #110c24;
+  --key-radius: 2px 8px;
+  --key-grain: repeating-linear-gradient(0deg,transparent 0 2px,#bc77ff12 2px 3px);
+}
+
+/* Relief stays inside each control, including its pressed state. */
+:root[data-ui-theme], .appearance-option[data-ui-theme-option] {
+  --key-depth: 3px;
+  --key-bevel: inset 0 1px var(--face-light, #ffffff61), inset 1px 0 #ffffff24,
+    inset -1px 0 #090e1836, inset 0 calc(-1 * var(--key-depth)) var(--key-edge),
+    inset 0 calc(-1px - var(--key-depth)) #0002, inset 0 6px 9px -5px #fff4,
+    0 1px 2px #05061761;
+  --key-well: inset 0 2px 4px #06081354, inset 0 0 0 1px #10121e35, 0 1px #fff4;
+  --key-finish: linear-gradient(175deg, #ffffff23, transparent 47%, #1418210c 50%, #18122518),
+    var(--key-grain), var(--key-face);
+  --key-line: color-mix(in srgb, var(--key-trim) 57%, var(--key-face));
+  --key-etch: var(--engraving, 0 1px 1px #060410d9);
+  --bar-trim: linear-gradient(90deg, var(--key-line), var(--key-trim) 20%, var(--key-line) 55%, var(--key-trim) 90%, var(--key-line));
+}
+:root[data-ui-theme="pixel"], .appearance-option[data-ui-theme-option="pixel"] {
+  --key-bevel: inset 2px 2px #ffffff50, inset -2px -3px #100a29, 0 1px #070218;
+  --key-well: inset 2px 2px #0e0a20, inset -1px -1px #ffffff4d;
+}
+:root[data-ui-theme="paper"], .appearance-option[data-ui-theme-option="paper"] {
+  --key-bevel: inset 0 1px white, inset 0 -2px #d5cfbf, inset 0 -3px white, 0 1px 1px #41352157;
+}
+:root[data-ui-theme="christmas"], .appearance-option[data-ui-theme-option="christmas"] {
+  --bar-trim: repeating-linear-gradient(115deg,#ffecd2 0 6px,#cb4241 6px 12px);
+}
+:root[data-ui-theme="cyberpunk"], .appearance-option[data-ui-theme-option="cyberpunk"] {
+  --bar-trim: linear-gradient(90deg,#ff4da6 0 24%,#58348a 30% 65%,#68ffef 80%);
+}
+:root[data-ui-theme="armored"], .appearance-option[data-ui-theme-option="armored"] {
+  --bar-trim: repeating-linear-gradient(120deg,#ffbf5b 0 7px,#29292b 7px 13px);
+}
+
+:root[data-ui-theme] :is(main.lobby[data-lobby-screen], main.lobby, main.game) > :is(header.lobby-top, header.masthead) {
+  color: var(--key-ink);
+  text-shadow: var(--key-etch);
+  background: var(--bar-trim) left bottom / 100% 2px no-repeat,
+    linear-gradient(#ffffff1f, transparent 42%, #0000000c 85%, #03041627),
+    var(--key-grain), var(--bar-base);
+  border-color: var(--key-line);
+  box-shadow: inset 0 1px var(--face-light, #ffffff48), inset 0 -4px 0 #06061023, 0 2px 4px #08071740;
+  :is(.wordmark h1, .lobby-wordmark, .wordmark small, .build, .spectator-mode) {
+    color: var(--key-ink);
+    text-shadow: var(--key-etch);
+  }
+  .wordmark > span:first-child { color: var(--key-trim); }
+}
+
+/* Preserve the face colour of warnings, selected tabs and art-backed menu tiles. */
+:root[data-ui-theme] :is(button.lobby-button, button.primary, .menu-entry, .unit-drawer button,
+    .item-actions button, .event-tester button, .appearance-option, .log-toggle, .removed-zone,
+    .discard-close, .round-table-action, .team-party-add, .touch-preview-close, .cipher-mic,
+    .animation-speed-control button, .four-symbol-small, .rt-back, .reward-reveal-continue,
+    .settings-nav button, .settings-panel button, .orders-footer button, .team-header-actions button) {
+  box-shadow: var(--key-bevel);
+  text-shadow: 0 1px 1px #10112036;
+  &:is(:disabled, [aria-disabled="true"]) {
+    box-shadow: inset 0 1px 3px #15111e4a;
+    text-shadow: none;
+  }
+  &:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+  &:is([aria-pressed="true"], [aria-selected="true"]) { box-shadow: var(--key-well), inset 0 -2px var(--key-trim); }
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled="true"], :active, [aria-pressed="true"]) {
+      box-shadow: var(--key-bevel), inset 0 0 0 1px var(--key-trim), inset 0 0 10px #ffffff2e;
+    }
+  }
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    box-shadow: var(--key-well), inset 0 3px 4px #0002;
+    text-shadow: none;
+  }
+}
+
+:root[data-ui-theme] :is(main.lobby[data-lobby-screen] > .lobby-top, .lobby-top, .masthead, .orders-footer, .unit-drawer, .quick-audio-settings)
+  button:is(.lobby-button, .hud-icon-button, .team-toolbar-button, .unit-drawer button):not(
+    .accent, .surrender-button, .online-match-surrender, .game-confirm-accept, [aria-disabled="true"], [aria-pressed="true"], [aria-selected="true"]) {
+  background: var(--key-finish);
+  color: var(--key-ink);
+  border-color: var(--key-line);
+  border-radius: var(--key-radius);
+  text-shadow: var(--key-etch);
+  &:not(:disabled, [aria-disabled="true"], :active) { box-shadow: var(--key-bevel); }
+  &:active:not(:disabled, [aria-disabled="true"]) { box-shadow: var(--key-well); }
+  &:hover:not(:disabled, [aria-disabled="true"]) { border-color: var(--key-trim); }
+}
+:root[data-ui-theme] :is(.lobby-top .coin-balance, .game .masthead .turn, .game .challenge-goal,
+   .game .position-meter, .game .animation-speed-control, .game .orders-footer .turn-clock) {
+  color: var(--key-ink);
+  background: linear-gradient(#080b1518, transparent), var(--bar-base);
+  border-color: var(--key-line);
+  border-radius: var(--key-radius);
+  box-shadow: var(--key-well);
+  text-shadow: var(--key-etch);
+  :is(b, strong) { color: var(--key-trim); text-shadow: var(--key-etch); }
+}
+:root[data-ui-theme] .game .orders-footer .turn-clock {
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  strong { text-shadow: var(--key-etch), 0 0 5px color-mix(in srgb,var(--key-trim) 20%,transparent); }
+  span { color: var(--key-ink); }
+  /* The first dashed rounded border stalls rasterization on action start.
+     Use the clock's paused label, recessed face and trim instead. */
+  &[data-paused="true"] { border-style: solid; border-color: var(--key-trim); }
+  &[data-urgent] {
+    background: linear-gradient(#501c22,#772d1a);
+    border-color: #ffad68;
+    :is(span,strong) { color:#fff1b8; text-shadow:0 1px #40141c; }
+  }
+}
+:root[data-ui-theme] .game .orders-footer button.end-turn {
+  border-radius: var(--key-radius);
+  &:not(:disabled, [aria-disabled="true"]) {
+    color: var(--bar-base);
+    background: linear-gradient(#fff2,transparent 46%,#0001), linear-gradient(color-mix(in srgb,var(--key-trim) 72%,transparent),color-mix(in srgb,var(--key-trim) 84%,transparent)), var(--key-grain), var(--key-trim);
+    border-color: color-mix(in srgb,var(--key-trim),white 31%);
+    text-shadow: 0 1px 1px color-mix(in srgb,var(--key-trim) 78%,transparent), 0 -1px #0002;
+    &.end-turn-ready:not(:active) { box-shadow: var(--key-bevel), 0 0 8px var(--key-trim); }
+    &:hover { filter: brightness(1.07); }
+    &[data-urgent] { background: linear-gradient(#ffdf93,#ff9c51); color:#411821; }
+  }
+}
+@media (max-height: 540px), (max-width: 700px) {
+  :root[data-ui-theme] { --key-depth: 2px; }
+}
+
+
+:root[data-ui-theme] .game .masthead .turn {
+  background: linear-gradient(90deg, transparent, var(--key-face) 45%, transparent);
+  box-shadow: inset 0 -1px var(--key-line);
+}
+:root[data-ui-theme] .game .turn-notice {
+  color: var(--key-trim);
+  background: var(--key-finish);
+  border-color: var(--key-line);
+  border-radius: var(--key-radius);
+  box-shadow: var(--key-bevel), 0 6px 12px #08071860;
+  text-shadow: var(--key-etch);
+  &[data-your-turn] {
+    color: var(--key-ink);
+    background: var(--bar-trim) center 94% / 84% 2px no-repeat, var(--key-finish);
+    border-color: var(--key-trim);
+    text-shadow: var(--key-etch), 0 2px 0 color-mix(in srgb,var(--key-ink) 35%,var(--key-face)), 0 4px 5px #0e0a1933;
+  }
+}
+:root[data-ui-theme] :is(.settings-panel, .lobby-panel, .settings-nav, .deck-composition-actions)
+  :is(input:not([type]), input:is([type="text"], [type="search"], [type="number"]), textarea, select):not(:focus) {
+  box-shadow: var(--key-well);
+  border-radius: var(--key-radius);
+}
+
+:root[data-ui-theme] .game .orders-footer button:is(.lobby-button, .end-turn):disabled {
+  filter: saturate(.35);
+  border-style: solid;
+  opacity: 1;
+  background: var(--bar-base);
+  color: color-mix(in srgb,var(--key-ink) 76%,var(--bar-base));
+  box-shadow: var(--key-well);
+}
+
+/* Ten milled slots drain with the final ten seconds of the authoritative clock.
+   The strip sits inside the bevel and needs no extra flex or grid track. */
+:root[data-ui-theme] .game .orders-footer .turn-clock {
+  position:relative;
+  &::after {
+    content:""; position:absolute; inset:auto 5% 0; height:2px; pointer-events:none;
+    background:linear-gradient(to right,currentColor var(--last-ten),transparent var(--last-ten));
+    color:var(--key-trim);
+    mask:repeating-linear-gradient(to right,#000 0 calc(10% - 1.5px),transparent calc(10% - 1.5px) 10%);
+  }
+  &[data-paused=true]::after {color:var(--key-ink);opacity:.5}
+  &[data-urgent]::after {color:#ffd681}
+}
+:root[data-ui-theme] .game .orders-footer button.end-turn {
+  position:relative; isolation:isolate;
+  &::before {
+    content:""; position:absolute; inset:2px 3px calc(var(--key-depth) + 1px); border-radius:inherit;
+    pointer-events:none; z-index:-1;
+    border:1px solid color-mix(in srgb,currentColor 32%,transparent);
+    box-shadow:inset 0 1px #fff5,0 1px #ffffff38;
+    background:linear-gradient(112deg,transparent 35%,#fff5 50%,transparent 65%) 130% 0/340% 100% no-repeat;
+  }
+  &:disabled::before {opacity:.33}
+  &:active:enabled::before {inset-block:4px 2px; box-shadow:inset 0 2px 4px #0e0a193b}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  :root[data-ui-theme] .game .orders-footer button.end-turn:enabled:hover::before {
+    transition:background-position .42s ease-out;
+    background-position:-30% 0;
+  }
+}
+:root[data-ui-theme] :is(.game,.lobby,dialog.lobby-panel) {
+  scrollbar-color:var(--key-line) var(--bar-base);
+  & :is(button,input,summary,select,[role=button]):focus-visible {
+    outline:2px solid var(--key-trim);
+    outline-offset:-2px;
+  }
+}
+
+/* Costs and limits sit on a key face, which can be darker than the table. */
+:root[data-ui-theme] .game :is(.orders-details, .team-action-details):has(.unit-drawer) {
+  max-block-size: min(60dvh, 15rem);
+  border-radius: var(--key-radius);
+  background: var(--key-edge);
+  box-shadow: 0 0 0 1px var(--key-line), 0 3px 0 var(--key-edge), 0 7px 16px #05081670;
+  & .unit-drawer {
+    background: transparent;
+    border: 0;
+    gap: 5px;
+  }
+  & .unit-drawer button {
+    min-height: 48px;
+    align-items: center;
+    font-weight: 650;
+    font-size: clamp(14px, 1vw, 16px);
+    padding: 6px 9px 8px;
+    gap: 3px;
+  }
+  & .unit-drawer button[aria-disabled="true"] {
+    opacity: 1;
+    color: var(--key-ink);
+    background: color-mix(in srgb, var(--key-face) 75%, var(--key-edge));
+    border: 1px dashed color-mix(in srgb, var(--key-line) 70%, var(--key-edge));
+    box-shadow: var(--key-well);
+    text-shadow: none;
+  }
+  & .unit-drawer button :is(span, small, b) {
+    color: inherit;
+    opacity: 1;
+    text-shadow: inherit;
+  }
+  & .unit-drawer button:has(b) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    text-align: start;
+  }
+  & .unit-drawer button b {
+    font-size: 12px;
+    padding: 2px 5px;
+    border-radius: var(--key-radius);
+    background: var(--key-face);
+    box-shadow: var(--key-well);
+  }
+  & .unit-drawer button small {
+    font-size: 12px;
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+  & .unit-action-label { display: flex; align-items: center; gap: 5px; }
+  & .unit-action-label svg { font-size: 1.25em; color: var(--key-trim); }
+  & .unit-drawer button[aria-disabled="true"] svg { color: inherit; }
+  & .team-swaps { gap: 4px; }
+  & .unit-drawer button.team-direction { padding-inline: 3px; }
+  & .swap-arrow { font: bold 21px/.9 system-ui; }
+  @media (max-width: 650px) {
+    & button:not(:has(b)) .unit-action-label { justify-content: center; }
+    & .unit-drawer button { padding-inline: 3px; }
+  }
+  @media (max-height: 500px) {
+    & .unit-drawer button { min-height: 40px; padding-block: 3px 5px; gap: 1px; }
+    & .unit-drawer button b { padding-block: 0; }
+  }
+}
+
+
+:root[data-ui-theme] .game :is(.orders-details, .team-action-details):has(.card-prompt, .team-target-hint) {
+  max-block-size: min(45dvh, 12rem);
+  border-radius: var(--key-radius);
+  background: var(--key-face);
+  box-shadow: 0 0 0 1px var(--key-line), 0 3px var(--key-edge), 0 6px 15px #06071163;
+  & :is(.card-prompt, .team-target-hint) {
+    background: var(--bar-trim) left center / 3px 100% no-repeat, var(--key-finish);
+    color: var(--key-ink);
+    text-shadow: var(--key-etch);
+    padding: 6px 9px 8px 12px;
+    border: 0;
+    border-radius: inherit;
+    box-shadow: none;
+  }
+  & :is(.card-prompt summary strong, .team-target-instruction, .team-target-hint strong) {
+    color: var(--key-ink);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  & .team-target-hint header { min-width: 0; }
+  & :is(.card-prompt summary span, .team-target-hint button.lobby-button) {
+    background: var(--key-face);
+    color: var(--key-ink);
+    text-shadow: var(--key-etch);
+    border-radius: var(--key-radius);
+    border: 1px solid var(--key-line);
+    box-shadow: var(--key-bevel);
+    padding: 4px 8px 6px;
+    white-space: nowrap;
+  }
+  & :is(.card-prompt details[open] summary span, .team-target-hint button:active) { box-shadow: var(--key-well); }
+  & .card-prompt details[open] summary { margin-bottom: 6px; }
+  & .card-prompt details[open] > :is(p, dl) {
+    background: var(--reading-card);
+    color: var(--reading-ink);
+    margin: 0;
+    text-shadow: none;
+    padding: 6px;
+    border-radius: var(--key-radius);
+  }
+  @media (max-width: 650px) {
+    & .team-target-hint header { flex-wrap: wrap; }
+    & .team-target-hint strong { flex-basis: 7em; }
+  }
+}
+

@@ -1,0 +1,104 @@
+.impact-effect, .impact-chain-line { position: absolute; pointer-events: none; overflow: visible; }
+.impact-effect { height: auto; aspect-ratio: 1; translate: -50% -50%; }
+.impact-effect :is([class^="impact-tough-"], [class^="impact-heavy-"], [class^="impact-sweep-"]) {
+  animation: var(--impact-name) var(--impact-life) ease-out both;
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.impact-tough-ward { --impact-name: tough-ward; filter: drop-shadow(0 0 7px #ffab4f); }
+.impact-tough-heart { --impact-name: tough-heart; filter: drop-shadow(0 0 6px #ffdb85); }
+.impact-tough-burst { --impact-name: tough-burst; }
+@keyframes tough-ward {
+  0% { opacity: 0; transform: scale(.68); }
+  19% { opacity: 1; transform: scale(1.07); }
+  34% { opacity: .88; transform: scale(.98); }
+  64% { opacity: .89; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+@keyframes tough-heart {
+  0%, 19% { opacity: 0; transform: scale(.58); }
+  39% { opacity: 1; transform: scale(1.08); }
+  61% { opacity: .9; transform: scale(.94); }
+  100% { opacity: 0; transform: translateY(-9%) scale(.8); }
+}
+@keyframes tough-burst {
+  0%, 22% { opacity: 0; scale: .6; }
+  29% { opacity: 1; }
+  66%, 100% { opacity: 0; scale: 1.22; }
+}
+
+.impact-heavy-fall { --impact-name: heavy-fall; filter: drop-shadow(0 0 6px #f77a42); }
+.impact-heavy-crack { --impact-name: heavy-crack; filter: drop-shadow(0 0 6px #ff814c); }
+.impact-heavy-stars { --impact-name: heavy-stars; filter: drop-shadow(0 0 4px #fff1a0); }
+@keyframes heavy-fall {
+  0% { opacity: 0; transform: translateY(-48%) scale(.75, 1.14); }
+  17% { opacity: .86; }
+  28% { opacity: 1; transform: translateY(1%) scale(1, .92); }
+  46%, 100% { opacity: 0; transform: translateY(13%) scale(1.14, .6); }
+}
+@keyframes heavy-crack {
+  0%, 24% { opacity: 0; transform: scale(.38, .5); }
+  33% { opacity: 1; transform: scale(1.03, .97); }
+  60% { opacity: .59; }
+  100% { opacity: 0; transform: scale(1.26, 1.2); }
+}
+@keyframes heavy-stars {
+  0%, 34% { opacity: 0; transform: rotate(-20deg) scale(.54); }
+  51% { opacity: 1; }
+  71% { opacity: .8; }
+  100% { opacity: 0; transform: translateY(-8%) rotate(38deg) scale(1.18); }
+}
+
+.impact-sweep-cut { --impact-name: sweep-cut; filter: drop-shadow(0 0 5px #73e3f4); }
+.impact-sweep-air { --impact-name: sweep-air; }
+@keyframes sweep-cut {
+  0% { opacity: 0; clip-path: inset(-18% 100% -18% -12%); }
+  10% { opacity: 1; }
+  35% { opacity: 1; clip-path: inset(-18% -12% -18% -12%); }
+  100% { opacity: 0; clip-path: inset(-18% -12% -18% -12%); transform: translate(5%, -4%) scale(1.06, .95); }
+}
+@keyframes sweep-air {
+  0%, 29% { opacity: 0; transform: scaleX(.76); }
+  44% { opacity: .83; }
+  100% { opacity: 0; transform: translate(12%, -3%) scaleX(1.17); }
+}
+
+.impact-chain-line {
+  height: 34px; transform-origin: 0 50%;
+  filter: drop-shadow(0 0 5px #64cbe6);
+  animation: chain-travel var(--impact-life) linear both;
+}
+.impact-chain-wrap {
+  pointer-events: none;
+  position: absolute; height: clamp(17px, 2.7dvh, 27px); translate: -50% -50%;
+  animation: chain-wrap var(--impact-life) ease-out both;
+}
+[data-chain-tone="gold"] { filter: drop-shadow(0 0 5px #ffae38) drop-shadow(0 0 9px #ffcc58); }
+[data-chain-tone="gold"] .keyword-chain-band path { stroke: #b4772e; }
+[data-chain-tone="gold"] .keyword-chain-band rect { fill: #a06d22; stroke: #ffdd78; }
+[data-chain-tone="gold"] .keyword-chain-band rect:nth-of-type(even) { fill: #e7a43c; stroke: #fff3ba; }
+.impact-rune-ribbon { filter: drop-shadow(0 0 5px #a84ef9); }
+.impact-rune-glow { fill: none; stroke: #651bb2b0; stroke-width: 16; }
+.impact-rune-edges { fill: none; stroke: #ce88ff; stroke-width: 1.2; stroke-dasharray: 6 3; }
+.impact-rune-sign {
+  fill: none; stroke: #f2d9ff; stroke-width: 1.55; stroke-linejoin: round; stroke-linecap: round;
+  animation: rune-spark calc(var(--impact-life) * .68) ease-out calc(var(--impact-life) * var(--rune-delay)) both;
+}
+@keyframes rune-spark { 0% { opacity: .14; } 35% { opacity: 1; } 100% { opacity: .42; } }
+@keyframes chain-travel {
+  0% { opacity: 0; clip-path: inset(-10px 100% -10px -10px); }
+  11% { opacity: 1; }
+  35%, 56% { opacity: 1; clip-path: inset(-10px -10px -10px -10px); }
+  100% { opacity: 0; clip-path: inset(-10px -10px -10px 55%); }
+}
+@keyframes chain-wrap {
+  0%, 24% { opacity: 0; scale: 1.18 1; }
+  38%, 76% { opacity: 1; scale: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impact-effect :is([class^="impact-"]), .impact-chain-line, .impact-chain-wrap { animation: none; }
+  .impact-effect :is(.impact-heavy-fall, .impact-tough-burst, .impact-sweep-air) { display: none; }
+}

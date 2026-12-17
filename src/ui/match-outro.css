@@ -1,0 +1,173 @@
+.match-outro {
+  --queue-arrival-delay: 0ms;
+  animation: match-outro-fade var(--outro-duration) linear both;
+}
+
+.match-outro .match-outro-stage {
+  animation: none;
+  background:
+    radial-gradient(ellipse at 18% 49%, #1a55766b, transparent 53%),
+    radial-gradient(ellipse at 86% 51%, #79333f64, transparent 51%),
+    linear-gradient(143deg, #0a142a, #080e1e 58%, #1a1125);
+}
+
+.match-outro:not([data-outcome="draw"]) {
+  --queue-portrait-size: clamp(72px, min(25vw, 23dvh), 228px);
+}
+
+.match-outro .match-outro-title {
+  margin: 0;
+  font-size: clamp(2.6rem, 11vmin, 8rem);
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-indent: .16em;
+  animation: queue-match-ink calc(var(--outro-duration) * .16) ease-out calc(var(--outro-duration) * .05) both;
+}
+
+.match-outro[data-outcome="win"] .match-outro-title {
+  color: #ff744f;
+  text-shadow: 0 .025em 0 #9e341b, 0 0 .2em #ff6938, 0 0 .6em #ff59166b;
+}
+
+.match-outro[data-outcome="loss"] .match-outro-title {
+  color: transparent;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 96'%3E%3Cpath d='m14 0 24 31 16 6-7 12 19 24 3 23M75 0l11 25-8 12 18 21-4 14 14 24M159 0l-17 26-18 7 11 14-9 13 10 10-2 26m44-67-18 13 6 14-19 18M47 48 30 55l-5 16L7 80m90-23 13-7 14 4M66 74l15-3 10 8' fill='none' stroke='%233d424d' stroke-width='2'/%3E%3C/svg%3E"),
+    linear-gradient(#dee1e7, #a5a9b5 57%, #858a97);
+  background-size: 1.8em .96em, 100% 100%;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 .035em 0 #3f424b);
+}
+
+.match-outro[data-outcome="draw"] .match-outro-title {
+  color: #fff0ca;
+  font-size: clamp(2.1rem, 11vmin, 6.25rem);
+  letter-spacing: .2em;
+  text-indent: .2em;
+  text-shadow: none;
+}
+
+.match-outro-fighter { grid-row: 1; }
+.match-outro-fighter.queue-match-self { grid-column: 1; }
+.match-outro-fighter.queue-match-opponent { grid-column: 3; }
+.match-outro-center {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1;
+  place-items: center;
+  height: var(--queue-portrait-size);
+  color: #d3ddf2;
+  font: italic 850 clamp(1.35rem, 6vw, 4.2rem)/1 system-ui, sans-serif;
+  text-shadow: 0 0 .38em #a4caec80;
+  animation: queue-match-ink calc(var(--outro-duration) * .22) ease-out calc(var(--outro-duration) * .06) both;
+}
+
+.match-outro-anchor { inline-size: var(--queue-portrait-size); aspect-ratio: 1; }
+.match-outro .queue-match-portrait { animation-duration: calc(var(--outro-duration) * .105); }
+.match-outro .match-outro-name { margin-block-start: .72em; }
+.match-outro-name[data-fallen] { color: #a4a8b2; }
+
+.match-outro-frame { position: relative; }
+.match-outro .match-outro-frame .queue-match-portrait { animation-name: queue-match-ink; }
+.match-outro:not([data-outcome="draw"]) .match-outro-frame:not([data-fallen]) {
+  --fighter-color: #ffda84;
+}
+.match-outro-frame[data-fallen] .queue-match-portrait {
+  filter: grayscale(1) brightness(.66);
+}
+.outro-medal, .outro-fracture {
+  position: absolute;
+  pointer-events: none;
+  display: block;
+}
+.outro-medal {
+  width: 76%;
+  bottom: -1%;
+  left: 12%;
+  transform-origin: 50% 70%;
+}
+.outro-fracture {
+  inset: 0;
+  width: 100%;
+  opacity: .8;
+  border-radius: 20%;
+  transform-origin: 60% 60%;
+}
+.match-outro-fighter[data-team-slot="1"] .outro-fracture { scale: -1 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .match-outro-frame[data-fallen] {
+    animation: outcome-sink var(--outro-duration) both;
+  }
+  .match-outro-frame[data-fallen] .queue-match-portrait {
+    animation: queue-match-ink calc(var(--outro-duration) * .105) ease-out both,
+      outcome-dim var(--outro-duration) linear both;
+  }
+  .outro-medal { animation: outcome-crown var(--outro-duration) both; }
+  .outro-fracture { animation: outcome-shatter var(--outro-duration) both; }
+  .outro-glint {
+    /* A tapered highlight travels inside the portrait, without a moving
+       gradient under a rounded clipping layer. */
+    position: absolute;
+    inset: 6% 38%;
+    pointer-events: none;
+    background: radial-gradient(ellipse closest-side, #fff8cca6, #fff2bf44 42%, transparent);
+    animation: outcome-sheen var(--outro-duration) linear both;
+  }
+}
+@keyframes outcome-dim {
+  0%, 32% { filter: none; }
+  35% { filter: grayscale(.7) brightness(1.3); }
+  49%, 100% { filter: grayscale(1) brightness(.66); }
+}
+@keyframes outcome-sink {
+  0%, 31% { transform: none; }
+  34% { transform: scale(1.025); }
+  39% { transform: translateY(5%) scale(.86); }
+  48% { transform: translateY(1%) scale(.94); }
+  59%, 100% { transform: translateY(2%) scale(.91); }
+}
+@keyframes outcome-shatter {
+  0%, 33% { opacity: 0; transform: scale(.3); }
+  38% { opacity: 1; transform: scale(1); }
+  60%, 100% { opacity: .8; transform: scale(1); }
+}
+@keyframes outcome-crown {
+  0%, 29% { opacity: 0; transform: translateY(10%) scale(.4); }
+  42% { opacity: 1; transform: scale(1.13); }
+  51%, 100% { opacity: 1; transform: none; }
+}
+@keyframes outcome-sheen {
+  0%, 37% { transform: translateX(-145%) rotate(23deg) scaleY(.5); opacity: 0; }
+  42%, 53% { opacity: 1; }
+  48.5% { transform: translateX(0) rotate(23deg) scaleY(1); }
+  60%, 100% { transform: translateX(145%) rotate(23deg) scaleY(.5); opacity: 0; }
+}
+
+@keyframes match-outro-fade {
+  0% { opacity: 0; }
+  7%, 100% { opacity: 1; }
+}
+
+.outcome-rays {
+  position:absolute; pointer-events:none; z-index:-1;
+  width: min(112vw,140vh); aspect-ratio:1; top:50%; left:50%; translate:-50% -50%;
+  fill:#ffda90; opacity:0;
+  animation:outcome-rise var(--outro-duration) ease-out both;
+}
+.match-outro[data-outcome=loss] .outcome-rays {
+  fill:#b4d2ec; animation-name:outcome-collapse;
+}
+@keyframes outcome-rise {
+  0%,6% {opacity:0; transform:scale(.24) rotate(-8deg)}
+  17% {opacity:.68}
+  54% {opacity:.12;transform:scale(1) rotate(3deg)}
+  85% {opacity:.48}
+  100% {opacity:0;transform:scale(1.16) rotate(9deg)}
+}
+@keyframes outcome-collapse {
+  0%,27% {opacity:0;transform:scale(1.18)}
+  55% {opacity:.36}
+  84%,100% {opacity:0;transform:scale(.25) rotate(-12deg)}
+}
+

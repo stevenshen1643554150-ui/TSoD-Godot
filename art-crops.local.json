@@ -1,0 +1,1850 @@
+{
+  "skins": {
+    "沧月": {
+      "avatar": {
+        "x": 62,
+        "y": 11,
+        "zoom": 2.5
+      },
+      "deck": {
+        "x": 50,
+        "y": 13,
+        "zoom": 1
+      }
+    },
+    "雾赊": {
+      "avatar": {
+        "x": 32,
+        "y": 10,
+        "zoom": 2.5
+      },
+      "deck": {
+        "x": 50,
+        "y": 18,
+        "zoom": 1
+      }
+    },
+    "瓦莱丽": {
+      "avatar": {
+        "x": 47,
+        "y": 4,
+        "zoom": 3
+      },
+      "deck": {
+        "x": 50,
+        "y": 11,
+        "zoom": 1
+      }
+    },
+    "文森特": {
+      "avatar": {
+        "x": 53,
+        "y": 6,
+        "zoom": 3
+      },
+      "deck": {
+        "x": 50,
+        "y": 8,
+        "zoom": 1
+      }
+    },
+    "阳平": {
+      "avatar": {
+        "x": 43,
+        "y": 1,
+        "zoom": 2.25
+      },
+      "deck": {
+        "x": 50,
+        "y": 2,
+        "zoom": 1
+      }
+    },
+    "诺娅": {
+      "avatar": {
+        "x": 14,
+        "y": 6,
+        "zoom": 2.35
+      },
+      "deck": {
+        "x": 50,
+        "y": 15,
+        "zoom": 1
+      }
+    },
+    "莉莉": {
+      "avatar": {
+        "x": 55,
+        "y": 0,
+        "zoom": 2.75
+      },
+      "deck": {
+        "x": 0,
+        "y": 4,
+        "zoom": 1.05
+      }
+    },
+    "真由纪": {
+      "avatar": {
+        "x": 50,
+        "y": 0,
+        "zoom": 2.55
+      },
+      "deck": {
+        "x": 0,
+        "y": 5,
+        "zoom": 1.15
+      }
+    },
+    "William": {
+      "avatar": {
+        "x": 58,
+        "y": 0,
+        "zoom": 2.8
+      },
+      "deck": {
+        "x": 1,
+        "y": 1,
+        "zoom": 1.15
+      }
+    },
+    "Kelvin": {
+      "avatar": {
+        "x": 57,
+        "y": 24,
+        "zoom": 2.4
+      },
+      "deck": {
+        "x": 50,
+        "y": 28,
+        "zoom": 1
+      }
+    },
+    "Elsa": {
+      "avatar": {
+        "x": 49,
+        "y": 3,
+        "zoom": 1.9
+      }
+    },
+    "慧敏": {
+      "avatar": {
+        "x": 76,
+        "y": 0,
+        "zoom": 2.95
+      },
+      "deck": {
+        "x": 43,
+        "y": 0,
+        "zoom": 1.15
+      }
+    },
+    "美咲": {
+      "avatar": {
+        "x": 62,
+        "y": 0,
+        "zoom": 2.5
+      },
+      "deck": {
+        "x": 0,
+        "y": 7,
+        "zoom": 1.15
+      }
+    },
+    "时允": {
+      "avatar": {
+        "x": 28,
+        "y": 0,
+        "zoom": 2.55
+      },
+      "deck": {
+        "x": 50,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    "心": {
+      "avatar": {
+        "x": 77,
+        "y": 0,
+        "zoom": 2.5
+      },
+      "deck": {
+        "x": 50,
+        "y": 4,
+        "zoom": 1
+      }
+    },
+    "琉璃": {
+      "avatar": {
+        "x": 52,
+        "y": 10,
+        "zoom": 2.4
+      },
+      "deck": {
+        "x": 0,
+        "y": 12,
+        "zoom": 1.25
+      }
+    },
+    "美玲": {
+      "avatar": {
+        "x": 41,
+        "y": 1,
+        "zoom": 2.35
+      },
+      "deck": {
+        "x": 100,
+        "y": 5,
+        "zoom": 1
+      }
+    },
+    "爱丽丝": {
+      "avatar": {
+        "x": 46,
+        "y": 3,
+        "zoom": 4
+      },
+      "deck": {
+        "x": 32,
+        "y": 5,
+        "zoom": 1.4
+      }
+    },
+    "佩佩": {
+      "avatar": {
+        "x": 59,
+        "y": 0,
+        "zoom": 3.4
+      },
+      "deck": {
+        "x": 100,
+        "y": 2,
+        "zoom": 1.4
+      }
+    },
+    "杰瑞米": {
+      "avatar": {
+        "x": 51,
+        "y": 0,
+        "zoom": 4
+      },
+      "deck": {
+        "x": 100,
+        "y": 0,
+        "zoom": 1.35
+      }
+    },
+    "西蒙": {
+      "avatar": {
+        "x": 39,
+        "y": 8,
+        "zoom": 3.65
+      },
+      "deck": {
+        "x": 0,
+        "y": 6,
+        "zoom": 1.2
+      }
+    },
+    "枫": {
+      "avatar": {
+        "x": 52,
+        "y": 1,
+        "zoom": 3.05
+      },
+      "deck": {
+        "x": 11,
+        "y": 0,
+        "zoom": 1.4
+      }
+    },
+    "诗乃": {
+      "avatar": {
+        "x": 50,
+        "y": 0,
+        "zoom": 3.15
+      },
+      "deck": {
+        "x": 100,
+        "y": 0,
+        "zoom": 1.3
+      }
+    },
+    "小奈": {
+      "avatar": {
+        "x": 63,
+        "y": 6,
+        "zoom": 3.6
+      },
+      "deck": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.3
+      }
+    },
+    "小奈酱": {
+      "avatar": {
+        "x": 59,
+        "y": 2,
+        "zoom": 3.35
+      },
+      "deck": {
+        "x": 10,
+        "y": 0,
+        "zoom": 1.45
+      }
+    },
+    "Steven": {
+      "avatar": {
+        "x": 46,
+        "y": 4,
+        "zoom": 4
+      }
+    },
+    "Daniel": {
+      "avatar": {
+        "x": 74,
+        "y": 0,
+        "zoom": 3.2
+      }
+    },
+    "Lisa": {
+      "avatar": {
+        "x": 43,
+        "y": 17,
+        "zoom": 3
+      }
+    },
+    "Dorathy": {
+      "avatar": {
+        "x": 58,
+        "y": 9,
+        "zoom": 2.75
+      }
+    },
+    "芙提雅": {
+      "avatar": {
+        "x": 77,
+        "y": 8,
+        "zoom": 2.8
+      },
+      "deck": {
+        "x": 55,
+        "y": 17,
+        "zoom": 1
+      }
+    },
+    "Futiya": {
+      "avatar": {
+        "x": 58,
+        "y": 2,
+        "zoom": 2.4
+      },
+      "deck": {
+        "x": 100,
+        "y": 13,
+        "zoom": 1
+      }
+    },
+    "雫": {
+      "avatar": {
+        "x": 57,
+        "y": 1,
+        "zoom": 2.3
+      },
+      "deck": {
+        "x": 0,
+        "y": 11,
+        "zoom": 1.15
+      }
+    },
+    "沙耶": {
+      "avatar": {
+        "x": 53,
+        "y": 0,
+        "zoom": 2.6
+      },
+      "deck": {
+        "x": 50,
+        "y": 0,
+        "zoom": 1.2
+      }
+    },
+    "温妮莎": {
+      "avatar": {
+        "x": 18,
+        "y": 0,
+        "zoom": 2.65
+      },
+      "deck": {
+        "x": 100,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    "湊": {
+      "avatar": {
+        "x": 43,
+        "y": 1,
+        "zoom": 3.1
+      },
+      "deck": {
+        "x": 51,
+        "y": 4,
+        "zoom": 1
+      }
+    },
+    "云舒": {
+      "avatar": {
+        "x": 57,
+        "y": 8,
+        "zoom": 2.75
+      },
+      "deck": {
+        "x": 50,
+        "y": 7,
+        "zoom": 1
+      }
+    },
+    "照野": {
+      "avatar": {
+        "x": 28,
+        "y": 1,
+        "zoom": 2.7
+      },
+      "deck": {
+        "x": 94,
+        "y": 9,
+        "zoom": 1.2
+      }
+    },
+    "伊织": {
+      "avatar": {
+        "x": 76,
+        "y": 0,
+        "zoom": 2.55
+      },
+      "deck": {
+        "x": 50,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    "维斯佩拉": {
+      "avatar": {
+        "x": 78,
+        "y": 1,
+        "zoom": 2.8
+      },
+      "deck": {
+        "x": 50,
+        "y": 4,
+        "zoom": 1
+      }
+    },
+    "索菲亚": {
+      "avatar": {
+        "x": 81,
+        "y": 0,
+        "zoom": 3.25
+      },
+      "deck": {
+        "x": 48,
+        "y": 1,
+        "zoom": 1
+      }
+    },
+    "塞西莉亚": {
+      "avatar": {
+        "x": 53,
+        "y": 4,
+        "zoom": 2.75
+      },
+      "deck": {
+        "x": 16,
+        "y": 16,
+        "zoom": 1.3
+      }
+    },
+    "露娜": {
+      "avatar": {
+        "x": 49,
+        "y": 0,
+        "zoom": 2.9
+      },
+      "deck": {
+        "x": 25,
+        "y": 0,
+        "zoom": 1.3
+      }
+    },
+    "既明": {
+      "avatar": {
+        "x": 35,
+        "y": 0,
+        "zoom": 2.7
+      },
+      "deck": {
+        "x": 100,
+        "y": 0,
+        "zoom": 1.1
+      }
+    },
+    "奥莉薇娅": {
+      "avatar": {
+        "x": 64,
+        "y": 9,
+        "zoom": 3.4
+      },
+      "deck": {
+        "x": 0,
+        "y": 13,
+        "zoom": 1.3
+      }
+    },
+    "月咏美琴": {
+      "avatar": {
+        "x": 22,
+        "y": 0,
+        "zoom": 2.1
+      },
+      "deck": {
+        "x": 100,
+        "y": 7,
+        "zoom": 1.2
+      }
+    },
+    "羽乃花": {
+      "avatar": {
+        "x": 70,
+        "y": 21,
+        "zoom": 2
+      },
+      "deck": null
+    },
+    "那由多": {
+      "avatar": {
+        "x": 50,
+        "y": 0,
+        "zoom": 2.1
+      },
+      "deck": {
+        "x": 50,
+        "y": 13,
+        "zoom": 1
+      }
+    },
+    "悠介": {
+      "avatar": {
+        "x": 74,
+        "y": 0,
+        "zoom": 2.25
+      },
+      "deck": {
+        "x": 61,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    "礼司": {
+      "avatar": {
+        "x": 100,
+        "y": 0,
+        "zoom": 2.05
+      },
+      "deck": {
+        "x": 50,
+        "y": 8,
+        "zoom": 1
+      }
+    },
+    "暮雨朝云": {
+      "avatar": {
+        "x": 53,
+        "y": 0,
+        "zoom": 1.8
+      },
+      "deck": {
+        "x": 50,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    "茵黛可": {
+      "avatar": {
+        "x": 41,
+        "y": 0,
+        "zoom": 3.05
+      },
+      "deck": {
+        "x": 50,
+        "y": 0,
+        "zoom": 1.25
+      }
+    },
+    "千夏": {
+      "avatar": {
+        "x": 34,
+        "y": 0,
+        "zoom": 2.35
+      },
+      "deck": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    "千翔": {
+      "avatar": {
+        "x": 97,
+        "y": 0,
+        "zoom": 2.2
+      },
+      "deck": {
+        "x": 50,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    "薇洛妮卡": {
+      "avatar": {
+        "x": 15,
+        "y": 25,
+        "zoom": 2.7
+      },
+      "deck": {
+        "x": 100,
+        "y": 35,
+        "zoom": 1.1
+      }
+    },
+    "罗彬": {
+      "avatar": {
+        "x": 63,
+        "y": 9,
+        "zoom": 2.9
+      },
+      "deck": {
+        "x": 0,
+        "y": 15,
+        "zoom": 1.1
+      }
+    },
+    "扎克": {
+      "avatar": {
+        "x": 48,
+        "y": 0,
+        "zoom": 2.3
+      },
+      "deck": {
+        "x": 50,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    "隼人": {
+      "avatar": {
+        "x": 58,
+        "y": 0,
+        "zoom": 2.95
+      },
+      "deck": {
+        "x": 0,
+        "y": 2,
+        "zoom": 1.25
+      }
+    },
+    "瑞秋": {
+      "avatar": {
+        "x": 68,
+        "y": 0,
+        "zoom": 3.2
+      },
+      "deck": {
+        "x": 0,
+        "y": 4,
+        "zoom": 1.15
+      }
+    },
+    "妮姬": {
+      "avatar": {
+        "x": 52,
+        "y": 0,
+        "zoom": 2.9
+      },
+      "deck": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.1
+      }
+    },
+    "雾咲": {
+      "avatar": {
+        "x": 93,
+        "y": 24,
+        "zoom": 2.55
+      }
+    },
+    "薇克丝": {
+      "avatar": {
+        "x": 42,
+        "y": 0,
+        "zoom": 3.2
+      },
+      "deck": {
+        "x": 87,
+        "y": 4,
+        "zoom": 1.3
+      }
+    },
+    "小百合": {
+      "avatar": {
+        "x": 59,
+        "y": 11,
+        "zoom": 2.35
+      },
+      "deck": {
+        "x": 0,
+        "y": 30,
+        "zoom": 1.15
+      }
+    },
+    "佐伊": {
+      "avatar": {
+        "x": 48,
+        "y": 4,
+        "zoom": 2.75
+      }
+    },
+    "小雨": {
+      "avatar": {
+        "x": 50,
+        "y": 7,
+        "zoom": 2.5
+      },
+      "deck": {
+        "x": 100,
+        "y": 17,
+        "zoom": 1.3
+      }
+    },
+    "小满": {
+      "avatar": {
+        "x": 79,
+        "y": 11,
+        "zoom": 2.35
+      }
+    },
+    "清婉": {
+      "avatar": {
+        "x": 31,
+        "y": 0,
+        "zoom": 2.45
+      },
+      "deck": {
+        "x": 81,
+        "y": 0,
+        "zoom": 1.25
+      }
+    },
+    "白绾": {
+      "avatar": {
+        "x": 91,
+        "y": 23,
+        "zoom": 2.95
+      },
+      "deck": {
+        "x": 86,
+        "y": 32,
+        "zoom": 1.2
+      }
+    },
+    "若琪": {
+      "avatar": {
+        "x": 50,
+        "y": 3,
+        "zoom": 3.65
+      },
+      "deck": {
+        "x": 0,
+        "y": 4,
+        "zoom": 1.35
+      }
+    },
+    "蕾娜": {
+      "avatar": {
+        "x": 34,
+        "y": 0,
+        "zoom": 2.65
+      },
+      "deck": {
+        "x": 100,
+        "y": 15,
+        "zoom": 1.25
+      }
+    },
+    "塞巴斯蒂安": {
+      "avatar": {
+        "x": 75,
+        "y": 4,
+        "zoom": 2.9
+      },
+      "deck": {
+        "x": 53,
+        "y": 8,
+        "zoom": 1
+      }
+    },
+    "露米娅": {
+      "avatar": {
+        "x": 53,
+        "y": 2,
+        "zoom": 2.5
+      },
+      "deck": {
+        "x": 50,
+        "y": 10,
+        "zoom": 1.2
+      }
+    },
+    "茯苓": {
+      "avatar": {
+        "x": 72,
+        "y": 0,
+        "zoom": 2.3
+      },
+      "deck": {
+        "x": 50,
+        "y": 7,
+        "zoom": 1
+      }
+    },
+    "伊薇特": {
+      "avatar": {
+        "x": 36,
+        "y": 0,
+        "zoom": 3.5
+      }
+    },
+    "赛琳娜": {
+      "avatar": {
+        "x": 76,
+        "y": 0,
+        "zoom": 4
+      }
+    },
+    "娜塔莎": {
+      "avatar": {
+        "x": 40,
+        "y": 4,
+        "zoom": 2.8
+      }
+    },
+    "卡特琳娜": {
+      "avatar": {
+        "x": 39,
+        "y": 4,
+        "zoom": 3.3
+      }
+    },
+    "艾瑟琳": {
+      "avatar": {
+        "x": 48,
+        "y": 3,
+        "zoom": 3.45
+      }
+    }
+  },
+  "units": {
+    "potato-xieyunjuan": {
+      "hover": {
+        "x": 47,
+        "y": 27,
+        "zoom": 2.85,
+        "fit": "cover"
+      },
+      "detail": {
+        "x": 45,
+        "y": 15,
+        "zoom": 1,
+        "fit": "cover"
+      }
+    },
+    "potato-tudouqinwang": {
+      "hover": {
+        "x": 50,
+        "y": 12,
+        "zoom": 2.8,
+        "fit": "cover"
+      }
+    },
+    "gods-2.1": {
+      "hover": {
+        "x": 55,
+        "y": 19,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "gods-2.1-art-2": {
+      "hover": {
+        "x": 54,
+        "y": 18,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "gods-2.1-art-3": {
+      "hover": {
+        "x": 54,
+        "y": 15,
+        "zoom": 2.75,
+        "fit": "cover"
+      }
+    },
+    "gods-2.1-art-4": {
+      "hover": {
+        "x": 55,
+        "y": 20,
+        "zoom": 2.15,
+        "fit": "cover"
+      }
+    },
+    "gods-1.1": {
+      "hover": {
+        "x": 55,
+        "y": 20,
+        "zoom": 3,
+        "fit": "cover"
+      },
+      "choice": {
+        "x": 51,
+        "y": 19,
+        "zoom": 1.5,
+        "fit": "cover"
+      },
+      "showcase": {
+        "x": 52,
+        "y": 20,
+        "zoom": 1.6,
+        "fit": "cover"
+      }
+    },
+    "gods-mijiale": {
+      "hover": {
+        "x": 52,
+        "y": 15,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "gods-mijiale-art-2": {
+      "hover": {
+        "x": 52,
+        "y": 16,
+        "zoom": 2.45,
+        "fit": "cover"
+      }
+    },
+    "gods-mijiale-art-3": {
+      "hover": {
+        "x": 55,
+        "y": 16,
+        "zoom": 2.5,
+        "fit": "cover"
+      }
+    },
+    "gods-mijiale-art-4": {
+      "hover": {
+        "x": 53,
+        "y": 15,
+        "zoom": 2.7,
+        "fit": "cover"
+      }
+    },
+    "gods-leimier": {
+      "hover": {
+        "x": 50,
+        "y": 29,
+        "zoom": 2.1,
+        "fit": "cover"
+      }
+    },
+    "gods-shaliye-art-2": {
+      "hover": {
+        "x": 53,
+        "y": 22,
+        "zoom": 2.4,
+        "fit": "cover"
+      }
+    },
+    "gods-shaliye": {
+      "hover": {
+        "x": 48,
+        "y": 19,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "gods-laguier": {
+      "hover": {
+        "x": 50,
+        "y": 20,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "gods-lafeier": {
+      "hover": {
+        "x": 53,
+        "y": 19,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "gods-wulie": {
+      "hover": {
+        "x": 53,
+        "y": 19,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "gods-jiabailie-art-2": {
+      "hover": {
+        "x": 50,
+        "y": 13,
+        "zoom": 3.1,
+        "fit": "cover"
+      }
+    },
+    "gods-jiabailie": {
+      "hover": {
+        "x": 49,
+        "y": 18,
+        "zoom": 2.4,
+        "fit": "cover"
+      }
+    },
+    "gods-samaier": {
+      "hover": {
+        "x": 59,
+        "y": 19,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "capital-hengli": {
+      "hover": {
+        "x": 73,
+        "y": 16,
+        "zoom": 2.6,
+        "fit": "cover"
+      }
+    },
+    "capital-chali": {
+      "hover": {
+        "x": 64,
+        "y": 14,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "capital-zhanmusi": {
+      "hover": {
+        "x": 77,
+        "y": 22,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "capital-jini": {
+      "hover": {
+        "x": 48,
+        "y": 40,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "capital-wolun": {
+      "hover": {
+        "x": 51,
+        "y": 25,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "capital-yifulin": {
+      "hover": {
+        "x": 38,
+        "y": 11,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "capital-yilishabai": {
+      "hover": {
+        "x": 62,
+        "y": 11,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "capital-liujie": {
+      "hover": {
+        "x": 34,
+        "y": 25,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "capital-zhannifu": {
+      "hover": {
+        "x": 65,
+        "y": 22,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "capital-gedeng": {
+      "hover": {
+        "x": 44,
+        "y": 11,
+        "zoom": 2.55,
+        "fit": "cover"
+      }
+    },
+    "capital-10.1": {
+      "hover": {
+        "x": 52,
+        "y": 14,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "capital-10.2": {
+      "hover": {
+        "x": 54,
+        "y": 16,
+        "zoom": 2.25,
+        "fit": "cover"
+      }
+    },
+    "gods-biexibu": {
+      "hover": {
+        "x": 50,
+        "y": 9,
+        "zoom": 3.5,
+        "fit": "cover"
+      }
+    },
+    "constellations-tianchengzuo": {
+      "board": {
+        "x": 49,
+        "y": 0,
+        "zoom": 1,
+        "fit": "cover"
+      },
+      "hover": {
+        "x": 50,
+        "y": 19,
+        "zoom": 2.35,
+        "fit": "cover"
+      }
+    },
+    "constellations-tianchengzuo-art-2": {
+      "board": {
+        "x": 43,
+        "y": 16,
+        "zoom": 1,
+        "fit": "cover"
+      },
+      "hover": {
+        "x": 43,
+        "y": 25,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "constellations-chunvzuo-art-2": {
+      "board": {
+        "x": 51,
+        "y": 16,
+        "zoom": 1,
+        "fit": "cover"
+      },
+      "hover": {
+        "x": 45,
+        "y": 24,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "constellations-chunvzuo-art-3": {
+      "board": {
+        "x": 51,
+        "y": 16,
+        "zoom": 1,
+        "fit": "cover"
+      },
+      "hover": {
+        "x": 45,
+        "y": 24,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "constellations-chunvzuo-art-5": {
+      "board": {
+        "x": 51,
+        "y": 16,
+        "zoom": 1,
+        "fit": "cover"
+      },
+      "hover": {
+        "x": 45,
+        "y": 24,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "constellations-chunvzuo-art-4": {
+      "board": {
+        "x": 51,
+        "y": 16,
+        "zoom": 1,
+        "fit": "cover"
+      },
+      "hover": {
+        "x": 45,
+        "y": 24,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "constellations-chunvzuo": {
+      "board": {
+        "x": 51,
+        "y": 16,
+        "zoom": 1,
+        "fit": "cover"
+      },
+      "hover": {
+        "x": 45,
+        "y": 25,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "classic-futiya": {
+      "board": {
+        "x": 50,
+        "y": 15,
+        "zoom": 1,
+        "fit": "cover"
+      },
+      "hover": {
+        "x": 66,
+        "y": 21,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "classic-tangsen": {
+      "board": {
+        "x": 51,
+        "y": 15,
+        "zoom": 1,
+        "fit": "cover"
+      },
+      "hover": {
+        "x": 49,
+        "y": 34,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "classic-tiruisha": {
+      "hover": {
+        "x": 58,
+        "y": 32,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "classic-molisi": {
+      "board": {
+        "x": 58,
+        "y": 15,
+        "zoom": 1,
+        "fit": "cover"
+      },
+      "hover": {
+        "x": 64,
+        "y": 35,
+        "zoom": 2.5,
+        "fit": "cover"
+      }
+    },
+    "constellations-sheshouzuo": {
+      "hover": {
+        "x": 46,
+        "y": 25,
+        "zoom": 2.35,
+        "fit": "cover"
+      }
+    },
+    "constellations-sheshouzuo-art-2": {
+      "hover": {
+        "x": 56,
+        "y": 58,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "constellations-sheshouzuo-art-3": {
+      "hover": {
+        "x": 45,
+        "y": 42,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "potato-songzangzhe": {
+      "board": {
+        "x": 50,
+        "y": 15,
+        "zoom": 1,
+        "fit": "cover"
+      },
+      "hover": {
+        "x": 50,
+        "y": 20,
+        "zoom": 2.4,
+        "fit": "cover"
+      }
+    },
+    "gods-mamen": {
+      "hover": {
+        "x": 51,
+        "y": 30,
+        "zoom": 2.15,
+        "fit": "cover"
+      }
+    },
+    "yuepunk-yinhua": {
+      "hover": {
+        "x": 40,
+        "y": 19,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "potato-heijieke": {
+      "hover": {
+        "x": 55,
+        "y": 10,
+        "zoom": 2.35,
+        "fit": "cover"
+      }
+    },
+    "classic-fansuo": {
+      "hover": {
+        "x": 50,
+        "y": 27,
+        "zoom": 2.4,
+        "fit": "cover"
+      }
+    },
+    "yuepunk-laoma": {
+      "hover": {
+        "x": 63,
+        "y": 27,
+        "zoom": 2.6,
+        "fit": "cover"
+      }
+    },
+    "knights-lanmaluoke": {
+      "hover": {
+        "x": 66,
+        "y": 22,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "knights-jialahade": {
+      "hover": {
+        "x": 51,
+        "y": 12,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "knights-gaowen": {
+      "hover": {
+        "x": 64,
+        "y": 17,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "knights-dagenite": {
+      "hover": {
+        "x": 56,
+        "y": 31,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "knights-beideweier": {
+      "hover": {
+        "x": 50,
+        "y": 21,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "knights-paxiweier": {
+      "hover": {
+        "x": 37,
+        "y": 17,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "knights-jiahelisi": {
+      "hover": {
+        "x": 53,
+        "y": 31,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "knights-jielante": {
+      "hover": {
+        "x": 45,
+        "y": 11,
+        "zoom": 2.15,
+        "fit": "cover"
+      }
+    },
+    "knights-baosi": {
+      "hover": {
+        "x": 63,
+        "y": 26,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "knights-modeleide": {
+      "hover": {
+        "x": 42,
+        "y": 16,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "knights-aikete": {
+      "hover": {
+        "x": 64,
+        "y": 18,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "constellations-mojiezuo": {
+      "hover": {
+        "x": 50,
+        "y": 21,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "constellations-shuipingzuo": {
+      "hover": {
+        "x": 42,
+        "y": 22,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "constellations-shizizuo": {
+      "hover": {
+        "x": 42,
+        "y": 21,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "constellations-baiyangzuo": {
+      "hover": {
+        "x": 48,
+        "y": 41,
+        "zoom": 1.5,
+        "fit": "cover"
+      }
+    },
+    "constellations-shuangyuzuo": {
+      "hover": {
+        "x": 39,
+        "y": 23,
+        "zoom": 2.4,
+        "fit": "cover"
+      }
+    },
+    "constellations-jvxiezuo": {
+      "hover": {
+        "x": 40,
+        "y": 21,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "potato-fengxingzhe": {
+      "hover": {
+        "x": 55,
+        "y": 20,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "potato-bingfengleisai": {
+      "hover": {
+        "x": 38,
+        "y": 18,
+        "zoom": 2.65,
+        "fit": "cover"
+      }
+    },
+    "potato-yuansushi": {
+      "hover": {
+        "x": 52,
+        "y": 24,
+        "zoom": 2.2,
+        "fit": "cover"
+      }
+    },
+    "potato-xiehunsan": {
+      "hover": {
+        "x": 41,
+        "y": 23,
+        "zoom": 2.35,
+        "fit": "cover"
+      }
+    },
+    "potato-maidezhanshi": {
+      "hover": {
+        "x": 30,
+        "y": 11,
+        "zoom": 3,
+        "fit": "cover"
+      }
+    },
+    "potato-huoyanxingzhe": {
+      "hover": {
+        "x": 55,
+        "y": 14,
+        "zoom": 2.5,
+        "fit": "cover"
+      }
+    },
+    "gods-luxifa": {
+      "hover": {
+        "x": 55,
+        "y": 22,
+        "zoom": 2,
+        "fit": "cover"
+      }
+    },
+    "gods-asimode": {
+      "hover": {
+        "x": 61,
+        "y": 24,
+        "zoom": 2.25,
+        "fit": "cover"
+      }
+    },
+    "gods-beierfenge": {
+      "hover": {
+        "x": 61,
+        "y": 18,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "classic-duoluolisi": {
+      "board": {
+        "x": 51,
+        "y": 3,
+        "zoom": 1,
+        "fit": "cover"
+      },
+      "hover": {
+        "x": 59,
+        "y": 30,
+        "zoom": 2.45,
+        "fit": "cover"
+      }
+    },
+    "classic-duoluolisi-lucky": {
+      "board": {
+        "x": 48,
+        "y": 16,
+        "zoom": 1,
+        "fit": "cover"
+      },
+      "hover": {
+        "x": 49,
+        "y": 26,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "classic-duoluolisi-destined": {
+      "hover": {
+        "x": 62,
+        "y": 21,
+        "zoom": 2.15,
+        "fit": "cover"
+      }
+    },
+    "wulin-ronin": {
+      "hover": {
+        "x": 40,
+        "y": 24,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "wulin-malgana": {
+      "hover": {
+        "x": 46,
+        "y": 31,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "wulin-muguiying": {
+      "hover": {
+        "x": 52,
+        "y": 14,
+        "zoom": 3.05,
+        "fit": "cover"
+      }
+    },
+    "wulin-quixote": {
+      "hover": {
+        "x": 46,
+        "y": 12,
+        "zoom": 2.65,
+        "fit": "cover"
+      }
+    },
+    "wulin-smith": {
+      "hover": {
+        "x": 59,
+        "y": 17,
+        "zoom": 2.5,
+        "fit": "cover"
+      }
+    },
+    "wulin-kamiizumi-art-2": {
+      "hover": {
+        "x": 57,
+        "y": 31,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "wulin-kamiizumi": {
+      "hover": {
+        "x": 48,
+        "y": 24,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "wulin-pietro": {
+      "hover": {
+        "x": 56,
+        "y": 13,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "avalon-morgana": {
+      "hover": {
+        "x": 46,
+        "y": 15,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "avalon-balin": {
+      "hover": {
+        "x": 43,
+        "y": 19,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "avalon-taliesin": {
+      "hover": {
+        "x": 41,
+        "y": 12,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "avalon-pellinore": {
+      "hover": {
+        "x": 40,
+        "y": 15,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "avalon-agravain": {
+      "hover": {
+        "x": 65,
+        "y": 23,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "avalon-elaine": {
+      "hover": {
+        "x": 49,
+        "y": 21,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "avalon-green-knight": {
+      "hover": {
+        "x": 45,
+        "y": 22,
+        "zoom": 2.85,
+        "fit": "cover"
+      }
+    },
+    "avalon-viviane": {
+      "hover": {
+        "x": 46,
+        "y": 18,
+        "zoom": 2.4,
+        "fit": "cover"
+      }
+    },
+    "avalon-merlin": {
+      "hover": {
+        "x": 55,
+        "y": 23,
+        "zoom": 2.5,
+        "fit": "cover"
+      }
+    },
+    "classic-duoluolisi-nimble": {
+      "board": {
+        "x": 52,
+        "y": 10,
+        "zoom": 1,
+        "fit": "cover"
+      },
+      "hover": {
+        "x": 55,
+        "y": 29,
+        "zoom": 2.15,
+        "fit": "cover"
+      }
+    },
+    "avalon-merlin-observer": {
+      "hover": {
+        "x": 54,
+        "y": 19,
+        "zoom": 2.45,
+        "fit": "cover"
+      }
+    },
+    "avalon-merlin-art-2": {
+      "board": {
+        "x": 49,
+        "y": 11,
+        "zoom": 1,
+        "fit": "cover"
+      },
+      "hover": {
+        "x": 50,
+        "y": 25,
+        "zoom": 2.3,
+        "fit": "cover"
+      }
+    },
+    "wulin-grandmaster": {
+      "board": {
+        "x": 58,
+        "y": 8,
+        "zoom": 1,
+        "fit": "cover"
+      },
+      "hover": {
+        "x": 56,
+        "y": 18,
+        "zoom": 3.35,
+        "fit": "cover"
+      }
+    },
+    "round-table-assassin": {
+      "board": {
+        "x": 33,
+        "y": 16,
+        "zoom": 1,
+        "fit": "cover"
+      },
+      "hover": {
+        "x": 45,
+        "y": 32,
+        "zoom": 2,
+        "fit": "cover"
+      }
+    },
+    "round-table-loyal": {
+      "hover": {
+        "x": 48,
+        "y": 13,
+        "zoom": 2.45,
+        "fit": "cover"
+      }
+    },
+    "round-table-minion": {
+      "hover": {
+        "x": 53,
+        "y": 19,
+        "zoom": 1.75,
+        "fit": "cover"
+      }
+    },
+    "round-table-oberon": {
+      "hover": {
+        "x": 40,
+        "y": 17,
+        "zoom": 2,
+        "fit": "cover"
+      }
+    },
+    "wulin-huangdong": {
+      "hover": {
+        "x": 58,
+        "y": 26,
+        "zoom": 2.45,
+        "fit": "cover"
+      }
+    }
+  },
+  "cards": {
+    "classic-01": {
+      "card": null
+    }
+  }
+}

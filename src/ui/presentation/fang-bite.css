@@ -1,0 +1,16 @@
+.fang-bite {position:absolute; pointer-events:none; rotate:-9deg}
+.fang-bite svg {position:absolute; translate:-50% -50%; overflow:visible; filter:drop-shadow(0 3px 4px #210e28ac)}
+.fang-upper,.fang-lower { transform-origin:center; animation:jaw-clamp var(--fang-time) both }
+.fang-upper {--jaw:-1}
+.fang-lower {--jaw:1}
+@keyframes jaw-clamp {
+  0% { opacity:0; transform:translateY(calc(var(--jaw)*12px)) scale(.7) }
+  18% { opacity:1; transform:translateY(calc(var(--jaw)*24px)) scale(1.09); animation-timing-function:cubic-bezier(.58,.04,.86,.37) }
+  31% { transform:translateY(calc(var(--jaw)*-4px)) scale(1.04,.94) }
+  39%,53% {opacity:1; transform:none}
+  100% {opacity:0; transform:translateY(calc(var(--jaw)*8px)) scale(.79)}
+}
+@media (prefers-reduced-motion: reduce) {
+  .fang-bite .fang-upper, .fang-bite .fang-lower { animation-name: fang-fade; }
+  @keyframes fang-fade { 0%, 100% { opacity: 0; } 20%, 62% { opacity: 1; } }
+}

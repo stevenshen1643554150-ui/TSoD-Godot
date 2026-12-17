@@ -1,0 +1,18 @@
+.card-text-editor { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr); gap: 1rem; }
+.card-text-picker, .card-text-fields, .card-text-fields fieldset, .card-text-links { display: grid; align-content: start; gap: .55rem; min-width: 0; }
+.card-text-fields fieldset { border: 0; margin: 0; padding: 0; }
+.card-text-editor label, .card-text-list { display: grid; gap: .25rem; }
+.card-text-list { max-height: 65vh; overflow-y: auto; padding: 2px; }
+.card-text-list button { display: grid; text-align: left; min-width: 0; overflow-wrap: anywhere; }
+.card-text-list small { font-size: .79em; }
+.card-text-fields :is(input, select, textarea) { width: 100%; }
+.card-text-fields textarea { resize: vertical; user-select: text; -webkit-user-select: text; }
+.card-text-fields :is(h2,h3,p) { margin: 0; }
+.card-text-links { padding: .65rem; border: 1px solid var(--border, #81979a); border-radius: 8px; overflow-wrap: anywhere; }
+.card-text-links ul { margin: 0; padding: 0; list-style: none; }
+.card-text-links li, .card-text-fields footer, .card-text-language { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.card-text-links li { margin-block: .2rem; justify-content: space-between; }
+@media (max-width: 680px) {
+  .card-text-editor { grid-template-columns: minmax(0, 1fr); }
+  .card-text-list { max-height: 25vh; }
+}

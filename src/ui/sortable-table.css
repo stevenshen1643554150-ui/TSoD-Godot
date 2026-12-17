@@ -1,0 +1,18 @@
+.table-sort-button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .3em;
+  width: auto;
+  padding: .12em .25em;
+  border: 0;
+  border-radius: .2em;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.table-sort-button span { opacity: .48; }
+.table-sort-button:hover span, .table-sort-button:focus-visible span, th[aria-sort] .table-sort-button span { opacity: 1; }
+.table-sort-button:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }

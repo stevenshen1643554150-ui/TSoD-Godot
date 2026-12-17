@@ -1,0 +1,185 @@
+:root[data-ui-theme="paper"] {
+  --paper-fiber: url('../../../美术/界面/简约风/纸张纹理.svg');
+  --paper-back: url('../../../美术/界面/简约风/纸质牌背.svg');
+  --paper-ink: #272d29;
+  --paper-board: #eeebe3;
+  --paper-white: #fbfaf5;
+  --paper-raised: #fffef9;
+  --paper-green: #285448;
+  --paper-green-soft: #e0ebe4;
+  --paper-warm: #eee5db;
+  --paper-purple: #665076;
+  --paper-danger: #8b3c35;
+  --paper-shadow: 0 2px 5px #342c2012;
+  --panel: var(--paper-white);
+  --reading-ink: var(--paper-ink);
+  --reading-card: var(--paper-raised);
+  --muted: #565e55;
+  --edge: #c4c6b9;
+  --gold: #735023;
+  --teal: var(--paper-green);
+  --appearance-tile: var(--paper-raised);
+  --appearance-active: var(--paper-green-soft);
+  --appearance-accent: var(--paper-green);
+  --appearance-radius: 5px;
+  --button-hover-brightness: .92;
+  color-scheme: light;
+  color: var(--paper-ink);
+  accent-color: var(--paper-green);
+  background: var(--paper-board) var(--paper-fiber) repeat;
+
+  .lobby {
+    --lobby-border: var(--edge);
+    --lobby-surface: var(--paper-white);
+    color: var(--paper-ink);
+    background: var(--paper-board) var(--paper-fiber) repeat;
+  }
+  :is(.lobby-home, .startup-screen) { background: #f6f3eb var(--paper-fiber) repeat; }
+  .appearance-preview[data-theme-preview="paper"] {
+    background: var(--paper-back) center / auto 82% no-repeat, #f1eee5 var(--paper-fiber) repeat;
+  }
+  .lobby-hero::before { width: min(80%, 420px); aspect-ratio: auto; height: 1px; top: auto; bottom: 0; border: 0; background: #c3c6b8; opacity: 1; transform: translateX(-50%); }
+  .lobby-hero::after { content: none; }
+  .lobby-hero h1 { color: #263b32; }
+  :is(.lobby-hero p, .menu-entry small, .lobby label, .page-note, .lobby-footer) { color: var(--muted); }
+  :is(.lobby-wordmark, .lobby-mark, .menu-icon, .menu-arrow, .intermission-mark, .wordmark > span) { color: var(--paper-green); }
+  .lobby-top:has(.profile-trigger) { background: var(--paper-white); border-block-end: 1px solid var(--edge); border-radius: 0; }
+
+  :is(.lobby-panel, .startup-panel, .player-panel, .hand-tray, .opponent-tray, .support-zone, .log, .intermission,
+      .orders-details, .event-tester, .discard-panel, .choice-panel, .card-preview, .choice-resume, .dice-odds-panel,
+      .replay-inspector, .online-match-dock, .related-card-dialog, .plaza-toast, .touch-dice-preview, .drawer, .result-photo) {
+    color: var(--paper-ink);
+    background: var(--paper-white);
+    border-color: var(--edge);
+    border-radius: 6px;
+    box-shadow: var(--paper-shadow);
+  }
+  :is(.lobby-mission, .match-seat, .online-seats li, .deck-slot, .deck-peek li, .discard-preview li,
+      .replay-list li, .plaza-player-stats > div, .tester-controls) { background: #f0eee6; border-color: var(--edge); }
+  :is(.menu-entry, .lobby-button, .log-toggle, .removed-zone, .discard-close, .unit-drawer button, .primary,
+      .item-actions button, .event-tester button) {
+    color: var(--paper-ink);
+    background: var(--paper-white);
+    border-color: #a2aa9e;
+    border-radius: 5px;
+    box-shadow: none;
+  }
+  :is(.menu-entry, .lobby-button, .unit-drawer button):hover:not(:disabled, [aria-disabled="true"]) { border-color: var(--paper-green); }
+  :is(.menu-primary, .lobby-button.accent, .primary, .end-turn:not(:disabled)) {
+    color: #fffef8;
+    background: var(--paper-green);
+    border-color: #254c42;
+  }
+  .menu-primary :is(small, .menu-icon, .menu-arrow) { color: #e7f0e8; }
+  :is(.menu-primary, .lobby-button.accent, .primary, .end-turn):hover:not(:disabled) { background: #326757; }
+  :is(.surrender-button, .online-match-surrender, .game-confirm-accept).lobby-button {
+    color: var(--paper-danger);
+    background: #f7ece7;
+    border-color: #b99083;
+  }
+  .unit-drawer button[aria-disabled="true"] { color: #666d64; background: #efeee7; border-color: #cbccc2; }
+  :is(.lobby, .event-tester, .online-wager, .plaza-bet-dialog, .game) :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+    color: var(--paper-ink);
+    background: var(--paper-raised);
+    border-color: #a7ae9f;
+  }
+  .settings-panel input { accent-color: var(--paper-green); }
+  :is(.reason, .profile-error, .item-shortage, .deck-errors, .restricted-card-label, .item-actions button.item-shortage) { color: var(--paper-danger); }
+  .online-error { color: var(--paper-danger) !important; }
+
+  #root:has(.game) { min-block-size: 100dvh; background: var(--paper-board) var(--paper-fiber) repeat; }
+  .arena { background: linear-gradient(#eee6dc 0 47%, #fdfbf5 47% 53%, #e1ebe4 53%); border-color: #aeb5a7; border-radius: 6px; }
+  .lane-surfaces span { background: transparent; border-color: #a8b1a46e; border-radius: 4px; }
+  .enemy-hud { --seat-accent: #925a43; --seat-surface: var(--paper-warm); }
+  .friendly-hud { --seat-accent: #3c765f; --seat-surface: var(--paper-green-soft); }
+  .battle-row { --seat-card: #91a697; --seat-card-fill: var(--paper-raised); }
+  .enemy-row { --seat-card: #b3a08e; --seat-card-fill: var(--paper-raised); }
+  :is(.unit-card, .unit-sidebar, .image-box, .image-button, .cipher-slots li) { border-radius: 5px; box-shadow: var(--paper-shadow); }
+  .unit-card { padding: 2px; background: var(--seat-card-fill); }
+  .unit-card[data-unit-status="DORMANT"] { background: #e5e0e4; }
+  .unit-card[data-unit-status="NOT_DEPLOYED"] { border-style: dashed; }
+  .unit-card.concealed-unit { background: repeating-linear-gradient(135deg, #e7e4d8 0 5px, #eeece3 5px 10px); color: #655449; }
+  .unit-sidebar { background: #fbfaf4; border-color: var(--seat-card); }
+  .portrait { border-radius: 3px; }
+  .stats { background: #f6f4ec; color: var(--paper-ink); border-radius: 3px; }
+  .stats > span + span { border-inline-start-color: var(--edge); }
+  .stats .battle-icon { color: var(--paper-green); inline-size: clamp(10px, 1.1vw, 17px); block-size: auto; }
+  .stats > span + span .battle-icon { color: var(--paper-danger); }
+  :is(.lane-label, .duel-lines, .log li, .preview-keywords dd, .state-not_deployed, .unit-effects .unit-influences,
+      .unit-preview .unit-influences, .plaza-deck small, .plaza-table-footer small, .plaza-table .panel-heading > span,
+      .deck-peek-count.uncertain, .battle-showcase > p, .showcase-sheet > p) { color: var(--muted); }
+  .state-dormant { color: var(--paper-purple); }
+  :is(.unit-effects, .burden-item, .hero-target, .unit-keywords .keyword-chip) { background: #eeefe7; border-color: #c2c6b9; color: var(--paper-ink); }
+  .unit-effects.player-effects:empty { background: transparent; border-color: transparent; }
+  .burden-item-blocked { border-color: #fff; box-shadow: inset 0 0 0 1px #fff, 0 0 0 1px #809386; background: #d5e0d8; }
+  .log ol { scrollbar-color: #a5ac9e #eeefe8; }
+  .image-zone-title { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+  .image-zone[data-side="enemy"] > small { color: #794b3a; }
+  :is(.image-box, .image-button) { background: var(--paper-raised); border-color: #aa9469; }
+  .image-zone :is(.durability, .support-image-name) { color: #604a29; background: #fff9eaf2; }
+  .cipher-slots li { background: #eeeae9; border-color: #c0b1c5; color: var(--paper-purple); }
+  .cipher-slots li.occupied { background: #eee8f0; border-color: #ad96b3; color: var(--paper-purple); }
+  .sealed-cipher { position: absolute; inset: 0; display: grid; place-items: center; }
+  .sealed-cipher .battle-icon { inline-size: 36%; block-size: auto; }
+  .cipher-mic { background: var(--paper-raised); border-color: #a894b1; color: var(--paper-purple); }
+  .cipher-mic[aria-pressed="false"] { color: var(--paper-danger); border-color: #bf928b; }
+  .card-back { --card-back-print: var(--paper-back); color: transparent; background: #e4ebe5; border: 0; box-shadow: var(--paper-shadow); }
+  :is(.fx-hand-arrival, .fx-process-back) > .card-back {
+    background: none; box-shadow: none;
+  }
+
+  :is(.card-surface[data-card-tone], .collection-card, .detail-emblem) {
+    --card-ink: #32675d;
+    --card-fill: #edf4ef;
+    color: var(--paper-ink);
+    background: var(--paper-raised);
+    border-color: var(--edge);
+  }
+  :is(.card-surface[data-card-tone="image"], .collection-card.card-image) { --card-ink: #795721; --card-fill: #f6efdf; }
+  :is(.card-surface[data-card-tone="cipher"], .collection-card.card-cipher) { --card-ink: #6b4d7b; --card-fill: #f2edf4; }
+  .card-surface[data-card-tone="ember"] { --card-ink: #844c37; --card-fill: #f7ede5; }
+  .card-surface[data-card-tone="violet"] { --card-ink: #694f7a; --card-fill: #f2edf4; }
+  .card-surface[data-card-tone] .card-art { background: var(--card-fill); }
+  :is(.card, .collection-card, .detail-card-art, .detail-unit-art, .view-option, .display-card-art) { border-radius: 5px; }
+  :is(.card-surface[data-card-tone].card, .collection-card, .view-option, .card-preview:has(> .preview-label),
+      .detail-card-art, .detail-unit-art, .battle-showcase:not(.battle-showcase-destroy), .showcase-sheet) {
+    box-shadow: inset 0 2px var(--card-ink, var(--teal)), var(--paper-shadow);
+  }
+  .collection-card[data-card-tone="plugin"] {
+    --card-ink: #944557;
+    --card-fill: #f9edef;
+    background: var(--card-fill);
+    border-color: var(--card-ink);
+  }
+  .card-preview > .preview-label { padding: 5px 8px; border-radius: 4px; background: var(--card-fill); }
+  .card-preview .preview-label small { color: var(--card-ink); }
+  .view-action-art { color: var(--paper-green); background: var(--paper-green-soft); }
+  .view-action-art > .view-action-symbol { text-shadow: none; }
+  .selected { border-color: #866836 !important; box-shadow: inset 0 0 0 2px #866836; }
+  .target { border-color: var(--paper-green) !important; box-shadow: inset 0 0 0 1px var(--paper-green), 0 0 0 2px var(--paper-green); }
+  .target:hover { background: var(--paper-green-soft); }
+  .end-turn-ready { outline: 2px solid #8b591c; outline-offset: 2px; box-shadow: none; }
+  .turn-notice { color: var(--paper-green); background: #faf9f0f5; border-color: #91a898; box-shadow: var(--paper-shadow); }
+
+  :is(.choice-scrim, .touch-preview-scrim, .replay-overlay) { background: #242c265e; }
+  dialog::backdrop { background: #242c265e; }
+  :is(.cipher-prompt, .cipher-wait-banner) { background: #eee8f0; border-color: #ae9eb7; color: #564360; }
+  .challenge-map-scroll { background: #f5f2e9; border-color: var(--edge); }
+  .challenge-map-plane {
+    background-image: linear-gradient(to right, #71877333 1px, transparent 1px), linear-gradient(to top, #71877333 1px, transparent 1px);
+    box-shadow: -1px 1px #9aa692;
+  }
+  :is(.challenge-map-axis, .challenge-map-name, .challenge-goal) { color: var(--paper-green); text-shadow: none; }
+  .challenge-map-node > strong { background: var(--paper-raised); }
+  .challenge-map-node[data-latest] { border-color: var(--paper-green); box-shadow: 0 0 0 4px #9fbca7; }
+  .challenge-map-link:not([data-locked]) { background: #738b7d; }
+  .lottery-stage { background: #f2efe5 var(--paper-fiber) repeat; border-color: var(--edge); }
+  .lottery-seal { color: var(--paper-green); border-color: #8d9f91; background: var(--paper-green-soft); box-shadow: var(--paper-shadow); }
+  .lottery-stage[data-celebrate="true"] { background: radial-gradient(ellipse, #fbf3de, #e7e8df 80%); }
+  .online-match-toggle .online-match-your-turn { color: #235a44; }
+  .online-match-dock[data-collapsed="true"] { background: transparent; box-shadow: none; }
+
+  @media (min-width: 800px) and (max-height: 650px) {
+    .image-zone-title { flex-direction: column; gap: 0; }
+  }
+}

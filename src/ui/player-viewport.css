@@ -1,0 +1,364 @@
+.lobby.lobby-home {
+  block-size: 100dvh;
+  min-block-size: 0;
+  overflow: clip;
+  align-content: stretch;
+  grid-template-areas: "header" "hero" "menu" "footer";
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: clamp(5px, 1.65dvh, 20px);
+  padding-block: clamp(8px, 2dvh, 22px);
+}
+.lobby.online-home {
+  grid-template-areas: "header" "hero" "menu";
+  grid-template-rows: auto auto minmax(0, 1fr);
+  padding-block-start: 0;
+}
+.lobby-home > .lobby-top { grid-area: header; }
+.lobby-home > .lobby-hero { grid-area: hero; padding-block: clamp(0px, 2dvh, 26px); }
+.lobby-home > .lobby-footer { grid-area: footer; }
+.lobby-home .lobby-hero p { margin-top: clamp(3px, 1dvh, 12px); }
+.lobby-home .lobby-mark { margin-bottom: clamp(2px, .8dvh, 10px); }
+.lobby-home .lobby-menu-layout {
+  grid-area: menu;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 30%);
+  align-self: stretch;
+  min-block-size: 0;
+  width: min(1120px, 100%);
+}
+.lobby-home .lobby-menu-layout:not(:has(> .lobby-missions)) { grid-template-columns: minmax(0, 1fr); }
+.lobby-home .lobby-menu-layout > .lobby-nav {
+  grid-column: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: center;
+  width: 100%;
+  max-inline-size: 760px;
+  gap: clamp(5px, 1.2dvh, 12px);
+}
+.lobby-home .menu-entry { min-block-size: clamp(44px, 9.5dvh, 82px); }
+.lobby-home .lobby-menu-layout > .lobby-missions {
+  position: static;
+  align-self: center;
+  max-block-size: 100%;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.lobby-home .lobby-mobile-shortcuts { display: none; }
+.lobby-home .lobby-missions-dialog {
+  width: min(400px, calc(100% - 24px));
+  max-block-size: calc(100dvh - 24px);
+  margin: auto;
+  padding: 8px;
+  border: 1px solid var(--lobby-border);
+  border-radius: 12px;
+  background: var(--lobby-surface);
+  color: inherit;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.lobby-missions-dialog::backdrop { background: #070d18ad; }
+.lobby-missions-dialog > button { display: block; margin: 0 0 6px auto; }
+.lobby-missions-dialog > .lobby-missions { position: static; }
+
+@media (min-height: 960px) and (min-width: 1000px) {
+  .lobby-home .lobby-menu-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(420px, 590px) minmax(250px, 1fr);
+  }
+  .lobby-home .lobby-menu-layout:has(> .lobby-missions) > .lobby-nav { grid-column: 2; }
+  .lobby-home .lobby-menu-layout > .lobby-nav {
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: 590px;
+    gap: clamp(6px, .8dvh, 12px);
+  }
+  .lobby-home .menu-entry { min-block-size: clamp(55px, 6dvh, 82px); padding-block: 9px; }
+}
+@media (max-width: 760px), (max-height: 650px) {
+  .lobby-home .lobby-menu-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: clamp(4px, 1.5dvh, 12px);
+  }
+  .lobby-home .lobby-menu-layout > .lobby-missions { display: none; }
+  .lobby-home .lobby-mobile-shortcuts { display: flex; gap: 6px; justify-content: center; }
+}
+@media (max-width: 620px), (max-height: 570px) {
+  .lobby-home .menu-entry {
+    grid-template-columns: 1.15em minmax(0, 1fr) .65em;
+    padding: 6px 8px;
+    gap: 5px;
+    min-height: 0;
+  }
+  .lobby-home .menu-entry strong { font-size: clamp(.85rem, 3.8vw, 1.13rem); }
+  .lobby-home .menu-entry :is(.menu-icon, .menu-arrow) { font-size: 1.12rem; }
+}
+@media (max-width: 760px) and (max-height: 690px) {
+  .lobby-home .menu-entry { min-block-size: 44px; }
+  .lobby-home .menu-entry small { display: none; }
+}
+@media (max-height: 570px) {
+  .lobby.lobby-home { gap: 4px; padding-block-end: 6px; }
+  .lobby-home > .lobby-hero { padding-block: 0; }
+  .lobby-home .lobby-hero h1 { font-size: clamp(1.45rem, 7.5dvh, 2.8rem); }
+  .lobby-home .lobby-hero :is(.lobby-mark, p), .lobby-home .menu-entry small { display: none; }
+  .lobby-home .menu-entry { min-block-size: 36px; }
+}
+@media (max-height: 460px) and (min-width: 560px) {
+  .lobby-home .lobby-menu-layout > .lobby-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-height: 370px) {
+  .lobby-home .menu-entry { min-block-size: 32px; }
+  .lobby-home :is(.lobby-mobile-shortcuts button, .lobby-footer .lobby-button) { min-block-size: 27px; padding-block: 3px; }
+}
+
+/* Enlarge the reading and interaction scale without changing the board's coordinate system. */
+@media (min-width: 800px) and (min-height: 501px), (min-width: 800px) and (pointer: fine) {
+  html[data-layer-duel] { font-size: clamp(16px, min(1.7vw, 2.9dvh), 22.4px); }
+  .game:has(> .battle-layout), .battle-showcase-dock:not([data-team-showcase]) {
+    --header-height: clamp(44px, 7.2dvh, 86px);
+  }
+  .game > .battle-layout {
+    --hud-row: clamp(108px, 17.5dvh, 192px);
+    --hand-card-size: clamp(70px, 15.5dvh, 180px);
+    --visible-hand-row: calc(var(--hand-card-size) + clamp(47px, 7.2dvh, 86px));
+    grid-template-columns: clamp(118px, 14vw, 290px) minmax(0, 1fr)
+      clamp(126px, 14vw, 276px) clamp(92px, 11vw, 208px);
+  }
+  .game .arena { --arena-inline: clamp(8px, 2.3vw, 54px); }
+  .game .slot-wrap { block-size: 100%; width: min(100%, clamp(182px, 32dvh, 380px)); }
+}
+
+@media (orientation: portrait) and (min-width: 800px) and (max-width: 1100px) {
+  .game > .battle-layout {
+    --hud-row: clamp(110px, 13dvh, 150px);
+    --hand-card-size: clamp(66px, 9.5dvh, 104px);
+    --visible-hand-row: calc(var(--hand-card-size) + 68px);
+    grid-template-columns: clamp(104px, 14vw, 154px) minmax(0, 1fr)
+      clamp(138px, 21vw, 220px) clamp(92px, 13vw, 138px);
+    grid-template-areas:
+      "enemy-hud opponent-tray enemy-support enemy-image"
+      "arena arena arena arena"
+      "friendly-hud hand-tray friendly-support friendly-image"
+      "log orders orders orders";
+    grid-template-rows: var(--hud-row) minmax(0, 1fr) var(--visible-hand-row) auto;
+  }
+  .game > .battle-layout:has(> .open-hand-tray) {
+    grid-template-rows: var(--visible-hand-row) minmax(0, 1fr) var(--visible-hand-row) auto;
+  }
+  .game .battle-layout :is(.orders, .battle-side, .image-rack) { display: contents; }
+  .game .battle-layout .image-zone[data-side="enemy"] { grid-area: enemy-image; }
+  .game .battle-layout .image-zone[data-side="friendly"] { grid-area: friendly-image; }
+  .game .battle-layout .image-zone-title { font-size: .82rem; }
+  .game .battle-layout .player-skin-avatar.crest { inline-size: clamp(36px, 5.5vw, 62px); }
+  .game .battle-layout .hero-label strong { font-size: .88rem; }
+  .game .battle-layout .arena {
+    --arena-inline: 16px;
+    grid-template-rows: minmax(0, 1fr) clamp(14px, 2dvh, 26px) minmax(0, 1fr);
+  }
+  .game .battle-layout .slot-wrap {
+    container-type: inline-size;
+    width: 100%;
+    align-items: center;
+  }
+  .game .battle-layout .slot {
+    --tablet-slot-gap: 6px;
+    --tablet-portrait-width: calc((100cqw - var(--tablet-slot-gap)) * .58);
+    --tablet-stats-height: 32px;
+    gap: var(--tablet-slot-gap);
+    grid-template-columns: var(--tablet-portrait-width) minmax(0, 1fr);
+    block-size: min(100%, calc((var(--tablet-portrait-width) - 2px) / var(--unit-board-ratio) + var(--tablet-stats-height) + 2px));
+  }
+  .game .battle-layout .stats { min-block-size: var(--tablet-stats-height); }
+  .game .battle-layout .orders-footer {
+    grid-area: orders;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 799px) and (orientation: portrait) {
+  .game .battle-layout .resources { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+  .game .battle-layout .hero-pile .pile-label { display: none; }
+  .game .battle-layout {
+    --hand-card-size: clamp(45px, min(17vw, 9.5dvh), 80px);
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto auto 34px;
+    grid-template-areas:
+      "enemy-hud enemy-support enemy-image"
+      "opponent-tray opponent-tray opponent-tray"
+      "arena arena arena"
+      "friendly-hud friendly-support friendly-image"
+      "hand-tray hand-tray hand-tray"
+      "orders orders orders"
+      "log log log";
+  }
+  .game .battle-layout .arena { grid-template-rows: minmax(0, 1fr) 10px minmax(0, 1fr); }
+  .game .battle-layout .slot-wrap { block-size: 100%; }
+  .game .battle-layout .slot { grid-template-rows: minmax(0, 1fr) calc(.72rem * 1.2 + 6px); }
+  .game .battle-layout .orders-footer { position: static; }
+}
+@media (max-width: 799px) and (orientation: portrait) and (max-height: 710px) {
+  .game { --layout-gap: 4px; }
+  .game .masthead .lobby-button { min-block-size: 30px; }
+  .game .battle-layout .player-skin-avatar.crest { inline-size: 30px; }
+  .game .battle-layout .hero-pile { min-block-size: 20px; padding: 1px 3px; }
+  .game .battle-layout .image-box, .game .battle-layout .image-button { inline-size: 45px; }
+  .game .battle-layout .hand-hud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 4px;
+  }
+  .game .battle-layout .hero-energy { flex: 1 1 60px; padding: 2px 3px; }
+  .game .battle-layout .opponent-tray:has(.card-backs) {
+    grid-template-columns: minmax(0, 1fr) max-content clamp(24px, 9vw, 42px);
+  }
+  .game .battle-layout .opponent-tray:has(.card-backs) > .hand-hud { grid-area: 1 / 1; }
+  .game .battle-layout .opponent-tray:has(.card-backs) > .hand-tray-indicators {
+    display: flex;
+    grid-area: 1 / 2;
+  }
+  .game .battle-layout .opponent-tray:has(.card-backs) > .card-backs {
+    grid-area: 1 / 3; min-inline-size: 0; overflow: clip; gap: 0;
+  }
+  .game .battle-layout .opponent-status-slot { grid-area: 2 / 1 / 3 / -1; justify-self: center; }
+}
+@media (max-width: 799px) and (orientation: portrait) and (max-height: 600px) {
+  .game .battle-layout {
+    grid-template-areas:
+      "enemy-hud enemy-support enemy-image"
+      "opponent-tray opponent-tray opponent-tray"
+      "arena arena arena"
+      "friendly-hud friendly-support friendly-image"
+      "hand-tray hand-tray hand-tray"
+      "orders orders orders";
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+  }
+  .game .battle-layout .orders-footer:not(:empty) { inline-size: calc(100% - 62px); justify-self: end; }
+}
+@media (max-width: 799px) and (orientation: portrait), (orientation: portrait) and (min-width: 800px) and (max-width: 1100px) {
+  .game .battle-layout[data-hand-targeting] .battle-side > .log:not(.collapsed) { display: none; }
+  .game .battle-layout .hand-tray-indicators:has(.hand-target-prompt) {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    column-gap: 4px;
+  }
+  .game .battle-layout .hand-target-prompt {
+    display: block; grid-column: 1; grid-row: 1;
+    color: var(--gold); font-size: .75rem; line-height: 1.2;
+  }
+  .game .battle-layout .hand-tray-indicators:has(.hand-target-prompt) > .player-effects { display: none; }
+  .game .battle-layout .hand-tray-indicators:has(.hand-target-prompt) > .hand-tray-count { grid-column: 2; }
+}
+@media (orientation: landscape) and (max-width: 799px), (orientation: landscape) and (max-width: 1100px) and (max-height: 500px) and (pointer: coarse) {
+  .game .battle-layout { grid-template-rows: auto minmax(0, 1fr) auto; }
+}
+.game .masthead[data-live-spectating] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
+}
+.masthead[data-live-spectating] .masthead-main {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 5px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.game .masthead[data-live-spectating] .wordmark {
+  flex: 1 1 auto;
+  margin-inline-end: 0;
+  white-space: nowrap;
+}
+.masthead[data-live-spectating] .wordmark > div { min-inline-size: 0; }
+.game .masthead[data-live-spectating] :is(.wordmark h1, .spectator-mode, .spectator-view-switch, .masthead-actions > [role="status"]) {
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.masthead[data-live-spectating] .masthead-tools { flex-wrap: nowrap; gap: 5px; }
+.game .masthead[data-live-spectating] .lobby-button { white-space: nowrap; }
+.masthead[data-live-spectating] .masthead-actions > :is(button, .animation-speed-control) { flex-shrink: 0; }
+.masthead[data-live-spectating] .masthead-actions > .spectator-view-switch {
+  inline-size: clamp(4.5rem, 15vw, 11rem);
+  flex-shrink: 1;
+}
+.masthead[data-live-spectating] :is(.build, .masthead-actions > [role="status"]) { min-inline-size: 0; }
+@media (max-width: 1200px) {
+  .game .masthead[data-live-spectating] .build { display: none; }
+  .game .masthead[data-live-spectating] .wordmark h1 { font-size: 1rem; }
+  .game .masthead[data-live-spectating] .turn { inline-size: clamp(3.2rem, 11vw, 6.3rem); }
+  .game .masthead[data-live-spectating] .lobby-button:not(.hud-icon-button) {
+    font-size: .75rem;
+    padding-inline: 5px;
+  }
+}
+@media (min-width: 700px) {
+  .game .masthead[data-live-spectating] .battle-keywords { display: inline-flex; }
+  .game .masthead[data-live-spectating] .animation-speed-control { display: inline-flex; }
+}
+@media (orientation: landscape) {
+  .game .masthead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: center;
+    column-gap: clamp(5px, .7vw, 10px);
+  }
+  .game .masthead .masthead-main {
+    --battle-turn-width: clamp(3.2rem, 11vw, 9rem);
+    display: grid;
+    grid-template-columns: minmax(var(--battle-turn-width), 1fr) minmax(0, max-content);
+    align-items: center;
+    gap: clamp(5px, .7vw, 10px);
+    overflow: visible;
+  }
+  .game .masthead-info, .game .masthead-actions, .game .masthead-tools {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: clamp(4px, .55vw, 9px);
+    min-inline-size: 0;
+  }
+  .game .masthead-info .turn {
+    inline-size: var(--battle-turn-width);
+    flex: none;
+  }
+  .game .masthead-info .wordmark { flex: 0 1 auto; margin-inline-end: 0; }
+  .game .masthead-info .wordmark > div { min-inline-size: 0; }
+  .game .masthead-info :is(.wordmark h1, .spectator-mode, .build),
+  .game .masthead-actions > :is(.spectator-view-switch, [role="status"]) {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .game .masthead-info .challenge-goal { order: 0; flex: 0 0 max-content; }
+  .game .masthead-actions {
+    overflow: auto hidden;
+    scrollbar-width: none;
+  }
+  .game .masthead-actions > :is(button, .animation-speed-control), .game .masthead-tools > * { flex: none; }
+  .game .masthead :is(.masthead-actions, .masthead-tools) .lobby-button { white-space: nowrap; }
+}
+@media (orientation: landscape) and (max-width: 1199px) {
+  .game .masthead .wordmark h1 { font-size: 1.05rem; }
+  .game .masthead .lobby-button:not(.hud-icon-button) { font-size: .75rem; padding-inline: 5px; }
+  .game .masthead .animation-speed-control > button { inline-size: 25px; }
+  .game .masthead-info .position-meter { width: 118px; min-inline-size: 0; }
+  .game .masthead-info .position-meter strong { overflow: hidden; text-overflow: ellipsis; }
+}
+@media (pointer: coarse) {
+  html:is([data-layer-duel], [data-layer-choice]), html:is([data-layer-duel], [data-layer-choice]) body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  @container (max-width: 180px) {
+    .game .battle-layout .player-panel .resources {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2px;
+    }
+    .game .battle-layout .hero-pile { gap: 2px; padding-inline: 3px; }
+    .game .battle-layout .hero-pile .pile-label { display: none; }
+    .game .battle-layout .hero-pile dd { font-size: .75rem; }
+  }
+}

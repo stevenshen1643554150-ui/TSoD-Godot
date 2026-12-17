@@ -1,0 +1,53 @@
+.music-player-trigger {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 36px;
+  padding: 5px;
+}
+.music-player-trigger svg { width: 19px; height: 19px; }
+@media (max-width: 1100px) {
+  .masthead:has(.music-player-trigger) {
+    height: auto;
+    min-height: var(--header-height);
+    flex-wrap: wrap;
+    column-gap: clamp(5px, .85vw, 16px);
+  }
+}
+.music-player {
+  --music-player-inset: clamp(8px, 2vw, 24px);
+  inset: var(--music-player-inset) var(--music-player-inset) auto auto;
+  box-sizing: border-box;
+  margin: 0;
+  width: min(450px, calc(100vw - 2 * var(--music-player-inset)));
+  max-block-size: calc(100dvh - 2 * var(--music-player-inset));
+  overflow: hidden auto;
+  color: inherit;
+}
+.music-player[open] { display: flex; flex-direction: column; }
+.music-player > :not(.music-tracks) { flex-shrink: 0; }
+.music-player::backdrop { background: #16102150; }
+.music-current { margin-block: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.music-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.music-import { position: relative; display: inline-grid; place-items: center; cursor: pointer; }
+.music-import:focus-within { outline: 2px solid var(--teal); outline-offset: 2px; }
+.music-player > .muted, .music-player > .reason { margin-block-start: 12px; }
+.music-tracks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.music-tracks li {
+  display: flex; align-items: center; gap: 5px;
+  padding: 4px 0; border-top: 1px solid var(--edge);
+}
+.music-tracks .lobby-button { flex: none; min-height: 30px; padding: 3px 8px; font-size: .8rem; white-space: nowrap; }
+.music-player .music-track-eligibility { flex: 1; display: flex; gap: 5px; align-items: center; min-inline-size: 0; color: inherit; }
+.music-track-eligibility input { flex: none; }
+.music-track-eligibility span { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

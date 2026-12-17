@@ -1,0 +1,19 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+ <defs>
+  <radialGradient id="milk" cx=".43" cy=".36" r=".61">
+   <stop stop-color="#fff"/><stop offset=".63" stop-color="#fffae9"/>
+   <stop offset=".87" stop-color="#f8ead8"/><stop offset="1" stop-color="#d8ae92"/>
+  </radialGradient>
+  <linearGradient id="jam" x2=".8" y2="1">
+   <stop stop-color="#fb6870"/><stop offset="1" stop-color="#aa183e"/>
+  </linearGradient>
+  <path id="blob" d="M56 44C47 27 59 15 68 31S78 48 83 32C91 6 101 17 95 36S105 48 121 32S149 31 130 45S115 62 133 60S155 73 135 75S116 89 137 95S145 116 125 105S107 101 112 118S108 139 102 125S88 113 88 136S76 153 77 136S70 106 60 124S38 134 50 118S41 106 30 112S4 110 24 99S41 85 23 84S5 70 27 73S44 62 30 56S15 29 36 42S60 58 56 44Z"/>
+ </defs>
+ <use xlink:href="#blob" y="3" fill="#6b392a" opacity=".36"/>
+ <use xlink:href="#blob" fill="url(#milk)" stroke="#fff9ed" stroke-width="1.5"/>
+ <path d="M35 83C31 64 58 60 53 53C65 68 74 40 95 51S127 65 116 87S94 113 69 110S40 105 35 83" fill="url(#milk)"/>
+ <path fill="url(#jam)" d="M42 76Q52 58 72 67Q53 64 42 76M96 60Q117 66 105 85Q111 71 96 60M59 96Q80 108 95 88Q88 110 59 96"/>
+ <path d="M51 85Q46 76 72 66C85 62 85 54 85 54Q109 85 80 94Q58 105 51 85" fill="url(#milk)"/>
+ <g fill="#fffdf5"><circle cx="40" cy="27" r="5"/><circle cx="16" cy="63" r="3"/><circle cx="125" cy="126" r="4"/><circle cx="94" cy="105" r="4"/><circle cx="26" cy="129" r="3"/></g>
+ <path stroke="white" fill="none" stroke-width="4" stroke-linecap="round" d="M59 79Q61 75 77 69M98 54L115 44M29 78L23 77M96 94L104 88M82 124V134"/>
+</svg>

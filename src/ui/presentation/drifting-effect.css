@@ -1,0 +1,73 @@
+.drifting-effect {
+  position: absolute; z-index: 3; pointer-events: none;
+  --drift-ink: #ff7b99;
+}
+.drifting-effect[data-effect="drift-soul"] { --drift-ink: #91e8f4; }
+.drifting-travel, .drifting-reception {
+  position: absolute; translate: -50% -50%; width: var(--drift-size); aspect-ratio: 1;
+}
+.drifting-travel { animation: drifting-travel var(--drift-time) cubic-bezier(.34,.18,.66,.82) both; }
+.drifting-art {
+  width: 100%; height: 100%;
+  filter: drop-shadow(0 0 9px color-mix(in srgb, var(--drift-ink) 70%, transparent));
+  animation: drifting-turn var(--drift-time) ease-in-out both;
+}
+.drifting-art svg { width: 100%; height: 100%; overflow: visible; }
+.drifting-reception {
+  border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, #fffdfa 1%, var(--drift-ink) 15%, transparent 62%);
+  animation: drifting-reception var(--drift-time) ease-out both;
+}
+.drifting-mote {
+  position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; border-radius: 50%;
+  background: #fffdfa; box-shadow: 0 0 7px var(--drift-ink);
+  animation: drifting-mote calc(var(--drift-time) * .43) ease-out var(--mote-delay) both;
+}
+[data-effect="drift-soul"] .drifting-mote {
+  width: 12px; height: 4px; filter: blur(1px); background: #c6f4fb;
+}
+[data-effect="drift-soul"] .drifting-travel { animation-name:soul-current }
+@keyframes drifting-travel {
+  0% {opacity:0; transform:translate(var(--drift-x),var(--drift-y)) scale(.36)}
+  15% {opacity:1}
+  38% {transform:translate(calc(var(--drift-x)*.55 + var(--sway)),calc(var(--drift-y)*.55 - var(--drift-rise))) scale(1.12)}
+  77% {opacity:1;transform:translate(0,0) scale(.94)}
+  100% {opacity:0;transform:scale(1.28)}
+}
+@keyframes soul-current {
+  0% {opacity:0;transform:translate(var(--drift-x),var(--drift-y)) scale(.27,1)}
+  13% {opacity:1}
+  27% {transform:translate(calc(var(--drift-x)*.78 - var(--sway)),calc(var(--drift-y)*.78 - var(--drift-rise)*.72)) rotate(-14deg)}
+  58% {transform:translate(calc(var(--drift-x)*.24 + var(--sway)),calc(var(--drift-y)*.24 - var(--drift-rise)*.58)) rotate(12deg)}
+  78% {opacity:.95;transform:translate(0,0)}
+  100% {opacity:0;transform:translateY(-28%) scale(.36,1.34)}
+}
+@keyframes drifting-turn {
+  0%, 100% { transform: rotate(-9deg); }
+  29% { transform: rotate(9deg) scale(1.05,.96); }
+  54% { transform: rotate(-7deg); }
+  76% { transform: rotate(4deg); }
+}
+@keyframes drifting-reception {
+  0%, 71% { opacity: 0; scale: .35; }
+  80% { opacity: .84; }
+  100% { opacity: 0; scale: 1.7; }
+}
+@keyframes drifting-mote {
+  0% { opacity: 0; transform: scale(.2); }
+  20% { opacity: .83; }
+  100% { opacity: 0; transform: translate(var(--mote-lane),var(--mote-fall)) scale(.7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drifting-reception, .drifting-mote { display: none; }
+  [data-effect="drift-soul"] .drifting-travel, .drifting-travel, .drifting-art { animation: none; }
+}
+.drift-tail::before {
+  content:""; position:absolute; inset:0; opacity:var(--tail-opacity);
+  background:radial-gradient(ellipse closest-side,#fff 4%,var(--drift-ink) 36%,transparent);
+}
+[data-effect=drift-soul] .drift-tail::before {
+  inset:4% 12%; border-radius:90% 12% 84% 22%; rotate:29deg;
+  background:linear-gradient(131deg,transparent 11%,var(--drift-ink),white 53%,transparent 78%);
+}
+@media (prefers-reduced-motion:reduce) { .drift-tail {display:none} }

@@ -1,0 +1,68 @@
+/* Keep text colors paired with opaque surfaces so artwork and theme backgrounds cannot reduce contrast. */
+/* Panel art is painted in the border layer. It stays put when the contents scroll. */
+:root :is(dialog.lobby-panel, .choice-panel, .discard-panel, .card-preview) {
+  border-image: var(--frame-art, var(--overlay-frame-image)) var(--overlay-frame-slice) / var(--overlay-frame-width) stretch;
+}
+
+/* The nine-slice frame already paints its corners. Avoid a second rounded
+   scroll clip on first hover without changing the art or touch dialog. */
+html[data-layer-game] body > .card-preview.card-surface:not(.touch-preview) {
+  border-radius: 0;
+}
+
+:root :is(.plaza-toast, .cipher-wait-banner) {
+  color: var(--reading-ink);
+  background: var(--reading-card);
+}
+:root .plaza-toast .plaza-toast-content > :is(strong, span) { color: inherit; }
+:root .plaza-toast > .lobby-button.quiet { color: var(--reading-ink); background: var(--panel); }
+
+:root .lobby-panel.card-details,
+:root .related-card-dialog,
+:root dialog.lobby-panel.keyword-dialog,
+:root .card-preview.dice-odds-panel,
+:root .card-preview.card-surface:has(> .preview-label) {
+  color: var(--reading-ink);
+  background: var(--panel);
+}
+
+:root .related-card-dialog .related-card-inner > header {
+  color: var(--reading-ink);
+  background: var(--panel);
+}
+:root .related-card-dialog .related-card-inner > header > h2 { color: inherit; }
+:root .related-card-dialog .related-card-list > li.card-surface,
+:root .discard-panel .discard-details {
+  color: var(--reading-ink);
+  background: var(--reading-card);
+}
+:root .discard-panel .discard-details { padding-inline: 8px; }
+
+:root :is(.card-preview, .card-details, .related-card-dialog, .keyword-dialog, .discard-details) .preview-keywords dt {
+  color: var(--teal);
+}
+:root :is(.card-preview, .card-details, .related-card-dialog, .keyword-dialog, .discard-details) .preview-keywords dd {
+  color: var(--muted);
+}
+:root .card-preview.unit-preview .unit-influences { color: var(--muted); }
+
+:root .game .choice-resume {
+  color: var(--panel);
+  background: var(--reading-ink);
+  border-color: var(--panel);
+  box-shadow: 0 4px 18px #090c20a6;
+}
+:root .game .choice-resume .choice-resume-button {
+  border-color: var(--teal);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--reading-ink);
+}
+:root .game .choice-resume .choice-resume-button:hover {
+  background: color-mix(in srgb, var(--reading-ink) 12%, var(--panel));
+}
+:root .game .choice-resume .choice-resume-icon {
+  color: var(--panel);
+  background: var(--reading-ink);
+  box-shadow: none;
+}

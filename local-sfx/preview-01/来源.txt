@@ -1,0 +1,15 @@
+次元召唤 · 全套音效试听 01
+新版在 wav 文件夹。编号由事件名和从 0 开始的变体序号组成，catalog.json 记录映射。
+音源经裁剪、变速、滤波、分层、立体声空间处理和动态控制，另合成了弦音、玻璃共鸣和低频冲击。未改动背景音乐。
+原版对照使用本项目 src/ui/soundMaterials.ts 和 clickSound.ts。试听页未接入游戏，单项试听不含运行时的距离、叠放、音量设置及动画时长调整。
+Kenney / Kenney Vleugels，采用各包内标注的 CC0 音效
+https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+https://opengameart.org/content/50-rpg-sound-effects
+https://opengameart.org/content/interface-sounds
+https://opengameart.org/content/sci-fi-sounds
+另使用项目中已有的四段 CC0 录音
+Anvil Hit 1 · michorvath https://freesound.org/people/michorvath/sounds/270589/
+Firecracker Explosion · unfa https://freesound.org/people/unfa/sounds/609588/
+Arrow Impact 1 · Ali_6868 https://freesound.org/people/Ali_6868/sounds/384914/
+Thunderclap · Fission9 https://freesound.org/people/Fission9/sounds/534023/
+https://creativecommons.org/publicdomain/zero/1.0/

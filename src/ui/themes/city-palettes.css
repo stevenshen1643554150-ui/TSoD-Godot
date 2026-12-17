@@ -1,0 +1,104 @@
+:root:is([data-ui-theme="modern-city"], [data-ui-theme="cyberpunk"]) .menu-entry {
+  --city-menu-icon-width: 58px;
+  grid-template-columns: var(--city-menu-icon-width) minmax(0, 1fr) 24px;
+  padding-inline-start: 0;
+}
+
+:root[data-ui-theme="modern-city"] {
+  --theme-hall-art: url('../../../美术/界面/现代都市风/大厅场景.webp');
+  --theme-board-art: url('../../../美术/界面/现代都市风/战场质感.jpg');
+  --theme-field-art: none;
+  --theme-frame: url('../../../美术/界面/现代都市风/卡框.svg');
+  --theme-back-art: url('../../../美术/界面/现代都市风/牌背.svg');
+  --theme-ink: #263845;
+  --theme-ground: #d1dce1;
+  --theme-raised: #f4f7f7;
+  --theme-soft: #dfe8eb;
+  --theme-shade: #334957;
+  --panel: #eef3f4;
+  --edge: #839ba8;
+  --muted: #405968;
+  --gold: #714b24;
+  --teal: #315c75;
+  --theme-heading: #2b4b5c;
+  --theme-title: #1f3648;
+  --theme-title-shadow: 0 1px #f2f4e7;
+  --theme-hall-veil: linear-gradient(#e8f0e3a6, #d2e0e775 53%, #344f6870);
+  --theme-cta: #355d77;
+  --theme-cta-hover: #48758e;
+  --theme-cta-ink: #f9fbf7;
+  --theme-cta-edge: #456b7f;
+  --theme-away-field: #edf0e6a2;
+  --theme-mid-field: #eff3f5aa;
+  --theme-home-field: #d8e7eca8;
+  --theme-away: #795649;
+  --theme-home: #346883;
+  --theme-warning: #8b423e;
+  --theme-warning-surface: #f6e8e0;
+  --theme-warning-edge: #ad827d;
+  --theme-image-ink: #775531;
+  --theme-image-fill: #ede6d9;
+  --theme-cipher-ink: #415e73;
+  --theme-cipher-fill: #e3eaf1;
+  --theme-overlay: #22364494;
+  --theme-radius: 4px;
+  --button-hover-brightness: .92;
+  color-scheme: light;
+
+  .menu-entry:not(.menu-primary) { background: linear-gradient(90deg, #dae6e9 var(--city-menu-icon-width), #edf3f4 var(--city-menu-icon-width)); }
+  .menu-primary { box-shadow: inset 3px 0 #d4aa70; }
+  .arena { box-shadow: inset 0 0 0 3px #ecf1f1, inset 0 0 0 4px #9eafb8, var(--theme-shadow); }
+  .lane-surfaces span { background: linear-gradient(90deg, #7c9dad22, transparent 12% 88%, #7c9dad22); }
+  .game .masthead { background: #edf3f4ed; }
+  .card-preview > .preview-label { border-block-end-color: #67889a; }
+}
+
+:root[data-ui-theme="cyberpunk"] {
+  --theme-hall-art: url('../../../美术/界面/赛博朋克风/大厅场景.webp');
+  --theme-board-art: url('../../../美术/界面/赛博朋克风/战场质感.jpg');
+  --theme-field-art: none;
+  --theme-frame: url('../../../美术/界面/赛博朋克风/卡框.svg');
+  --theme-back-art: url('../../../美术/界面/赛博朋克风/牌背.svg');
+  --theme-ink: #eef2ff;
+  --theme-ground: #111623;
+  --theme-raised: #1a2131;
+  --theme-soft: #25213c;
+  --theme-shade: #080d19;
+  --panel: #151a2a;
+  --edge: #73658e;
+  --muted: #c1c8e0;
+  --gold: #f9c5ec;
+  --teal: #81e9e4;
+  --theme-heading: #8eecec;
+  --theme-title: #f6e7f2;
+  --theme-title-shadow: -2px 0 #c4549b, 2px 0 #50b1bb, 0 4px 17px #101322;
+  --theme-hall-veil: linear-gradient(#0e142650, #10142577);
+  --theme-cta: linear-gradient(115deg, #70366a, #423252);
+  --theme-cta-hover: #77417d;
+  --theme-cta-ink: #fff3fc;
+  --theme-cta-edge: #e788ca;
+  --theme-away-field: #412543c2;
+  --theme-mid-field: #101729ac;
+  --theme-home-field: #1e4049b3;
+  --theme-away: #f59ed1;
+  --theme-home: #85e2dc;
+  --theme-warning: #ffb5cb;
+  --theme-warning-surface: #4c2940;
+  --theme-warning-edge: #b06a8c;
+  --theme-image-ink: #f9ca99;
+  --theme-image-fill: #433140;
+  --theme-cipher-ink: #e5aff4;
+  --theme-cipher-fill: #372b53;
+  --theme-overlay: #0a1023c0;
+  --theme-radius: 4px;
+  --button-hover-brightness: 1.17;
+  color-scheme: dark;
+
+  .menu-entry:not(.menu-primary) { background: linear-gradient(90deg, #25354b var(--city-menu-icon-width), #191d32 var(--city-menu-icon-width)); }
+  .menu-primary { box-shadow: inset 3px 0 #f18dcc; }
+  .lobby-hero p { font-family: ui-monospace, Consolas, monospace; }
+  .arena { box-shadow: inset 0 1px #66c9ca8c, inset 0 -1px #d476b274, var(--theme-shadow); }
+  .lane-surfaces span { background: repeating-linear-gradient(135deg, #97cadd30 0 2px, transparent 2px 6px) top left / 100% 2px no-repeat; }
+  .card-preview > .preview-label { border-block-end-color: #a578ab; }
+  .cipher-slots li.occupied:not([data-cipher-visible]) { background: radial-gradient(circle, #522c5b, #27243c); }
+}

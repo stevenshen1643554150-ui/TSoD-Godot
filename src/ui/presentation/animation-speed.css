@@ -1,0 +1,60 @@
+.animation-speed-setting { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.animation-speed-control {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  width: max-content;
+  padding: 2px;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--muted);
+}
+
+.animation-speed-control > button {
+  display: grid;
+  place-items: center;
+  inline-size: 30px;
+  block-size: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.animation-speed-control > button[aria-pressed="true"] {
+  color: var(--teal);
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 16%, var(--panel));
+}
+
+.animation-speed-control > button:hover:not(:disabled) {
+  background: color-mix(in srgb, currentColor 24%, var(--panel));
+}
+
+.animation-speed-control > button:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+.animation-speed-control > button:disabled { opacity: .55; cursor: default; }
+.animation-speed-arrows { display: flex; gap: 1px; }
+.animation-speed-arrows > i { border-block: 5px solid transparent; border-left: 6px solid currentColor; }
+
+.animation-speed-off {
+  position: relative;
+  inline-size: 13px;
+  block-size: 13px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.animation-speed-off::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  border-top: 1.5px solid currentColor;
+  transform: translateY(-50%) rotate(-45deg);
+}

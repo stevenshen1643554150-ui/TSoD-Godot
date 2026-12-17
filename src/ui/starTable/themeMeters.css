@@ -1,0 +1,280 @@
+:root[data-ui-theme="sci-fi"] {
+  --dial: #102638; --readout: #a6f7ff; --dial-edge: #29dcff;
+  --charge: none;
+}
+:root[data-ui-theme="armored"] {
+  --dial: #303730; --readout: #ffe5a0; --dial-edge: #ecb64e;
+  --charge: url('./turbine.svg');
+}
+:root[data-ui-theme="paper"] {
+  --dial: #fbf7e9; --readout: #374f49; --dial-edge: #326a60;
+  --charge: url('./pencil.svg');
+}
+:root[data-ui-theme="pixel"] {
+  --dial: #19282a; --readout: #fff3ba; --dial-edge: #94eb58;
+  --charge: url('./coin.svg'); --life-unit: url('./heart8.svg');
+}
+:root[data-ui-theme="cute"] {
+  --dial: #fff1f6; --readout: #8c3555; --dial-edge: #d96f98;
+  --charge: url('./candy.svg'); --life-unit: url('./paw.svg');
+}
+:root[data-ui-theme="dark-magic"] {
+  --dial: #271936; --readout: #edd4ff; --dial-edge: #bd7af8;
+  --charge: url('./gem.svg');
+}
+:root[data-ui-theme="chinese-classical"] {
+  --dial: #1c4641; --readout: #fff0bc; --dial-edge: #d5b873;
+  --charge: url('./jade.svg');
+}
+:root[data-ui-theme="european-classical"] {
+  --dial: #543335; --readout: #ffe7a7; --dial-edge: #e8bf7b;
+  --charge: url('./lily.svg');
+}
+:root[data-ui-theme="summer-beach"] {
+  --dial: #d7f9f7; --readout: #114e66; --dial-edge: #218db1;
+  --charge: url('./shell.svg');
+}
+:root[data-ui-theme="winter-snow"] {
+  --dial: #eefaff; --readout: #214869; --dial-edge: #4a90ad;
+  --charge: url('./snow.svg');
+}
+:root[data-ui-theme="christmas"] {
+  --dial: #193d31; --readout: #ffeabc; --dial-edge: #d59857;
+  --charge: url('./star.svg');
+}
+:root[data-ui-theme="valentines"] {
+  --dial: #ffe9ef; --readout: #872548; --dial-edge: #ca4370;
+  --charge: url('./rose.svg'); --life-unit: url('./heart.svg');
+}
+:root[data-ui-theme="rainy-courtyard"] {
+  --dial: #e3f1e4; --readout: #275144; --dial-edge: #53937e;
+  --charge: url('./drop.svg');
+}
+:root[data-ui-theme="modern-city"] {
+  --dial: #21384d; --readout: #fff4d8; --dial-edge: #82c6dc;
+  --charge: url('./bolt.svg');
+}
+:root[data-ui-theme="cyberpunk"] {
+  --dial: #201c3e; --readout: #66ffe1; --dial-edge: #fc5ef5;
+  --charge: url('./chip.svg');
+}
+:root:where([data-ui-theme]):not([data-ui-theme="halloween"]) .game {
+  .hero-life-track {
+    position:relative; isolation:isolate; container-type:inline-size;
+    background:var(--dial); border-radius:4px;
+    box-shadow:inset 0 1px 3px #10131880,0 0 0 1px var(--dial-edge);
+    height:clamp(10px,1.65dvh,21px);
+  }
+  .hero-life-track i {
+    position:relative; background:var(--life-fill); border-radius:inherit;
+    box-shadow:inset 0 1px 1px #ffffff95,inset 0 -2px 3px #170e1a47;
+  }
+  .energy-burden { background:var(--dial); color:var(--readout); border-radius:5px }
+  .hero-energy-label { color:var(--readout); text-shadow:none }
+  .hero-energy-cells i {
+    position:relative; border:none; box-shadow:none;
+    background:var(--charge) center/100% 100% no-repeat;
+    filter:grayscale(1);opacity:.38;
+  }
+  .hero-energy-cells i[data-filled] { filter:none;opacity:1 }
+  .burden-list > .burden-item {
+    border:1px solid var(--dial-edge); color:var(--readout);
+    background:color-mix(in srgb,var(--dial-edge) 9%,var(--dial));
+    box-shadow:inset 0 1px #ffffff29;
+  }
+  .burden-list > .burden-item dd { color:var(--readout); font-variant-numeric:tabular-nums }
+  .burden-item-blocked { outline:1px dashed var(--readout); outline-offset:-2px }
+  @media (min-width:800px) and (min-height:600px) {
+    .battle-layout .hand-hud .hero-energy { display:flex; gap:5px; padding-inline:4px }
+    .battle-layout .hand-hud .hero-energy-cells { gap:2px; max-width:23cqi }
+    .battle-layout .hand-hud .hero-energy-cells i { inline-size:19px; block-size:clamp(16px,2dvh,25px) }
+  }
+  @media (max-height:550px),(max-width:799px) {
+    .hero-life-track {height:8px}
+    .hero-energy-label {background:var(--dial)}
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .burden-list > .burden-item dd {animation:var(--count-change,readout-pop) .32s ease-out}
+    .hero-energy-cells i[data-filled] {animation:charge-fill .36s ease-out}
+    .hero-life-track i {transition:width calc(340ms * var(--battle-motion-factor, 1)) cubic-bezier(.22,.85,.39,1)}
+  }
+}
+:root:is([data-ui-theme="pixel"],[data-ui-theme="cute"],[data-ui-theme="valentines"]) .game {
+  .hero-life-track {height:clamp(12px,2dvh,26px)}
+  .hero-life-track::before,.hero-life-track i {
+    content:''; display:block; height:100%;border-radius:0;box-shadow:none;
+    background:var(--life-unit) 0 center / var(--life-step) 100% repeat-x;
+  }
+  .hero-life-track::before {position:absolute;inset:0;opacity:.38;filter:grayscale(1)}
+}
+/* Size both strips against the track, never against the shrinking fill. */
+.game .hero-life-track:is(span)::before,
+.game .hero-life-track > i {
+  --life-step:calc(100cqw / var(--lanterns,40));
+}
+@container (width < 480px) {
+  .game .hero-life-track:is(span)::before,
+  .game .hero-life-track > i { --life-step:calc(100cqw / min(20,var(--lanterns,40))) }
+}
+@container (width < 240px) {
+  .game .hero-life-track:is(span)::before,
+  .game .hero-life-track > i { --life-step:calc(100cqw / min(10,var(--lanterns,40))) }
+}
+/* A partial symbol may only contain transparent pixels. Show the exact
+   remaining width even there. The cap collapses with the fill at zero. */
+:root:is([data-ui-theme="pixel"],[data-ui-theme="cute"],[data-ui-theme="valentines"],[data-ui-theme="halloween"]) .game .hero-life-track > i::after {
+  content:'';position:absolute;inset:auto 0 0;height:2px;
+  background:var(--readout,#ffb84e);opacity:.72;
+}
+:root[data-ui-theme] .game .hero-life[data-critical] .hero-life-track > i::after {
+  content:'';position:absolute;inset:0 0 0 auto;height:auto;width:min(100%,4px);
+  background:linear-gradient(90deg,#af112a,#ff4043 40% 75%,#ffe39d 75%);opacity:1;
+}
+:root[data-ui-theme="sci-fi"] .game {
+  --life-fill:linear-gradient(#50cadd,#0e819d 35%,#09c5ce 72%,#066385);
+  /* Round the painted layers directly. Clipping the composited hit pulse
+     through a second rounded mask stalls the first projectile in team play. */
+  .hero-life-track {border-radius:99px;background:#10293b;overflow:visible}
+  .hero-life-track::after, .hero-life-track i::before, .hero-life-track i::after {border-radius:inherit}
+  .hero-life-track::after {
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(#e9ffffaa,transparent 35% 78%,#9effff50),
+      repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#12405585 calc(10% - 2px) 10%);
+  }
+  .hero-life-track i::before {
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 8% 60%,#ebffff 1px,transparent 2px),
+      radial-gradient(circle at 46% 30%,#bbffffaa 2px,transparent 3px),
+      radial-gradient(circle at 73% 80%,#fff9 1px,transparent 2px);
+    background-size:93px 100%;
+  }
+  .hero-life[data-critical] .hero-life-track i {background:linear-gradient(#ffbd99,#ee3854,#8e1534);filter:none}
+  .hero-energy-cells i {
+    background:linear-gradient(#d5faff,#46647a 16%,transparent 17% 83%,#b1e6ff 84%,#425566);
+    border-inline:1px solid #489bbd65;
+  }
+  .hero-energy-cells i[data-filled]::after {
+    content:'';position:absolute;inset:10% 12%;
+    clip-path:polygon(55% 0,38% 36%,85% 40%,43% 100%,55% 52%,12% 54%,40% 0);
+    background:#e2ffff; filter:drop-shadow(0 0 2px #23fbff)
+  }
+  .hero-energy-cells i[data-filled] {background-color:#155481;box-shadow:inset 0 0 6px #00d9ff}
+  .burden-list > .burden-item {background:repeating-linear-gradient(#174261,#174261 2px,#12314b 3px);box-shadow:inset 0 0 5px #26ccf44f}
+  .burden-list > .burden-item dd {text-shadow:0 0 5px #25e3ff}
+}
+:root[data-ui-theme="armored"] .game {
+  --count-change:readout-flip;
+  --life-fill:linear-gradient(#f4e3a8,#c5ad67 18%,#81824a 55%,#5f6d40 78%,#c4c57c);
+  .hero-life-track {border-radius:1px;background:#313829}
+  .hero-life-track::after {
+    content:'';position:absolute;inset:0;
+    background:repeating-linear-gradient(110deg,#161b13 0 2px,#fff8cf70 2px 3px,transparent 3px max(8px,calc(100% / var(--lanterns))));
+  }
+  .burden-list > .burden-item dd {
+    min-width:1.12em; text-align:center; color:white; border-radius:2px;
+    background:linear-gradient(#41433e,#151612 48%,#010403 49% 53%,#282823 54%,#12130f);
+  }
+}
+:root[data-ui-theme="paper"] .game {
+  --life-fill:repeating-linear-gradient(175deg,#495855,#495855 1px,#798279 2px,#3e534c 3px);
+  .hero-life-track {border-radius:0;background:#eee7d8}
+  .hero-life-track::after {content:'';position:absolute;inset:0 0 45%;background:repeating-linear-gradient(90deg,#272824 0 1px,transparent 1px 2.5%)}
+  .hero-energy-cells i:nth-child(3n+2)[data-filled]{filter:hue-rotate(180deg)}
+  .hero-energy-cells i:nth-child(3n)[data-filled]{filter:hue-rotate(75deg)}
+  .burden-list > .burden-item {border-radius:1px;background:repeating-linear-gradient(0deg,#90a9ac45 0 1px,transparent 1px 7px),repeating-linear-gradient(90deg,#90a9ac45 0 1px,#fcf8ed 1px 7px)}
+  .burden-list > .burden-item dd {font-family:"Segoe Print","Comic Sans MS",cursive;font-style:normal;line-height:1;background:#fcf8ed;box-shadow:0 0 0 1px #fcf8ed}
+}
+:root[data-ui-theme="pixel"] .game {
+  --count-change:readout-roll;
+  .burden-list > .burden-item {border-radius:0; background:#182428;box-shadow:inset 0 -2px #45723f}
+  .burden-list > .burden-item dd {font-family:monospace;color:#ffe77e;border-left:1px solid #829748;padding-left:2px}
+}
+:root[data-ui-theme="cute"] .game .burden-list > .burden-item {border:1px dashed #c14f82;border-radius:6px; background:#ffe0eb}
+:root[data-ui-theme="valentines"] .game span.hero-life-track::before {background-image:url('./broken.svg');opacity:.8;filter:none}
+
+:root[data-ui-theme="dark-magic"] .game {
+  --life-fill:repeating-linear-gradient(120deg,#5b227c 0,#da8aff 2%,#9b37ce 4%,#562365 5%) 0 0/100cqw 100%;
+  .burden-list > .burden-item {border-radius:8px 0;box-shadow:inset 0 0 7px #b043dc80}
+}
+:root[data-ui-theme="chinese-classical"] .game {
+  --life-fill:url('./life-jade.svg') 0 0/40px 100%;
+  .burden-list > .burden-item {border-radius:0;background:#762f29;border:1px double #f1c991}
+}
+:root[data-ui-theme="european-classical"] .game {
+  --life-fill:url('./life-glass.svg') 0 0/36px 100%;
+  .burden-list > .burden-item {border:1px solid #d5b97c;background:linear-gradient(#753337,#532430);border-radius:2px 2px 9px 9px}
+}
+:root[data-ui-theme="summer-beach"] .game {
+  --life-fill:radial-gradient(ellipse at 50% 0%,#d1ffff 0 22%,transparent 24%) 0 0/31px 60%,linear-gradient(#40cbd8,#1069a0);
+  .burden-list > .burden-item {border-radius:12px;background:#d3fcfb}
+}
+:root[data-ui-theme="winter-snow"] .game {
+  --life-fill:repeating-linear-gradient(130deg,#247dc0,#77c4f6 9px,#d8fcff 11px,#76b9e8 14px,#3494c7 29px);
+  .burden-list > .burden-item {background:linear-gradient(150deg,#fff,#c8e5f5);border-radius:8px 1px}
+}
+:root[data-ui-theme="christmas"] .game {
+  --life-fill:repeating-linear-gradient(115deg,#c7323a 0 11px,#ffedd2 11px 16px,#30794f 16px 27px,#ffedd2 27px 32px);
+  .burden-list > .burden-item {background:#752b2b;border-radius:4px;border-color:#ffc06d}
+}
+:root[data-ui-theme="valentines"] .game .burden-list > .burden-item {border-radius:12px;box-shadow:inset 0 0 4px #d9487c66}
+:root[data-ui-theme="rainy-courtyard"] .game {
+  --life-fill:repeating-linear-gradient(90deg,#2c6956,#69ab7c 4%,#2b7257 9%,#194a3b 9.5%,#99c796 10%) 0 0/100cqw 100%;
+  .burden-list > .burden-item {border-radius:10px 0;background:#d3e6cf}
+}
+:root[data-ui-theme="modern-city"] .game {
+  --life-fill:repeating-linear-gradient(90deg,#efb963 0 6px,#4c6374 6px 8px,#ffeeb1 8px 14px,#344958 14px 18px);
+  .burden-list > .burden-item {border-radius:1px;border-bottom:2px solid #f3c373}
+}
+:root[data-ui-theme="cyberpunk"] .game {
+  --life-fill:repeating-linear-gradient(115deg,transparent 0 13px,#29163b 13px 15px),linear-gradient(90deg,#f143bb,#906bff,#22f0e2) 0 0/100cqw 100%;
+  .burden-list > .burden-item {border-radius:6px 0;background:#241435;text-shadow:1px 1px #b83286}
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-graphics-quality="smooth"])[data-ui-theme="sci-fi"] .game {
+    /* Clip bubbles to the filled portion only. The damage pulse is a
+       sibling and the numeric readout stays outside this moving layer. */
+    .hero-life-track i {overflow:clip}
+    .hero-life-track i::before {
+      left:-93px; border-radius:0;
+      animation:liquid-flow 6s linear infinite;
+    }
+    .hero-energy-cells i[data-filled]::after {animation:coil-spark .52s steps(3) infinite}
+    .hero-energy-cells i:nth-child(even)::after {animation-delay:-.21s}
+  }
+  :root:not([data-graphics-quality="smooth"])[data-ui-theme="armored"] .game .hero-energy-cells i[data-filled] {
+    aspect-ratio:1; background-size:contain;animation:desk-orbit 2.4s linear infinite;
+  }
+  :root[data-ui-theme="pixel"] .game .hero-energy-cells i:not([data-filled]) {animation:coin-flip .42s steps(6)}
+}
+@keyframes liquid-flow {from{transform:translateX(0)}to{transform:translateX(93px)}}
+@keyframes coil-spark {33%{transform:scaleX(-.8)}66%{transform:skewX(-11deg) scaleX(.68)}}
+@keyframes charge-fill {from{transform:scaleX(.2);opacity:.28}}
+@keyframes coin-flip {0%{transform:rotateY(0);opacity:1}100%{transform:rotateY(360deg)}}
+@keyframes readout-roll {from{transform:translateY(-.25em);opacity:0}}
+@keyframes readout-pop {40%{transform:scale(1.13)}}
+@keyframes readout-flip {from{transform:perspective(70px) rotateX(-85deg)}}
+
+
+/* Follow the actual track, including its compact and reduced-maximum widths.
+   The numeric label stays outside this layer. */
+.game .hero-life-track > .life-change {
+  position:absolute; inset-block:0; z-index:1; pointer-events:none; opacity:0;
+  transform-origin:left center; border-radius:inherit;
+  --pulse-tint: color-mix(in srgb,#ff5c36 78%,var(--dial-edge));
+  /* Keep the moving overlay a single fill. Borders inside the rounded
+     track made the first direct hit expensive to composite. */
+  background:var(--pulse-tint);
+}
+.game .hero-life-track > .life-change[data-change="heal"] {
+  --pulse-tint:color-mix(in srgb,#5dffbd 78%,var(--dial-edge));
+}
+:root:is([data-ui-theme="pixel"],[data-ui-theme="cute"],[data-ui-theme="valentines"],[data-ui-theme="halloween"]) .game .hero-life-track > .life-change {
+  background:linear-gradient(to top,var(--pulse-tint),transparent 80%);
+  box-shadow:inset 0 -2px var(--pulse-tint);
+}
+:root[data-ui-theme="halloween"] .game .life-change { --dial-edge:#ffb75a }
+@media (prefers-reduced-motion:reduce) {
+  .game .hero-life-track > .life-change { display:none }
+}
+.game[data-battle-speed="off"] .hero-life-track > .life-change { display:none }
+

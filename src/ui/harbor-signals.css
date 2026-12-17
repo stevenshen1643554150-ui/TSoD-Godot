@@ -1,0 +1,19 @@
+.four-symbol-screen.harbor-screen {
+  color: #fff3da;
+  background: radial-gradient(ellipse at 50% 20%, #223d51, #131c2b 62%, #101420);
+}
+.harbor-board { width: min(100%, 980px); margin-inline: auto; display: grid; gap: .9rem; }
+.harbor-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem; }
+.harbor-heading h1, .harbor-panel h2 { margin: 0; color: #f9d694; }
+.harbor-seats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: .55rem; margin: 0; padding: 0; }
+.harbor-seats li, .harbor-panel { border: 1px solid #5b7187; background: #182839; padding: .8rem; border-radius: .65rem; }
+.harbor-seats li { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; min-width: 0; overflow-wrap: anywhere; }
+.harbor-seats li[data-harbor-acting] { border-color: #f9d694; }
+.harbor-seats .player-skin-avatar { width: 2rem; height: 2rem; }
+.harbor-seats small { color: #f9d694; }
+.harbor-panel { display: grid; gap: .55rem; }
+.harbor-panel progress { width: 100%; accent-color: #efc578; }
+.harbor-panel p, .harbor-panel ol { margin: 0; }
+.harbor-panel ol { padding-inline-start: 1.4rem; }
+.harbor-panel li > * { margin-inline-end: .7rem; }
+.harbor-panel details p { margin-block: .4rem; }

@@ -1,0 +1,68 @@
+.portal-scene { position: absolute; width: 0; height: 0; overflow: visible; pointer-events: none; isolation: isolate; }
+.portal-scene .aperture {
+  position: absolute; top: var(--portal-rise); left: 0; width: var(--portal-size); aspect-ratio: 1;
+  translate: -50% -50%;
+  background: url('./portal-well.webp') center / contain no-repeat;
+  animation: portal-aperture var(--portal-time) both;
+}
+.portal-depth, .portal-current, .portal-rim { position: absolute; inset: 0; width: 100%; height: 100%; }
+.portal-depth {
+  inset: 8%; width: auto; height: auto; clip-path: circle(50%);
+}
+.portal-depth i, .portal-depth b {
+  position: absolute; inset: -14%;
+  background: url('./portal-haze.webp') center / 100% 100% no-repeat;
+  animation: portal-turn var(--portal-time) linear both;
+}
+.portal-depth b {
+  inset: 11% 9% 9%; opacity: .49;
+  background-image: url('./portal-horizon.webp');
+  animation: portal-mirage var(--portal-time) ease-in-out both;
+}
+.portal-current {
+  background: url('./portal-current.webp') center / 100% 100% no-repeat;
+  animation: portal-turn var(--portal-time) linear both;
+}
+.portal-rim { filter: drop-shadow(0 0 4px #a579f8); animation: portal-rim-turn var(--portal-time) ease-out both; }
+.portal-mote {
+  position: absolute; top: 50%; left: 50%; width: var(--mote-size); aspect-ratio: 1; border-radius: 50%;
+  transform: rotate(var(--mote-angle)) translateX(calc(var(--portal-size) * .48));
+  background: #e7ceff; box-shadow: 0 0 7px 1px #be74ff;
+  animation: portal-mote var(--portal-time) ease-out both;
+}
+.portal-unit {
+  position: absolute; width: var(--portal-card-width); height: var(--portal-card-height); translate: -50% -50%;
+  display: grid; place-items: center; overflow: hidden; border-radius: 8px;
+  border: 1px solid #c9acee; color: #d3b6ff; background: #192035;
+}
+.portal-outgoing { animation: portal-outgoing var(--portal-time) linear both; }
+.portal-incoming { animation: portal-incoming var(--portal-time) both; }
+@keyframes portal-aperture {
+  0% { opacity: 0; scale: .035; }
+  8% { opacity: .85; }
+  29% { opacity: 1; scale: 1.04; }
+  50%, 73% { opacity: 1; scale: 1; }
+  91% { opacity: .52; }
+  100% { opacity: 0; scale: .03; }
+}
+@keyframes portal-turn { from { rotate: 0deg; } to { rotate: 315deg; } }
+@keyframes portal-rim-turn { from { rotate: 43deg; } to { rotate: -205deg; } }
+@keyframes portal-mirage { from { transform: translate(-8%, 2%) scale(.91); } to { transform: translate(11%, 7%) scale(1.13); } }
+@keyframes portal-mote {
+  0% { transform: rotate(var(--mote-angle)) translateX(0); }
+  67% { transform: rotate(calc(var(--mote-angle) + 77deg)) translateX(calc(var(--portal-size) * .45)); }
+  100% { transform: rotate(calc(var(--mote-angle) + 130deg)) translateX(calc(var(--portal-size) * .03)); }
+}
+@keyframes portal-outgoing { 0%, 62% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@keyframes portal-incoming {
+  0%, 24% { opacity: 0; transform: translateY(var(--portal-rise)) scale(.36); clip-path: inset(14% 18% 44% round 17%); }
+  44% { opacity: .82; transform: translateY(calc(var(--portal-rise) * .84)) scale(.73); clip-path: inset(0 0 12% round 9%); }
+  70% { opacity: 1; transform: translateY(0) scale(1.025); clip-path: inset(0 round 7px); }
+  82%, 87% { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0 round 7px); }
+  100% { opacity: 0; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-scene .aperture, .portal-incoming { animation-name: portal-opacity; }
+  .portal-depth i, .portal-depth b, .portal-current, .portal-rim, .portal-mote { animation: none; }
+  @keyframes portal-opacity { 0%, 100% { opacity: 0; } 28%, 76% { opacity: .8; } }
+}
